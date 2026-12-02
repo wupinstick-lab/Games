@@ -23,6 +23,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pad .dir{display:flex;gap:12px}
 .pad button{width:76px;height:68px;border-radius:20px;border:0;background:#2c3f4b;color:#fff;font:28px/1 Lilita One,sans-serif;box-shadow:0 5px 0 #0b1419;touch-action:none}
 .pad button.on{transform:translateY(3px);box-shadow:0 2px 0 #0b1419;background:#3d5868}
+.pad .atk{width:76px;background:#d9a21b;box-shadow:0 5px 0 #8a6408}.pad .atk.on{background:#f0bb35;box-shadow:0 2px 0 #8a6408}.pad .atk[hidden]{display:none}
 .pad .jump{width:120px;background:var(--red);box-shadow:0 5px 0 #8f2219;font-size:24px}
 .pad .jump.on{background:#f0665a;box-shadow:0 2px 0 #8f2219}
 body.touch .pad{display:flex}
@@ -52,7 +53,7 @@ body.touch .pad{display:flex}
   </div>
   <div class="pad" id="pad">
     <div class="dir"><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
-    <button class="jump" data-k="jump" aria-label="Jump">JUMP</button>
+    <div class="dir"><button class="atk" data-k="atk" aria-label="Swing sword" hidden><svg viewBox="0 0 24 24" width="30" height="30"><path d="M19 3l2 2-10 10-2-2z" fill="#e8eef5"/><path d="M6 14l4 4-1.5 1.5-4-4z" fill="#ffc93c"/><path d="M5.5 17.5l1 1-3 3-1-1z" fill="#8a5a2b"/></svg></button><button class="jump" data-k="jump" aria-label="Jump">JUMP</button></div>
   </div>
 </div>
 <script>
@@ -66,7 +67,7 @@ if(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window)document.bod
 // movers: [x, row, length, range, speed]   fire: lava columns that shoot fireballs
 const LEVELS=[
  {name:'Sunny Meadow',theme:'meadow',w:100,end:95,check:48,
-  intro:'Follow the path across the meadow. Jump on goblins to bop them, and grab every star!',
+  intro:'Follow the path across the meadow. Jump on goblins to bop them, and grab every star. Legends say a magic sword is hidden near the start!',sword:[3,11],
   gaps:[[24,3],[40,3],[70,3]],
   plats:[[6,9,5],[12,6,4],[30,9,6],[46,9,5],[52,6,5],[58,3,5],[76,9,4],[81,6,4]],
   coins:[[7,8,4],[13,5,3],[31,8,5],[53,5,4],[59,2,4],[77,8,3],[82,5,3],[18,11,3]],
@@ -83,17 +84,17 @@ const LEVELS=[
   intro:'Crystals glow in the dark caves. Hop onto the moving platforms to ride across the deep pits!',
   gaps:[[14,3],[26,6],[44,3],[56,4],[72,7],[90,3],[104,4]],
   plats:[[8,9,4],[13,6,4],[36,9,4],[41,6,4],[46,3,4],[52,9,4],[60,9,3],[64,6,4],[82,9,4],[87,6,4],[92,9,4],[97,6,4],[102,3,4]],
-  coins:[[8,8,4],[13,5,4],[36,8,4],[41,5,4],[46,2,3],[52,8,4],[60,8,3],[64,5,4],[82,8,4],[87,5,4],[92,8,4],[97,5,4],[102,2,4],[18,11,3],[110,11,3],[28,9,2],[74,9,3]],
+  coins:[[8,8,4],[13,5,4],[36,8,4],[41,5,4],[46,2,3],[52,8,4],[60,8,3],[64,5,4],[82,8,4],[87,5,4],[92,8,4],[97,5,4],[102,2,4],[17,11,3],[110,11,3],[28,9,2],[74,9,3]],
   movers:[[25,11,3,5,.9],[71,11,3,6,.8]],
-  spikes:[[20,2],[48,2],[66,2],[98,2]],gob:[10,38,54,62,84,95,112],bats:[[30,7],[50,6],[78,7],[100,8]],hearts:[[49,2]],
+  spikes:[[21,2],[48,2],[66,2],[98,2]],gob:[10,38,54,62,84,95,112],bats:[[30,7],[50,6],[78,7],[100,8]],hearts:[[49,2]],
   outro:'The tunnel comes out high in the snowy mountains. Brrr!'},
  {name:'Frosty Peaks',theme:'ice',ice:true,w:120,end:116,check:58,
   intro:'The ground is icy and slippery! Tanner slides a little, so start slowing down early. Try the red spring!',
   gaps:[[12,3],[24,3],[38,4],[50,3],[64,4],[78,3],[92,4],[104,3]],
   plats:[[6,9,4],[11,6,4],[16,3,3],[28,9,4],[33,6,4],[42,9,4],[47,6,4],[55,9,4],[60,6,4],[65,3,4],[70,9,4],[82,9,4],[87,6,4],[96,9,4],[101,6,4]],
-  coins:[[6,8,4],[11,5,4],[16,2,3],[28,8,4],[33,5,4],[42,8,4],[47,5,4],[55,8,4],[60,5,4],[65,2,4],[70,8,4],[82,8,4],[87,5,4],[96,8,4],[101,5,4],[110,11,3],[36,4,1],[36,6,1]],
-  springs:[[36,11]],
-  spikes:[[20,2],[46,2],[74,2],[98,2]],gob:[8,30,44,58,72,86,100,112],bats:[[22,7],[52,6],[90,7]],hearts:[[62,11]],
+  coins:[[6,8,4],[11,5,4],[16,2,3],[28,8,4],[33,5,4],[42,8,4],[47,5,4],[55,8,4],[60,5,4],[65,2,4],[70,8,4],[82,8,4],[87,5,4],[96,8,4],[101,5,4],[110,11,3],[22,4,1],[22,6,1]],
+  springs:[[22,11]],
+  spikes:[[17,2],[46,2],[74,2],[98,2]],gob:[8,30,44,58,72,86,100,112],bats:[[30,7],[52,6],[90,7]],hearts:[[62,11]],
   outro:'From the mountaintop, Tanner spots smoke rising from Volcano Valley. The castle is just beyond it!'},
  {name:'Volcano Valley',theme:'volcano',w:125,end:121,check:58,
   intro:'Bubbling lava fills the valley. Fireballs leap out of the lava, so time your jumps, and don\'t try to stomp them!',
@@ -155,6 +156,8 @@ const SFX={
   key:()=>seq([784,988,1175,1568,2093],.07,'square',.3),
   heart:()=>seq([523,659,784,1047],.07,'triangle',.5),
   check:()=>seq([659,880,1175],.09,'square',.3),
+  swing:()=>{tone(1300,.13,'sawtooth',.1,220);tone(700,.1,'triangle',.25,250)},
+  clang:()=>{tone(1800,.12,'square',.18,900);tone(2600,.2,'triangle',.2,1800,.02)},
   step:()=>tone(520,.07,'triangle',.45,700),
   sizzle:()=>{tone(600,.25,'sawtooth',.12,200)},
   locked:()=>tone(140,.25,'square',.3,110),
@@ -184,7 +187,7 @@ function stopMusic(){if(mTimer){clearInterval(mTimer);mTimer=null}}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
 
 let movers=[],springs=[],camY=0,L,grid,coins,enemies,pickups,parts,P,camX=0,lvl=0,state='title',stars=0,totalStars=0,hearts=3,hasKey=false,toast=null,winT=0,t=0,checkpointOn=false,carol=null;
-const inp={left:false,right:false,jump:false},press={left:false,right:false,jump:false};
+const inp={left:false,right:false,jump:false,atk:false},press={left:false,right:false,jump:false,atk:false};
 
 function build(i){
   L=LEVELS[i];grid=[];for(let r=0;r<ROWS;r++)grid.push(new Array(L.w).fill(' '));
@@ -199,6 +202,7 @@ function build(i){
   for(const c of (L.fire||[]))enemies.push({type:'f',x:c*T+6,y:14*T,w:20,h:20,vy:0,wait:.5+Math.random()*2,alive:true,squish:0});
   springs=(L.springs||[]).map(([x,r])=>({x:x*T+4,y:r*T+T-12,w:24,h:12,t:0}));
   pickups=L.hearts.map(([x,r])=>({type:'heart',x:(x+.5)*T,y:(r+.5)*T,got:false}));
+  if(L.sword&&!SAVE.sword)pickups.push({type:'sword',x:(L.sword[0]+.5)*T,y:(L.sword[1]+.5)*T,got:false});
   if(L.key)pickups.push({type:'key',x:(L.key[0]+.5)*T,y:(L.key[1]+.5)*T,got:false});
   parts=[];hasKey=false;checkpointOn=false;stars=0;carol=null;
   P={x:2*T,y:10*T,w:22,h:38,vx:0,vy:0,ground:false,face:1,anim:0,coy:0,buf:0,inv:0,sx:2*T,sy:10*T};
@@ -239,6 +243,8 @@ function update(dt){
   if(P.inv<1.2||P.ground){if(P.vx<target)P.vx=Math.min(target,P.vx+acc*dt);else if(P.vx>target)P.vx=Math.max(target,P.vx-acc*dt)}
   if(dir)P.face=dir;
   if(press.jump){P.buf=.13;press.jump=false}
+  if(press.atk){press.atk=false;if(SAVE.sword&&!(P.atk>0)){P.atk=.32;SFX.swing()}}
+  if(P.atk>0)P.atk-=dt;
   P.buf-=dt;P.coy=P.ground?.1:P.coy-dt;
   if(P.buf>0&&P.coy>0){SFX.jump();P.vy=-JUMP;P.buf=0;P.coy=0;P.ground=false}
   if(P.vy>=0)P.spr=false;P.vy+=G*dt*(!inp.jump&&P.vy<0&&!P.spr?2.2:1);P.vy=Math.min(P.vy,950);
@@ -253,9 +259,15 @@ function update(dt){
   // coins & pickups
   for(const c of coins)if(!c.got&&Math.abs(c.x-(P.x+11))<20&&Math.abs(c.y-(P.y+19))<28){c.got=true;stars++;totalStars++;SFX.star();burst(c.x,c.y,'#ffc93c',8,120)}
   for(const k of pickups)if(!k.got&&Math.abs(k.x-(P.x+11))<22&&Math.abs(k.y-(P.y+19))<30){k.got=true;burst(k.x,k.y,k.type==='key'?'#ffc93c':'#e5483b',16,160);
-    if(k.type==='key'){hasKey=true;SFX.key();say('You found the golden key!')}else{hearts=Math.min(5,hearts+1);SFX.heart();say('Extra heart!')}}
+    if(k.type==='sword'){SAVE.sword=true;saveGame();updAtk();SFX.key();setTimeout(SFX.clang,250);say(document.body.classList.contains('touch')?'You found a sword! Tap the sword button to swing it.':'You found a sword! Press X to swing it.',3.2)}
+    else if(k.type==='key'){hasKey=true;SFX.key();say('You found the golden key!')}else{hearts=Math.min(5,hearts+1);SFX.heart();say('Extra heart!')}}
   // checkpoint
   if(!checkpointOn&&P.x>L.check*T){checkpointOn=true;P.sx=L.check*T;P.sy=10*T;say('Checkpoint!');SFX.check();burst(L.check*T+16,9*T,'#3fae4a',14,140)}
+  // sword hits
+  if(P.atk>.14){const hb={x:P.face>0?P.x+P.w/2:P.x+P.w/2-46,y:P.y-12,w:46,h:P.h+10};
+    for(const e of enemies){if(!e.alive)continue;
+      if(e.type==='f'){if(e.wait<=0&&e.y<13*T&&hit(hb,e)){e.wait=1.8;e.y=14*T;e.vy=0;burst(e.x+10,e.y-40,'#ff8a3d',14,180);SFX.sizzle()}}
+      else if(hit(hb,e)){e.alive=false;e.squish=0;burst(e.x+13,e.y+10,'#fff',8,200);burst(e.x+13,e.y+10,e.type==='g'?'#6dbb3c':'#8a7fb0',12,180);SFX.stomp()}}}
   // enemies
   for(const e of enemies){
     if(!e.alive){e.squish+=dt;continue}
@@ -339,23 +351,57 @@ function keyShape(x,y){ctx.fillStyle='#ffc93c';ctx.strokeStyle='#b8860b';ctx.lin
 
 function drawTanner(p=P){
   if(p.inv>0&&state==='play'&&Math.floor(p.inv*14)%2)return;
-  const x=p.x+p.w/2,y=p.y+p.h,run=p.ground&&Math.abs(p.vx)>20,sw=run?Math.sin(p.anim)*4:0,air=!p.ground;
+  const x=p.x+p.w/2,y=p.y+p.h,air=!p.ground,run=!air&&Math.abs(p.vx)>20,a=p.anim||0,idle=!run&&!air;
+  const OL='#33241c',SK='#f5c9a2',SKD='#dba57e',HR='#b8693a',HRD='#8c4a25',SH='#43a047',SHD='#2e7d34',JN='#3d63b8',JND='#2c4a8f';
+  const out=(w=1.2)=>{ctx.strokeStyle=OL;ctx.lineWidth=w;ctx.lineJoin='round';ctx.stroke()};
+  const legSw=run?Math.sin(a)*.65:0,bob=run?-Math.abs(Math.sin(a))*1.6:idle?Math.sin(t*3)*.5:0,hurt=p.inv>1.2&&state==='play';
   ctx.save();ctx.translate(x,y);ctx.scale(p.face,1);
+  // shadow
+  if(!air){ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(0,0,10,2.5,0,0,7);ctx.fill()}
+  ctx.translate(0,bob);
   // cape
-  ctx.fillStyle='#d6402f';const fl=Math.sin(t*10)*3+(Math.abs(p.vx)/SPEED)*8;
-  ctx.beginPath();ctx.moveTo(-5,-27);ctx.lineTo(-12-fl,-6+(air?-4:0));ctx.lineTo(-2,-10);ctx.fill();
+  const fl=Math.sin(t*9)*2.5+(Math.abs(p.vx)/SPEED)*7+(air?4:0),wv=Math.sin(t*12)*1.5;
+  ctx.fillStyle='#d6402f';ctx.beginPath();ctx.moveTo(-3,-28);ctx.quadraticCurveTo(-9-fl*.4,-20,-13-fl,-6+wv+(air&&p.vy<0?-5:0));
+  ctx.quadraticCurveTo(-9-fl*.5,-7,-5,-10);ctx.quadraticCurveTo(-3,-18,3,-28);ctx.closePath();ctx.fill();out();
+  ctx.fillStyle='#a82c20';ctx.beginPath();ctx.moveTo(-3,-26);ctx.quadraticCurveTo(-7-fl*.3,-18,-9-fl*.7,-9+wv);ctx.lineTo(-6,-10);ctx.quadraticCurveTo(-4,-18,-1,-26);ctx.fill();
   // legs
-  ctx.fillStyle='#3b5ba5';ctx.fillRect(-7,-13+(air?-2:0),6,11+(sw>0?0:0));ctx.fillRect(1,-13,6,11);
-  ctx.fillStyle='#2b2b2b';ctx.fillRect(-8+sw,-3+(air?-3:0),8,3);ctx.fillRect(0-sw,-3,8,3);
-  // body
-  ctx.fillStyle='#43a047';ctx.fillRect(-8,-27,16,15);ctx.fillStyle='#ffc93c';starShape(0,-20,4);ctx.fill();
-  // arm
-  ctx.fillStyle='#f3c39b';ctx.save();ctx.translate(4,-24);ctx.rotate(air?-2.2:run?Math.sin(p.anim)*.6:0);ctx.fillRect(-2,0,4,11);ctx.restore();
+  const leg=(rot,col,front)=>{ctx.save();ctx.translate(front?1.5:-1.5,-13);ctx.rotate(rot);
+    ctx.fillStyle=col;rr(-3,0,6,11,2);ctx.fill();out();
+    ctx.fillStyle='#2d2d38';rr(-3.5,9.5,9.5,4,2);ctx.fill();out();ctx.fillStyle='#fff';ctx.fillRect(-3,12.2,8.5,1.2);ctx.restore()};
+  let lb=-legSw,lf=legSw;if(air){lb=.55;lf=p.vy<0?-.7:-.3}
+  leg(lb,JND,false);
+  // back arm
+  {const r=air?-2.4:run?legSw*.9:.1;ctx.save();ctx.translate(-2.5,-25.5);ctx.rotate(r);ctx.fillStyle=SHD;rr(-2.5,-1,5,6,2);ctx.fill();ctx.fillStyle=SKD;rr(-2,4,4,6.5,2);ctx.fill();ctx.beginPath();ctx.arc(0,11,2.4,0,7);ctx.fill();ctx.restore()}
+  leg(lf,JN,true);
+  // torso
+  ctx.fillStyle=SH;rr(-7.5,-28.5,15,16.5,5);ctx.fill();
+  ctx.fillStyle=SHD;ctx.beginPath();ctx.moveTo(-7.5,-24);ctx.lineTo(-7.5,-14);ctx.quadraticCurveTo(-7.5,-12,-5,-12);ctx.lineTo(-4,-12);ctx.lineTo(-4,-27);ctx.fill();
+  rr(-7.5,-28.5,15,16.5,5);out();
+  ctx.fillStyle='#ffc93c';starShape(1.5,-20.5,4.3);ctx.fill();ctx.strokeStyle='#c98a10';ctx.lineWidth=.8;ctx.stroke();
+  ctx.fillStyle='#6b4226';ctx.fillRect(-7.3,-14.6,14.6,2.6);ctx.fillStyle='#ffc93c';ctx.fillRect(2,-14.9,3.2,3.2);
+  ctx.strokeStyle=SHD;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-1,-28.3);ctx.lineTo(1.5,-25.5);ctx.lineTo(4,-28.3);ctx.stroke();
+  // front arm + sword
+  {const at=p.atk||0,sw=SAVE.sword,q=at>0?1-at/.32:0,ang=at>0?-2.9+Math.min(1,q*1.6)*3.3:sw?(air?-1.6:-.7+(run?Math.sin(a)*.25:0)):(air?-2.3:run?-legSw*.9:-.05);
+   if(at>.08){const a0=-2.9+Math.PI/2,a1=ang+Math.PI/2;ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineCap='round';ctx.lineWidth=7;ctx.beginPath();ctx.arc(3,-25,32,a0,a1);ctx.stroke();ctx.strokeStyle='rgba(180,230,255,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(3,-25,24,a0,a1);ctx.stroke()}
+   ctx.save();ctx.translate(3,-25);ctx.rotate(ang);
+   if(sw){ctx.fillStyle='#8a5a2b';ctx.fillRect(-1.5,9,3,5);ctx.fillStyle='#ffc93c';rr(-5.5,13,11,3,1.5);ctx.fill();ctx.strokeStyle=OL;ctx.lineWidth=.9;ctx.stroke();
+     ctx.fillStyle='#eef3f8';ctx.beginPath();ctx.moveTo(-2.2,16);ctx.lineTo(2.2,16);ctx.lineTo(2.2,34);ctx.lineTo(0,38.5);ctx.lineTo(-2.2,34);ctx.closePath();ctx.fill();out(.9);ctx.fillStyle='#b9c6d6';ctx.fillRect(.2,17,1.6,16)}
+   ctx.fillStyle=SH;rr(-2.8,-1.5,5.6,6.5,2.5);ctx.fill();out(1);ctx.fillStyle=SK;rr(-2.1,4.3,4.2,6.6,2);ctx.fill();out(1);ctx.beginPath();ctx.arc(0,11.3,2.7,0,7);ctx.fill();out(1);ctx.restore()}
   // head
-  ctx.fillStyle='#f3c39b';ctx.beginPath();ctx.arc(1,-34,8,0,7);ctx.fill();
-  ctx.fillStyle='#b8693a';ctx.beginPath();ctx.arc(0,-36,8.5,Math.PI*1.05,Math.PI*2.05);ctx.fill();ctx.fillRect(-8,-37,6,6);
-  ctx.beginPath();ctx.moveTo(-2,-43);ctx.lineTo(6,-41);ctx.lineTo(9,-36);ctx.lineTo(3,-38);ctx.fill();
-  ctx.fillStyle='#1d2a33';ctx.fillRect(4,-35,2,3);ctx.strokeStyle='#1d2a33';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(4,-31,2.5,.2,Math.PI-.6);ctx.stroke();
+  ctx.fillStyle=SK;ctx.fillRect(-2,-30,4.5,3);
+  ctx.beginPath();ctx.arc(1,-36.5,9.2,0,7);ctx.fill();out();
+  ctx.fillStyle=SKD;ctx.beginPath();ctx.arc(-3.4,-35.2,2.5,0,7);ctx.fill();ctx.fillStyle=SK;ctx.beginPath();ctx.arc(-3.1,-35.2,1.7,0,7);ctx.fill();
+  // hair
+  ctx.fillStyle=HR;ctx.beginPath();ctx.moveTo(-8.3,-32.5);ctx.quadraticCurveTo(-11,-43,-2,-46.5);ctx.quadraticCurveTo(4,-48.5,8.5,-44);ctx.quadraticCurveTo(11.5,-41,10.3,-37.5);
+  ctx.lineTo(7.8,-39.2);ctx.lineTo(6.6,-36.8);ctx.lineTo(4.4,-39.6);ctx.lineTo(2.4,-37.4);ctx.lineTo(.4,-40);ctx.lineTo(-2.4,-38.8);ctx.lineTo(-3.2,-36.8);ctx.lineTo(-6.2,-37.2);ctx.lineTo(-6.6,-33);ctx.closePath();ctx.fill();out();
+  ctx.fillStyle='rgba(255,220,180,.35)';ctx.beginPath();ctx.ellipse(1,-44.2,4,1.3,-.2,0,7);ctx.fill();
+  // face
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(5,-35.6,2.3,2.9,0,0,7);ctx.fill();ctx.strokeStyle=OL;ctx.lineWidth=.8;ctx.stroke();
+  ctx.fillStyle='#2a3a4a';ctx.beginPath();ctx.arc(5.8,-35.3,1.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(6.3,-35.9,.6,0,7);ctx.fill();
+  ctx.strokeStyle=HRD;ctx.lineWidth=1.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(3.2,-39.4+(hurt?-1:0));ctx.lineTo(7.2,-39+(hurt?.6:0));ctx.stroke();
+  ctx.fillStyle='rgba(255,120,120,.45)';ctx.beginPath();ctx.arc(2.4,-31.8,1.8,0,7);ctx.fill();
+  ctx.strokeStyle=OL;ctx.lineWidth=1.2;ctx.beginPath();
+  if(hurt){ctx.fillStyle='#7a2a2a';ctx.ellipse(6,-30.6,1.4,1.8,0,0,7);ctx.fill()}else{ctx.arc(5.6,-32.2,2.6,.25,Math.PI-.7);ctx.stroke()}
   ctx.restore();
 }
 function drawCaroline(x,y,scared){
@@ -425,7 +471,11 @@ function draw(){
   else if(!L.cage)drawFlag(L.end*T,false,true);
   for(const sp of springs){const c=sp.t>0?4:0;ctx.fillStyle='#8a8f99';for(let k=0;k<3;k++)ctx.fillRect(sp.x+4,sp.y+4+c/2+k*3,16,2);ctx.fillStyle='#e5483b';ctx.fillRect(sp.x,sp.y+c,24,5);ctx.fillStyle='#ff8a7f';ctx.fillRect(sp.x+2,sp.y+c,20,2);ctx.fillStyle='#6b7282';ctx.fillRect(sp.x+2,sp.y+10,20,2)}
   for(const c of coins)if(!c.got){ctx.fillStyle='#ffc93c';starShape(c.x,c.y+Math.sin(t*3+c.x)*2,10,Math.cos(t*3+c.x*.05));ctx.fill();ctx.strokeStyle='#d99a12';ctx.lineWidth=1.5;ctx.stroke()}
-  for(const k of pickups)if(!k.got){const by=Math.sin(t*3)*3;if(k.type==='key'){ctx.fillStyle='rgba(255,201,60,.3)';ctx.beginPath();ctx.arc(k.x,k.y+by,18,0,7);ctx.fill();keyShape(k.x,k.y+by)}else{ctx.fillStyle='#e5483b';heartShape(k.x,k.y-9+by,18)}}
+  for(const k of pickups)if(!k.got){const by=Math.sin(t*3)*3;if(k.type==='sword'){const gx=k.x,gy=12*T;ctx.fillStyle=`rgba(180,230,255,${.25+Math.sin(t*4)*.12})`;ctx.beginPath();ctx.arc(gx,gy-30,26,0,7);ctx.fill();
+    ctx.save();ctx.translate(gx,gy-14);ctx.fillStyle='#e8eef5';ctx.fillRect(-2,-30,4,24);ctx.fillStyle='#b9c6d6';ctx.fillRect(0,-30,2,24);ctx.fillStyle='#ffc93c';ctx.fillRect(-7,-34,14,4);ctx.fillStyle='#8a5a2b';ctx.fillRect(-2,-42,4,8);ctx.fillStyle='#ffc93c';ctx.beginPath();ctx.arc(0,-43,2.5,0,7);ctx.fill();ctx.restore();
+    ctx.fillStyle='#8d949e';ctx.beginPath();ctx.ellipse(gx,gy-6,20,14,0,Math.PI,0);ctx.fill();ctx.fillStyle='#a9b0ba';ctx.beginPath();ctx.ellipse(gx-5,gy-12,8,5,0,0,7);ctx.fill();
+    if(Math.floor(t*3)%2){ctx.fillStyle='#fff';starShape(gx+12,gy-46,4);ctx.fill()}}
+  else if(k.type==='key'){ctx.fillStyle='rgba(255,201,60,.3)';ctx.beginPath();ctx.arc(k.x,k.y+by,18,0,7);ctx.fill();keyShape(k.x,k.y+by)}else{ctx.fillStyle='#e5483b';heartShape(k.x,k.y-9+by,18)}}
   if(L.cage)drawCage();
   for(const e of enemies)e.type==='g'?drawGoblin(e):e.type==='f'?drawFire(e):drawBat(e);
   if(state==='win'&&carol)drawCaroline(carol.x,carol.y,false);
@@ -541,7 +591,7 @@ cv.addEventListener('pointerdown',e=>{if(state!=='map')return;ensureAudio();cons
 // ---------- screens ----------
 function showCard(kind){
   let h='';const touch=document.body.classList.contains('touch');
-  if(kind==='title'){const any=SAVE.done.some(Boolean);h=`<h2>Tanner's Big Rescue</h2><p>Oh no! The Goblin King swiped little Caroline from the backyard and carried her off to his castle. Brave Tanner grabs his red cape and sets off across six worlds to bring his sister home.</p><button class="go" data-a="map">${any?'Continue':'Start adventure'}</button>${any?'<br><button class="go alt" data-a="askreset">Start over</button>':''}<p class="small" style="margin-top:14px">${touch?'Use the arrow buttons to run and JUMP to jump.':'Arrow keys or A/D to run, Space or W to jump.'} Hold jump to leap higher.</p>`}
+  if(kind==='title'){const any=SAVE.done.some(Boolean);h=`<h2>Tanner's Big Rescue</h2><p>Oh no! The Goblin King swiped little Caroline from the backyard and carried her off to his castle. Brave Tanner grabs his red cape and sets off across six worlds to bring his sister home.</p><button class="go" data-a="map">${any?'Continue':'Start adventure'}</button>${any?'<br><button class="go alt" data-a="askreset">Start over</button>':''}<p class="small" style="margin-top:14px">${touch?'Use the arrow buttons to run and JUMP to jump.':'Arrow keys or A/D to run, Space or W to jump, X to swing a sword once you find one.'} Hold jump to leap higher.</p>`}
   if(kind==='askreset')h=`<h2>Start over?</h2><p>This erases your stars and unlocked levels so you can start a brand-new adventure.</p><button class="go" data-a="title">Keep my progress</button><br><button class="go alt" data-a="doreset">Yes, start over</button>`;
   if(kind==='intro')h=`<p class="tag">${L.bonus?'Secret bonus level':`Level ${lvl+1} of ${MAIN}`}</p><h2>${L.name}</h2><p>${L.intro}</p><p class="small">Best: ${SAVE.best[lvl]||0} of ${coinCount(lvl)} stars</p><button class="go" data-a="play">Let's go!</button><br><button class="go alt" data-a="map">Back to map</button>`;
   if(kind==='dead')h=`<h2>Ouch!</h2><p>Tanner needs a quick breather. Caroline is counting on you. Try again!</p><button class="go" data-a="retry">Try again</button><br><button class="go alt" data-a="map">Back to map</button>`;
@@ -558,16 +608,17 @@ card.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;
   if(a==='map'){stopMusic();goMap()}
   else if(a==='title'){showCard('title')}
   else if(a==='askreset'){showCard('askreset')}
-  else if(a==='doreset'){SAVE={done:[],best:[],at:0};oldBonus=false;try{localStorage.removeItem('tannerBonus')}catch(e){}saveGame();lvl=0;stopMusic();goMap()}
+  else if(a==='doreset'){SAVE={done:[],best:[],at:0};updAtk();oldBonus=false;try{localStorage.removeItem('tannerBonus')}catch(e){}saveGame();lvl=0;stopMusic();goMap()}
   else if(a==='play'){ov.hidden=true;state='play';press.jump=false;startMusic()}
   else if(a==='next'){lvl++;SAVE.at=lvl;saveGame();build(lvl);showCard('intro');state='ready'}
   else if(a==='retry'){hearts=3;build(lvl);ov.hidden=true;state='play';startMusic()}
   else if(a==='replay'){hearts=3;build(lvl);showCard('intro');state='ready'}
 });
+function updAtk(){const b=document.querySelector('.pad .atk');if(b)b.hidden=!SAVE.sword}
 const xBtn=document.getElementById('xBtn');xBtn.onclick=()=>{if(state!=='play')return;stopMusic();goMap()};
 
 // ---------- input ----------
-const KM={arrowleft:'left',a:'left',arrowright:'right',d:'right',' ':'jump',arrowup:'jump',w:'jump',z:'jump'};
+const KM={x:'atk',j:'atk',k:'atk',shift:'atk',arrowleft:'left',a:'left',arrowright:'right',d:'right',' ':'jump',arrowup:'jump',w:'jump',z:'jump'};
 addEventListener('keydown',e=>{if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});const k=KM[e.key.toLowerCase()];if(k){if(!e.repeat&&ov.hidden)press[k]=true;inp[k]=true;e.preventDefault()}if(e.key==='Enter'&&!ov.hidden)card.querySelector('button')?.click()});
 addEventListener('keyup',e=>{const k=KM[e.key.toLowerCase()];if(k)inp[k]=false});
 for(const b of document.querySelectorAll('.pad button')){const k=b.dataset.k;
@@ -581,6 +632,7 @@ document.getElementById('mBtn').onclick=()=>{ensureAudio();musicOn=!musicOn;appl
 document.getElementById('sBtn').onclick=()=>{ensureAudio();sfxOn=!sfxOn;applyVol();if(sfxOn)SFX.star()};
 document.getElementById('mBtn').classList.toggle('off',!musicOn);document.getElementById('sBtn').classList.toggle('off',!sfxOn);
 // ---------- loop ----------
+updAtk();
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 build(0);showCard('title');
 let last=performance.now();
