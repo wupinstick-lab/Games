@@ -27,7 +27,7 @@ The Goblin King has taken Caroline to his castle. Help her brave big brother Tan
 3. **Crystal Caves:** ride moving platforms across deep pits.
 4. **Frosty Peaks:** slippery ice and a bouncy spring.
 5. **Volcano Valley:** lava pits with leaping fireballs.
-6. **Goblin Castle:** find the golden key to unlock Caroline's cage!
+6. **Goblin Castle:** face the Goblin King in his throne room! Bop him on the head three times to win the golden key and unlock Caroline's cage.
 
 Clear a level to unlock the next one on the map. Your best star count for each level is saved, so you can replay any level to find stars you missed. Collect every star in all six levels to open the secret **Rainbow Sky** bonus level.
 
