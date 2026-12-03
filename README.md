@@ -19,6 +19,7 @@ Steer your rocket through an asteroid field that keeps getting faster.
 **High scores**
 - Easy and Normal each keep a **top 5 list with initials**. Type your initials after a high score; the game remembers the last ones used.
 - The **High scores** button on the start screen shows both lists.
+- The lists are **shared across every device** that plays, so a score on one tablet shows up on all of them. Scores are kept in a Google Sheet. With no internet, a new score is saved on the device and uploads once it's back online.
 
 **Rocket Shop**
 
@@ -69,7 +70,7 @@ Clear a level to unlock the next one on the map. Your best star count for each l
 
 - **Play like an app:** open a game link on a phone or tablet and choose **Share → Add to Home Screen**.
 - **Sound:** use the ♪ (music) and speaker (sound effects) buttons to turn audio on or off. On an iPhone, the ring/silent switch has to be on ring to hear sound.
-- **Saved progress:** high scores, coins and Rocket Shop items, level progress, the sword, sound settings and the unlocked bonus level are saved separately on each device and in each browser.
+- **Saved progress:** Comet Dash high scores are shared. Coins and Rocket Shop items, level progress, the sword, sound settings and the unlocked bonus level are saved separately on each device and in each browser.
 
 ## Folder layout
 
