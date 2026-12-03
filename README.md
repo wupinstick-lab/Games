@@ -13,7 +13,7 @@ Steer your rocket through an asteroid field that keeps getting faster.
 - **Green orbs:** a blaster that fires lasers automatically. Medium rocks take 2 hits, big rocks take 3, and big rocks split in two.
 
 **Two modes**
-- **Easy:** slower, smaller rocks, more stars, power-ups and 3 hearts. Pink heart pickups bring a lost heart back. Great for little pilots.
+- **Easy:** slower, smaller rocks, more stars and power-ups, and 3 hearts. Great for little pilots.
 - **Normal:** one hit and you're out, and the field speeds up fast.
 
 **High scores**
