@@ -40,22 +40,44 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | Heart | ✅ Done | `sprites/heart.png` | Still frame for the HUD life hearts, plus a 9-frame beat for pickups (32 px cells) |
 | Golden key | ⬜ To do | `sprites/key.png` | Castle cage key |
 | Checkpoint flag | ⬜ To do | `sprites/flag-check.png` | Gray (not reached) and green (reached) |
-| Goal flag | ⬜ To do | `sprites/flag-goal.png` | Red flag at the end of each level |
-| Spring | ⬜ To do | `sprites/spring.png` | Normal and squished |
-| Fireball | ⬜ To do | `sprites/fireball.png` | Volcano Valley; going up and coming down |
-| Cage | ⬜ To do | `sprites/cage.png` | Closed and open |
+| Goal flag | ⬜ To do | `sprites/flag-goal.png` | Red flag at the end of each level. The **Fort of Illusion** `flag.png` could work in the castle |
+| Spring | ⬜ To do | `sprites/spring.png` | Normal and squished. Option: the mushroom spring from **Sunny Land Add-On** (big and small versions) |
+| Fireball | ⬜ To do | `sprites/fireball.png` | Volcano Valley; going up and coming down. Option: `fireball` (5 frames) and `fireball-hit` from **Sunnyland Winter Forest** |
+| Cage | ⬜ To do | `sprites/cage.png` | Closed and open. The **Fort of Illusion** `closed-door.png` and `door.png` could stand in |
 
 ### Worlds (tiles and backgrounds)
 
 | World | Status | Source | Notes |
 |---|---|---|---|
 | Sunny Meadow | ✅ Done | **Sunny Land** by ansimuz (CC0) | `sprites/sunnyland/`: tileset, back, middle, spikes |
-| Whispering Woods | ⬜ To do | **SunnyLand Forest** (ansimuz, CC0) | Download `Sunny-land-forest-files.zip` |
-| Crystal Caves | ⬜ To do | PixelLab tileset generator | Dark rock, glowing crystals |
-| Frosty Peaks | ⬜ To do | PixelLab tileset generator | Snow-topped ice blocks |
-| Volcano Valley | ⬜ To do | PixelLab tileset generator | Dark basalt with glowing cracks, plus lava |
-| Goblin Castle | ⬜ To do | **SunnyLand Fort of Illusion** (ansimuz) or PixelLab | Stone bricks; check the license on its page |
-| Rainbow Sky (bonus) | ⬜ To do | PixelLab, or Sunny Land's sky | Fluffy cloud platforms |
+| Whispering Woods | ⬜ To do | **Forest of Illusion** (bright green, red mushrooms) or **SunnyLand Forest** (olive, lots of props) (ansimuz, CC0) | Both are in `_assets`. Backups: Tall Forest, Sunny Land Woods (giant tree-trunk tiles) |
+| Crystal Caves | ⬜ To do | PixelLab tileset generator | Dark rock, glowing crystals. No ansimuz pack fits |
+| Frosty Peaks | ⬜ To do | **Sunnyland Winter Forest** (ansimuz, CC0), or the PixelLab tileset generator | Snow tiles, mountains, sky, snowy pines and fences. Its colors are purple and pink dusk, not icy blue |
+| Volcano Valley | ⬜ To do | PixelLab tileset generator | Dark basalt with glowing cracks, plus lava. No ansimuz pack fits |
+| Goblin Castle | ⬜ To do | **Fort of Illusion** (ansimuz, CC0) | Stone battlements, torches, banner, flag, window, doors. A night scene |
+| Rainbow Sky (bonus) | ⬜ To do | PixelLab, or the sky from Sunny Land, Sunny Land Woods (`bg-clouds.png`) or Magical Road | Fluffy cloud platforms |
+
+## Asset packs in `_assets`
+
+All 13 ansimuz packs are on my PC in `_assets/` (never committed). Copy only the images a game uses into `sprites/`.
+
+| Pack | License | What's useful |
+|---|---|---|
+| Sunny Land | CC0 | In use for Sunny Meadow. Also: props (bush, palm, pine, crate, sign, houses), gem and cherry items, `enemy-death` puff and `item-feedback` sparkle, opossum, frog, eagle. Skip `skulls.png` and `spike-skull.png` |
+| Sunny Land Add-On | CC0 | Mushroom spring (big, small), eagle dive and hurt, piranha plant that shoots seed balls, slug (hurt, stunned, and a "Poo Goo" attack: your call) |
+| SunnyLand Enemies 1 | CC0 | Bat (in use; also 4 "hanging" frames), bear, bunny, pig |
+| Enemies Pack | CC0 | Slime and beetle (good for Crystal Caves), dino, dog, vulture |
+| SunnyLand Forest | CC0 | Woods tiles and layers, props (mushrooms, tree, vine, house), bee, slug, piranha plant, chest (could hold the castle key), star, carrot, `enemy-death`, HUD |
+| Sunny Land Woods | CC0 | Giant tree-trunk tiles, branches, cloud/mountain/tree layers, ant, gator, grasshopper, acorn, `enemy-death`. Its demo has jump, hurt, item and bop sounds (OGG) |
+| Forest of Illusion | CC0 | Bright green forest tiles and layers |
+| Tall Forest | CC0 | Dark green forest tiles and layers, moss, plant and rock props |
+| Jungle Ruins | CC0 | Jungle tiles and layers with a stone ruin. Spare, could become a new world |
+| Magical Road | Free use, change and share, credit not required (older text license, same terms) | Pine forest tiles and layers, cloudy sky. Spare |
+| Sunnyland Winter Forest | CC0 | Snow tiles, mountains, sky, snowy pines and fences, owl, fox, yeti (small purple furball with teeth), fireball and fireball-hit, `enemy-death` |
+| Fort of Illusion | CC0 | Castle tiles, mountains, banner, flag, window, open and closed doors |
+| SunnyLand Music | CC0 | 17 OGG music tracks. Optional, since the game makes its own music in code |
+
+**Effects to try first:** swap the bat's spin-and-fade bop for an `enemy-death` puff, and add the `item-feedback` sparkle when a star is collected.
 
 ## Prompts
 
@@ -142,5 +164,4 @@ Each world needs a **ground** tile with a top edge and plain fill below, plus a 
 
 ## Licenses
 - **PixelLab art:** generated with my PixelLab account. Don't use it to train other AI models.
-- **Sunny Land, SunnyLand Forest and SunnyLand Enemies 1 (ansimuz):** CC0, so no credit is required. Thanks to ansimuz is still a nice touch for the README.
-- **Fort of Illusion and other ansimuz packs:** check each pack's page for its license before using it.
+- **ansimuz packs:** every pack in `_assets` is CC0 according to its `public-license.pdf`. Magical Road has only an older text license with the same terms: use, change and share freely, credit not required. No credit is required, but the README thanks ansimuz anyway. (Checked Dec 4, 2026, from the license files in the ZIPs, not the itch.io pages.)
