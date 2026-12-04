@@ -19,6 +19,14 @@ Steer your rocket through an asteroid field that keeps getting faster.
 
 New hazards start showing up after the first half minute or so, and later in Easy mode.
 
+**Boss waves**
+
+Every minute (every 90 seconds in Easy), a boss arrives and the regular rocks stop while you fight it. A blaster orb always drops when a boss shows up.
+- **Rock Titan:** a giant angry asteroid that sways back and forth and sheds small rocks.
+- **Alien Mothership:** a huge saucer that fires three laser bolts at a time (one at a time in Easy).
+
+Blast the boss before its 30-second timer runs out to win +300 (Titan) or +500 (Mothership) and a shower of stars. If time runs out, it flies away. Bosses take turns and get tougher each time they come back.
+
 **Two modes**
 - **Easy:** slower, smaller rocks, more stars and power-ups, and 3 hearts. Great for little pilots.
 - **Normal:** one hit and you're out, and the field speeds up fast.
@@ -43,6 +51,10 @@ Every star you collect adds a coin to your bank, in either mode. Spend coins in 
 | Flying Saucer ★220 | | |
 
 Anything you've bought can be switched back and forth for free. Every rocket has the same hit size.
+
+**Missions**
+
+Three missions are active at a time, like "Collect 10 stars in one run," "Blast a UFO" or "Beat the Alien Mothership." Finish one to earn bonus coins (10 to 80) and a new one takes its place. They start easy and get harder. A pop-up shows when a mission is completed mid-run, and the crash screen lists what you finished. Tap **Missions** on the start or crash screen to see your progress.
 
 **Controls**
 - Phone or tablet: drag anywhere on the screen to steer.
