@@ -12,6 +12,13 @@ Steer your rocket through an asteroid field that keeps getting faster.
 - **Blue orbs:** a shield that blocks one hit
 - **Green orbs:** a blaster that fires lasers automatically. Medium rocks take 2 hits, big rocks take 3, and big rocks split in two.
 
+**Watch out for**
+- **Comets:** a flashing **!** at the side of the screen warns that a comet is about to streak straight across. Dodge up or down.
+- **Space junk:** old satellites drift down in wobbly curves. Two blaster hits break one (+20).
+- **UFOs:** a flying saucer hovers near the top and drops slow green laser bolts. Three blaster hits knock it out (+50).
+
+New hazards start showing up after the first half minute or so, and later in Easy mode.
+
 **Two modes**
 - **Easy:** slower, smaller rocks, more stars and power-ups, and 3 hearts. Great for little pilots.
 - **Normal:** one hit and you're out, and the field speeds up fast.
