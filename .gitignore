@@ -1,0 +1,5 @@
+# Original asset packs (Sunny Land ZIPs etc.): kept on this PC, never uploaded to GitHub
+_assets/
+
+# Local preview settings for Claude Code
+.claude/

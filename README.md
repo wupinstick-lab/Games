@@ -85,6 +85,18 @@ Clear a level to unlock the next one on the map. Your best star count for each l
 - Hold jump to leap higher.
 - The map button at the top right takes you back to the map during a level.
 
+## ✨ Tanner's Big Rescue 2.0 (in progress)
+
+**Play:** https://wupinstick-lab.github.io/Games/Tanners-Big-Rescue-2/
+
+The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So far, Tanner, Caroline, the goblins, the bats, the stars and the hearts have new sprites, and Sunny Meadow has new scenery. More worlds are on the way.
+
+- Tanner has his **sword from the start**, so the sword button shows right away.
+- Controls are the same as the original.
+- 2.0 keeps **its own saved progress**, so playing it never changes your stars or levels in the original game.
+
+Pixel art made with PixelLab. The Sunny Meadow scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). Thank you!
+
 ## Tips
 
 - **Play like an app:** open a game link on a phone or tablet and choose **Share → Add to Home Screen**.
@@ -99,6 +111,9 @@ Games/
 │   └── index.html
 ├── Tanners-Big-Rescue/
 │   └── index.html
+├── Tanners-Big-Rescue-2/
+│   ├── index.html
+│   └── sprites/      pixel-art images for 2.0
 └── README.md
 ```
 
