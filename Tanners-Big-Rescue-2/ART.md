@@ -54,7 +54,7 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | Crystal Caves | ⬜ To do | PixelLab tileset generator | Dark rock, glowing crystals. No ansimuz pack fits |
 | Frosty Peaks | ⬜ To do | **Sunnyland Winter Forest** (ansimuz, CC0), or the PixelLab tileset generator | Snow tiles, mountains, sky, snowy pines and fences. Its colors are purple and pink dusk, not icy blue |
 | Volcano Valley | ⬜ To do | PixelLab tileset generator | Dark basalt with glowing cracks, plus lava. No ansimuz pack fits |
-| Goblin Castle | ⬜ To do | **Fort of Illusion** (ansimuz, CC0) | Stone battlements, torches, banner, flag, window, doors. A night scene |
+| Goblin Castle | ✅ Done | **Fort of Illusion** (ansimuz, CC0) | `sprites/fort/`: tileset (stone ground block and stone slab ledges), back (night sky), mountains, tower (`front.png` in the pack), plus Sunny Land spikes. Pits are shaded dark, and the tower is faded so it doesn't look like something to stand on. Not used yet: banner, doors, window, flag props |
 | Rainbow Sky (bonus) | ⬜ To do | PixelLab, or the sky from Sunny Land, Sunny Land Woods (`bg-clouds.png`) or Magical Road | Fluffy cloud platforms |
 
 ## Asset packs in `_assets`
