@@ -30,7 +30,7 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | Goblin | ✅ Done | `sprites/goblin.png` | Walk 6, bopped 9 (64 px cells). Also used for the Goblin King's minions |
 | Bat | ✅ Done | `sprites/bat.png` | From **SunnyLand Enemies 1** by ansimuz (CC0), not PixelLab. 3 flight frames of 53×57, facing right. When bopped, the code spins, shrinks and fades it |
 | Caroline | ✅ Done | `sprites/caroline.png` | **Faces the viewer (south)**, since she never walks. Row 1 is a worried idle (in the cage), row 2 is a happy cheer and hop (key found, rescued, bonus). 84 px cells |
-| Goblin King | ⬜ To do | `sprites/goblin-king.png` | Boss: idle/walk, attack, hurt, defeated |
+| Goblin King | ✅ Done | `sprites/goblin-king.png` | PixelLab Pro, 96 px canvas, goblin sprite as style image, Endesga 32. 112 px cells: walk 5 (played forward and back), attack 7 (stomp, used for the intro roar; frame 3 for jumps), hurt 7 (custom "ouch" flinch), defeated 9 (sits down). Dizzy stars and the key on his belt are drawn in code. Spare takes and all 8 rotations are in `_assets/goblin-king/` |
 
 ### Items
 

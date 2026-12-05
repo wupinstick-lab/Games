@@ -67,6 +67,15 @@ A remake of my kids' browser platformer **Tanner's Big Rescue**, swapping the co
 
 The config is `CARO`, with `drawCarolineVec` as the fallback.
 
+## Goblin King
+`sprites/goblin-king.png` comes from PixelLab Pro (96 px canvas, the goblin as style image, Endesga 32). It uses 112 px cells, feet at y=94, center x=58, drawn at scale 0.95 so he stands about 74 px tall, the same as the old drawn king. It faces east and is mirrored by `b.face`.
+- **Row 0:** walk (5 frames), played forward and back while he walks, and frame 0 while he waits by the throne.
+- **Row 1:** angry stomp (7 frames), looped during the intro roar. Frame 3 is used while he jumps.
+- **Row 2:** hurt (7 frames), played over the first 0.8 s of each bop.
+- **Row 3:** defeated (9 frames), played over 1.3 s, then he holds the sitting pose until he vanishes.
+
+The dizzy stars and the golden key on his belt are still drawn in code. The config is `KING` and `kingFrame(b)` picks the frame; `drawKingVec` is the fallback. **His hitbox is unchanged** (50×60). The PixelLab character (all 8 rotations and spare takes) is saved in `_assets/goblin-king/`.
+
 ## Bat
 `sprites/bat.png` is the bat from **SunnyLand Enemies 1** by ansimuz (CC0): 3 flight frames of 53×57 side by side, facing right, played 0-1-2-1 and drawn at scale 0.78. It's mirrored by flight direction. When bopped, the code spins, shrinks and fades it, since the pack has no bopped frames. The config is `BAT`, with `drawBatVec` as the fallback.
 
@@ -92,7 +101,7 @@ In 2.0, Tanner has his sword from the start. `SAVE.sword` is forced to true, the
 
 ## Next steps (in order)
 1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.
-2. The **Goblin King** (boss). Tanner, Caroline, the goblin and the bat are done.
+2. ~~The **Goblin King** (boss).~~ Done. Tanner, Caroline, the goblin, the bat and the Goblin King are all done.
 3. The remaining items (key, flags, spring, fireball, cage). See ART.md.
 4. **Tilesets and backgrounds** for the other five worlds. Sunny Meadow uses Sunny Land; SunnyLand Forest and Fort of Illusion are planned for Woods and Castle, and PixelLab's tileset generator for the rest. Keep one consistent pixel style.
 5. Each new sprite follows the same pattern as Tanner: a `sprites/<name>.png`, a config like `TSPR`, and the code-drawn version as the fallback.
