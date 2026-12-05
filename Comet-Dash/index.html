@@ -77,7 +77,24 @@ button.shopb{background:var(--gold);color:#2a1a00;box-shadow:0 5px 0 #a8740e;min
 .misdone{display:grid;gap:4px;color:#7dff8a;font-weight:700}.misdone:empty{display:none}
 h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;font-size:14px}.lives{letter-spacing:0}}.lives[hidden]{display:none}
 .pause{position:absolute;top:10px;right:10px;z-index:2;min-height:44px;width:44px;padding:0;background:#0d2a31cc;color:var(--ink);box-shadow:none;font-size:16px}
-@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+.trodone{display:grid;gap:4px;color:var(--gold);font-weight:700}.trodone:empty{display:none}
+.ttoast{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100% - 24px);white-space:nowrap;background:var(--gold);color:#2a1a00;border-radius:16px;padding:4px 12px 5px 6px;display:flex;align-items:center;gap:6px;text-align:left;box-shadow:0 4px 0 #a8740e,0 0 24px #ffd16688;pointer-events:none;animation:tpop .35s ease-out}
+.ttoast[hidden]{display:none}.ttoast canvas{position:static;inset:auto;width:30px;height:30px;flex:none}
+.ttoast b{display:block;font-size:12px;opacity:.75;line-height:1.2}.ttoast span{display:block;font-weight:700;font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+@keyframes tpop{0%{transform:translateX(-50%) translateY(-30px) scale(.8);opacity:0}70%{transform:translateX(-50%) translateY(3px) scale(1.04);opacity:1}100%{transform:translateX(-50%)}}
+.tlist{width:min(620px,100%);display:grid;gap:8px}
+.tier{font:20px/1 Bungee,Impact,sans-serif;margin:10px 0 2px;text-align:left}.tier.t0{color:#e0995a}.tier.t1{color:#d6dde6}.tier.t2{color:var(--gold)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px}
+.tro{background:#0d2a31;border:2px solid #1d4a52;border-radius:16px;padding:10px;display:grid;gap:5px;justify-items:center;align-content:start;text-align:center}
+.tro.got{border-color:var(--gold);background:radial-gradient(circle at 50% 18%,#1d4a52,#0d2a31 70%)}
+.tro canvas{position:static;inset:auto;display:block;width:64px;height:64px}
+.tro .tn{font-weight:700;line-height:1.2}.tro:not(.got) .tn{color:var(--dim)}
+.tro .tg{font-size:12.5px;color:var(--dim);line-height:1.3}.tro .td{font-size:12.5px;color:var(--gold);font-weight:700}
+.tro .mb{width:100%;height:8px;border-radius:99px;background:#071a1f;overflow:hidden}.tro .mb i{display:block;height:100%;background:var(--ice);border-radius:99px}
+.tro .tp{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tro .rw{font-size:12px;font-weight:700;color:#2a1a00;background:var(--gold);border-radius:99px;padding:2px 9px;line-height:1.35}.tro:not(.got) .rw{background:#1d4a52;color:var(--ink)}
+.item button.lockb{font-size:13px;line-height:1.2;padding:4px 10px;background:#1d4a52;color:var(--ink);box-shadow:none}.item button.lockb:disabled{opacity:.85}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}.ttoast{animation:none}}
 </style>
 </head>
 <body>
@@ -90,12 +107,13 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
     <canvas id="c"></canvas>
     <div class="snd"><button id="mBtn" aria-label="Music on/off">♪</button><button id="sBtn" aria-label="Sound effects on/off"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
     <button class="pause" id="pauseBtn" aria-label="Pause" hidden>II</button>
+    <div class="ttoast" id="ttoast" role="status" hidden><canvas id="tcup" width="60" height="60"></canvas><div><b id="tlab">Trophy earned:</b><span id="tname"></span></div></div>
     <div class="ov" id="startOv">
       <h2>Comet Dash</h2>
       <p>Drag anywhere to steer your rocket. Dodge the asteroids, grab the stars, and survive as the field speeds up. Grab a green orb to blast rocks for 10 seconds!</p>
       <div class="legend"><span><i style="background:var(--gold)"></i>Star +25</span><span><i style="background:var(--ice)"></i>Shield</span><span><i style="background:#7dff8a"></i>Blaster</span><span><i style="background:#c9a38a"></i>Avoid</span></div>
       <div class="modes"><button id="easyBtn" class="easy">Easy</button><button id="startBtn">Normal</button></div>
-      <div class="row2"><button id="shopBtn" class="shopb">Shop <span class="cn" id="shopCoins">★ 0</span></button><button id="topBtn" class="ghost">High scores</button><button id="misBtn" class="ghost">Missions</button></div>
+      <div class="row2"><button id="shopBtn" class="shopb">Shop <span class="cn" id="shopCoins">★ 0</span></button><button id="topBtn" class="ghost">High scores</button><button id="misBtn" class="ghost">Missions</button><button id="troBtn" class="ghost">Trophies</button></div>
       <p style="font-size:13px">Easy: slower rocks, more stars and 3 hearts. Great for little pilots!<br>Keyboard: arrows or WASD · P to pause</p>
     </div>
     <div class="ov shop" id="shopOv" hidden>
@@ -111,6 +129,12 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
       <div class="mlist" id="misList"></div>
       <button id="misBack">Back</button>
     </div>
+    <div class="ov shop" id="troOv" hidden>
+      <div class="shead"><h2>Trophies</h2><span class="bank" id="troCount">0 / 18</span></div>
+      <p>Trophies are yours to keep forever. Some of them unlock special rockets and trails in the Rocket Shop that coins can't buy!</p>
+      <div class="tlist" id="troList"></div>
+      <button id="troBack">Back</button>
+    </div>
     <div class="ov" id="topOv" hidden>
       <h2>High scores</h2>
       <div class="tabs"><button id="tabE" class="tab">Easy</button><button id="tabN" class="tab">Normal</button></div>
@@ -125,11 +149,12 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
       <p id="overMsg">Nice flying.</p>
       <p id="coinMsg" class="coinmsg"></p>
       <div id="misDone" class="misdone"></div>
+      <div id="troDone" class="trodone"></div>
       <form id="entry" class="entry" hidden autocomplete="off"><label for="ini">New high score! Type your initials:</label>
         <div class="erow"><input id="ini" maxlength="3" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="Your initials"><button type="submit">Save</button></div></form>
       <ol id="board" class="board"></ol>
       <button id="againBtn">Play again</button>
-      <div class="row2"><button id="modeBtn" class="ghost">Change mode</button><button id="shopBtn2" class="ghost">Shop</button><button id="misBtn2" class="ghost">Missions</button></div>
+      <div class="row2"><button id="modeBtn" class="ghost">Change mode</button><button id="shopBtn2" class="ghost">Shop</button><button id="misBtn2" class="ghost">Missions</button><button id="troBtn2" class="ghost">Trophies</button></div>
     </div>
   </div>
 </div>
@@ -212,7 +237,8 @@ const SFX={
   bossWarn:()=>{for(let i=0;i<4;i++){tone(660,.18,'sawtooth',.16,0,i*.36);tone(440,.18,'sawtooth',.16,0,i*.36+.18)}},
   bossHit:()=>tone(1600,.05,'square',.06,900),
   bossBoom:()=>{noise(1.4,.9,3000);tone(200,1.1,'sawtooth',.4,35);seq([523,659,784,1047,1319],.09,'square',.28)},
-  best:()=>seq([784,988,1175,1568],.1,'square',.3)
+  best:()=>seq([784,988,1175,1568],.1,'square',.3),
+  trophy:()=>{seq([1047,1319,1568,2093],.07,'triangle',.45);tone(2637,.55,'sine',.22,0,.3);tone(3136,.7,'sine',.16,0,.4);tone(4186,.5,'sine',.08,0,.5)}
 };
 const NN={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
 const hz=n=>{if(n==='-')return 0;const m=n.match(/^([A-G]#?)(\d)$/);return 440*2**((NN[m[1]]+12*(+m[2]+1)-69)/12)};
@@ -241,9 +267,12 @@ const SKINS=[
  {id:'pink',name:'Pink Comet',price:50,shape:'rocket',c:['#ffd6ea','#ff7ab8','#d9468c'],fin:'#b0306e'},
  {id:'gold',name:'Golden Star',price:80,shape:'rocket',c:['#fff3b8','#ffd166','#d9a21b'],fin:'#a8740e'},
  {id:'shark',name:'Space Shark',price:140,shape:'shark',c:['#c2d6e2','#8eabbb','#5d7887'],fin:'#3d5562'},
- {id:'ufo',name:'Flying Saucer',price:220,shape:'ufo',c:['#e0e6ee','#a9b4c4','#6d7a8c'],fin:'#7dff8a'}];
+ {id:'ufo',name:'Flying Saucer',price:220,shape:'ufo',c:['#e0e6ee','#a9b4c4','#6d7a8c'],fin:'#7dff8a'},
+ {id:'trophy',name:'Trophy Rocket',price:0,tro:'boss',shape:'rocket',c:['#ffffff','#d6dde6','#7d8a9c'],fin:'#d9a21b'},
+ {id:'saucer',name:'Captured Saucer',price:0,tro:'mother',shape:'ufo',c:['#d0ffbf','#7dff8a','#2a8a3a'],fin:'#eaf6f4'},
+ {id:'legend',name:'Legend Rocket',price:0,tro:'legend',shape:'rocket',c:['#fff','#fff','#fff'],fin:'#ff6b4a'}];
 const TRAILS=[
- {id:'flame',name:'Flame',price:0},{id:'rainbow',name:'Rainbow',price:30},{id:'sparkle',name:'Sparkles',price:50},{id:'bubbles',name:'Bubbles',price:70}];
+ {id:'flame',name:'Flame',price:0},{id:'rainbow',name:'Rainbow',price:30},{id:'sparkle',name:'Sparkles',price:50},{id:'bubbles',name:'Bubbles',price:70},{id:'shooting',name:'Shooting Star',price:0,tro:'hoard'}];
 const UPS=[
  {id:'shield',name:'Longer Shield',desc:'Shields last longer',icon:'S',col:'#7fe3ff',cost:[30,60,100]},
  {id:'blaster',name:'Longer Blaster',desc:'Blaster fires longer',icon:'B',col:'#7dff8a',cost:[30,60,100]},
@@ -257,18 +286,33 @@ function paintRocket(c,sk,fl){
   if(sk.shape==='ufo'){
     c.fillStyle='rgba(125,255,138,.35)';c.beginPath();c.moveTo(-8,6);c.lineTo(8,6);c.lineTo(4+fl*.2,6+fl);c.lineTo(-4-fl*.2,6+fl);c.fill();
     const g=c.createLinearGradient(0,-4,0,8);g.addColorStop(0,sk.c[0]);g.addColorStop(1,sk.c[2]);c.fillStyle=g;c.beginPath();c.ellipse(0,2,20,7,0,0,7);c.fill();
-    c.fillStyle='rgba(127,227,255,.85)';c.beginPath();c.ellipse(0,-3,9,9,0,Math.PI,0);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(-3,-7,2,0,7);c.fill();
+    c.fillStyle='rgba(127,227,255,.85)';c.beginPath();c.ellipse(0,-3,9,9,0,Math.PI,0);c.fill();if(sk.id==='saucer'){c.fillStyle='#3fcf55';c.beginPath();c.ellipse(1,-4.5,4.2,5,0,0,7);c.fill();c.strokeStyle='#3fcf55';c.lineWidth=1.2;c.beginPath();c.moveTo(-1,-9);c.lineTo(-3,-12.5);c.moveTo(3,-9);c.lineTo(5,-12.5);c.stroke();c.fillStyle='#071a1f';c.beginPath();c.arc(-.6,-5.5,1.2,0,7);c.arc(2.6,-5.5,1.2,0,7);c.fill()}c.fillStyle='#fff';c.beginPath();c.arc(-3,-7,2,0,7);c.fill();
     for(let i=-2;i<=2;i++){c.fillStyle=(Math.floor(t*6)+i)%2?'#ffd166':sk.fin;c.beginPath();c.arc(i*7,3,1.8,0,7);c.fill()}return}
   c.fillStyle='#ffd166';c.beginPath();c.moveTo(-6,14);c.lineTo(0,14+fl);c.lineTo(6,14);c.fill();
-  c.fillStyle=sk.fin;c.beginPath();c.moveTo(-14,12);c.lineTo(-8,0);c.lineTo(-8,14);c.fill();c.beginPath();c.moveTo(14,12);c.lineTo(8,0);c.lineTo(8,14);c.fill();
+  const lh=t*90;c.fillStyle=sk.id==='legend'?`hsl(${(lh+180)%360},90%,60%)`:sk.fin;c.beginPath();c.moveTo(-14,12);c.lineTo(-8,0);c.lineTo(-8,14);c.fill();c.beginPath();c.moveTo(14,12);c.lineTo(8,0);c.lineTo(8,14);c.fill();
   if(sk.shape==='shark'){c.beginPath();c.moveTo(-2,-6);c.lineTo(-13,-14);c.lineTo(-7,-2);c.fill()}
-  const g=c.createLinearGradient(-9,0,9,0);g.addColorStop(0,sk.c[0]);g.addColorStop(.5,sk.c[1]);g.addColorStop(1,sk.c[2]);
+  const g=c.createLinearGradient(-9,0,9,0);if(sk.id==='legend'){g.addColorStop(0,`hsl(${lh%360},100%,80%)`);g.addColorStop(.5,`hsl(${(lh+60)%360},100%,63%)`);g.addColorStop(1,`hsl(${(lh+120)%360},90%,48%)`)}else{g.addColorStop(0,sk.c[0]);g.addColorStop(.5,sk.c[1]);g.addColorStop(1,sk.c[2])}
   c.fillStyle=g;c.beginPath();c.moveTo(0,-22);c.quadraticCurveTo(10,-8,9,14);c.lineTo(-9,14);c.quadraticCurveTo(-10,-8,0,-22);c.fill();
   if(sk.shape==='shark'){c.fillStyle='#fff';c.beginPath();c.moveTo(-6,-12);c.quadraticCurveTo(0,-8,6,-12);c.lineTo(5,-10);c.lineTo(3,-12);c.lineTo(1,-9.5);c.lineTo(-1,-12);c.lineTo(-3,-9.5);c.lineTo(-5,-11.5);c.fill();
     c.fillStyle='#1d2a33';c.beginPath();c.arc(-4,-15,1.4,0,7);c.arc(4,-15,1.4,0,7);c.fill();c.fillStyle='#dfe9ef';c.beginPath();c.ellipse(0,4,5,8,0,0,7);c.fill()}
   else{c.fillStyle='#eaf6f4';c.beginPath();c.arc(0,-4,4.5,0,7);c.fill();c.fillStyle='#7fe3ff';c.beginPath();c.arc(.8,-4.8,2.6,0,7);c.fill()}
   if(sk.id==='gold'){c.fillStyle='#fff';drawStarC(c,0,7,3.5,0);c.fill()}
-  if(sk.id==='pink'){c.fillStyle='#fff';c.beginPath();c.moveTo(0,10.5);c.bezierCurveTo(-5,6.5,-3.5,2.5,0,4.6);c.bezierCurveTo(3.5,2.5,5,6.5,0,10.5);c.fill()}}
+  if(sk.id==='pink'){c.fillStyle='#fff';c.beginPath();c.moveTo(0,10.5);c.bezierCurveTo(-5,6.5,-3.5,2.5,0,4.6);c.bezierCurveTo(3.5,2.5,5,6.5,0,10.5);c.fill()}
+  if(sk.id==='trophy'){c.fillStyle='#ffd166';c.beginPath();c.moveTo(0,-22);c.quadraticCurveTo(4.6,-17.5,5.8,-13.5);c.lineTo(-5.8,-13.5);c.quadraticCurveTo(-4.6,-17.5,0,-22);c.fill();
+    c.save();c.translate(-5.4,2.4);c.scale(.17,.17);paintCup(c,2,true);c.restore()}
+  if(sk.id==='legend'){c.fillStyle='#fff';drawStarC(c,0,7,3.4+Math.sin(t*6)*.9,t*2);c.fill();
+    for(let i=0;i<3;i++){const a=t*3+i*2.1,tw=(Math.sin(t*7+i*2)+1)/2;c.globalAlpha=tw;c.fillStyle='#fff';drawStarC(c,Math.cos(a)*14,-4+Math.sin(a)*14,2.2,0);c.fill()}c.globalAlpha=1}}
+function paintCup(c,tier,on){
+  const P=on?[['#f6c896','#cd7f32','#7a4416'],['#ffffff','#c9d2de','#6f7c8e'],['#fff6c8','#ffd166','#b57d0c']][tier]:['#7d9396','#4e6468','#2c3d41'];
+  const g=c.createLinearGradient(14,0,50,0);g.addColorStop(0,P[0]);g.addColorStop(.45,P[1]);g.addColorStop(1,P[2]);
+  c.strokeStyle=P[2];c.lineWidth=4;c.beginPath();c.arc(15,21,8,Math.PI*.5,Math.PI*1.5);c.stroke();c.beginPath();c.arc(49,21,8,-Math.PI*.5,Math.PI*.5);c.stroke();
+  c.fillStyle=g;c.beginPath();c.moveTo(14,10);c.lineTo(50,10);c.quadraticCurveTo(50,38,32,40);c.quadraticCurveTo(14,38,14,10);c.fill();
+  c.fillStyle=P[0];c.fillRect(12,7,40,4);c.fillStyle=P[2];c.fillRect(28,39,8,8);
+  c.fillStyle=g;c.fillRect(21,46,22,5);c.fillStyle=P[2];c.fillRect(16,51,32,7);c.fillStyle=P[0];c.fillRect(16,51,32,2);
+  c.fillStyle=on?'rgba(255,255,255,.9)':'rgba(160,185,188,.6)';drawStarC(c,32,23,7,0);c.fill();
+  c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(20,21,2.4,8,-.15,0,7);c.fill()}
+function paintLock(c,x,y){c.strokeStyle='#eaf6f4';c.lineWidth=4;c.beginPath();c.arc(x,y-7,8,Math.PI,0);c.lineTo(x+8,y);c.moveTo(x-8,y-7);c.lineTo(x-8,y);c.stroke();
+  c.fillStyle='#ffd166';c.beginPath();c.roundRect?c.roundRect(x-13,y-3,26,20,4):c.rect(x-13,y-3,26,20);c.fill();c.fillStyle='#2a1a00';c.beginPath();c.arc(x,y+5,3,0,7);c.fill();c.fillRect(x-1.5,y+5,3,7)}
 function drawStarC(c,x,y,r,a){c.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,an=a+i*Math.PI/5-Math.PI/2;c.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr)}c.closePath()}
 function paintTrail(c,type,pts){
   c.globalCompositeOperation='lighter';
@@ -278,6 +322,8 @@ function paintTrail(c,type,pts){
     else if(type==='bubbles'){if(i%3===0){const r=3.5+(1-k)*6.5,a=.35+.65*k,bx=p.x+Math.sin(i*1.3+t*3)*(4+(1-k)*8),by=yy+(1-k)*6;
       c.globalCompositeOperation='source-over';c.fillStyle=`rgba(140,230,255,${.18*a})`;c.strokeStyle=`rgba(190,245,255,${.95*a})`;c.lineWidth=2;
       c.beginPath();c.arc(bx,by,r,0,7);c.fill();c.stroke();c.fillStyle=`rgba(255,255,255,${.9*a})`;c.beginPath();c.arc(bx-r*.35,by-r*.4,r*.28,0,7);c.fill();c.globalCompositeOperation='lighter'}}
+    else if(type==='shooting'){const y2=p.y+(1-k)*44;c.fillStyle=`rgba(255,185,60,${k*.38})`;c.beginPath();c.arc(p.x,y2,8*k+2,0,7);c.fill();c.fillStyle=`rgba(255,245,200,${k*.75})`;c.beginPath();c.arc(p.x,y2,2.4*k+1,0,7);c.fill();
+      if((i*5+Math.floor(t*14))%3===0){const gx=p.x+Math.sin(i*2.3+t*5)*(4+(1-k)*10);c.fillStyle=i%2?`rgba(255,255,255,${.35+.65*k})`:`rgba(255,215,90,${.4+.6*k})`;drawStarC(c,gx,y2+Math.cos(i*1.9+t*3)*5,2+3.2*k,t*4+i);c.fill()}}
     else{c.fillStyle=`rgba(255,${120+k*100},60,${k*0.35})`;c.beginPath();c.arc(p.x,yy,6*k+2,0,7);c.fill()}});
   c.globalCompositeOperation='source-over'}
 const skin=()=>SKINS.find(k=>k.id===SH.rocket)||SKINS[0];
@@ -287,16 +333,17 @@ function renderShop(){
   updCoins();document.querySelectorAll('#shopOv .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===shopTab));
   let h='';
   if(shopTab==='rockets'||shopTab==='trails'){const list=shopTab==='rockets'?SKINS:TRAILS,own=shopTab==='rockets'?SH.rockets:SH.trails,eq=shopTab==='rockets'?SH.rocket:SH.trail;
-    for(const it of list){const o=own.includes(it.id),e=eq===it.id;
-      h+=`<div class="item${e?' eq':''}"><canvas width="192" height="192" data-k="${it.id}"></canvas><div class="nm">${it.name}</div>
-        <button data-buy="${it.id}" class="${o?'own':''}" ${e||(!o&&SH.coins<it.price)?'disabled':''}>${e?'Using':o?'Use':'Buy · ★ '+it.price}</button></div>`}}
+    for(const it of list){const o=owns(it,own),e=eq===it.id,lk=!!it.tro&&!o;
+      h+=`<div class="item${e?' eq':''}"><canvas width="192" height="192" data-k="${it.id}" data-lk="${lk?1:0}"></canvas><div class="nm">${it.name}</div>${it.tro?`<div class="ds">${o?'Trophy reward':'Trophy reward · locked'}</div>`:''}
+        <button data-buy="${it.id}" class="${o?'own':''}${lk?' lockb':''}" ${e||lk||(!o&&SH.coins<it.price)?'disabled':''}>${e?'Using':o?'Use':lk?'Earn the '+tname(it.tro)+' trophy':'Buy · ★ '+it.price}</button></div>`}}
   else for(const u of UPS){const lv=SH.up[u.id],max=lv>=u.cost.length;
     h+=`<div class="item"><div class="upic" style="color:${u.col}">${u.icon}</div><div class="nm">${u.name}</div><div class="ds">${u.desc}</div><div class="dots">${'●'.repeat(lv)}${'○'.repeat(u.cost.length-lv)}</div>
       <button data-up="${u.id}" ${max||SH.coins<u.cost[lv]?'disabled':''}>${max?'Maxed out':'Upgrade · ★ '+u.cost[lv]}</button></div>`}
   $('items').innerHTML=h;
-  for(const cv2 of $('items').querySelectorAll('canvas')){const c=cv2.getContext('2d'),id=cv2.dataset.k;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,96,96);
+  for(const cv2 of $('items').querySelectorAll('canvas')){const c=cv2.getContext('2d'),id=cv2.dataset.k,lk=cv2.dataset.lk==='1';c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,96,96);if(lk)c.globalAlpha=.3;
     if(shopTab==='rockets'){c.translate(48,46);c.scale(1.5,1.5);paintRocket(c,SKINS.find(k=>k.id===id),12)}
-    else{const pts=[];for(let i=0;i<14;i++)pts.push({x:48+Math.sin(i*.5)*6,y:86-i*3.2});paintTrail(c,id,pts);c.translate(48,30);c.scale(1.1,1.1);paintRocket(c,skin(),10)}}
+    else{const pts=[];for(let i=0;i<14;i++)pts.push({x:48+Math.sin(i*.5)*6,y:86-i*3.2});paintTrail(c,id,pts);c.translate(48,30);c.scale(1.1,1.1);paintRocket(c,skin(),10)}
+    if(lk){c.setTransform(2,0,0,2,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';paintLock(c,48,52)}}
 }
 function openShop(from){shopFrom=from;show(from,0);show('shopOv',1);renderShop()}
 // ---------- boss waves ----------
@@ -385,8 +432,68 @@ function renderMissions(){$('misCount').textContent=`${MS.done} done`;
     lab=d.s==='time'?`${Math.min(v,d.n)}s / ${d.n}s`:`${Math.min(v,d.n).toLocaleString()} / ${d.n.toLocaleString()}`;
     return `<div class="mis"><div class="mt">${esc(d.t)}</div><div class="mr">★ ${d.c}</div><div class="mb"><i style="width:${p}%"></i></div><div class="mp">${d.run?'Best run: ':'So far: '}${lab}</div></div>`}).join('')}
 function drawMToast(){if(!mtoast||state!=='play')return;const a=Math.min(1,mtoast.t*2);ctx.save();ctx.globalAlpha=a;ctx.font='bold 15px Rubik,sans-serif';ctx.textAlign='center';
-  const w=ctx.measureText(mtoast.text).width+28,y=boss?112:70;ctx.fillStyle='#ffd166';ctx.beginPath();ctx.roundRect?ctx.roundRect(W/2-w/2,y-18,w,30,15):ctx.rect(W/2-w/2,y-18,w,30);ctx.fill();
+  const w=ctx.measureText(mtoast.text).width+28,y=(boss?112:70)+(tBusy?56:0);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.roundRect?ctx.roundRect(W/2-w/2,y-18,w,30,15):ctx.rect(W/2-w/2,y-18,w,30);ctx.fill();
   ctx.fillStyle='#2a1a00';ctx.fillText(mtoast.text,W/2,y+2);ctx.restore()}
+// ---------- trophies ----------
+// Lifetime totals reuse the mission totals (MS.tot) plus the current run (RS) while a run is live.
+let live=false,runT=[];
+const LT=k=>TOT(k)+(live?(RS[k]||0):0);
+const shopItems=()=>[...SKINS.map(x=>[x,SH.rockets]),...TRAILS.map(x=>[x,SH.trails])].filter(([x])=>!x.tro);
+const TROPHIES=[
+ {id:'first',tier:0,name:'First Flight',goal:'Finish your first run',n:1,u:'run',v:()=>TR.runs},
+ {id:'stars',tier:0,name:'Star Collector',goal:'Collect 100 stars in total',n:100,u:'stars',v:()=>LT('stars')},
+ {id:'rocks',tier:0,name:'Rock Breaker',goal:'Blast 25 rocks in total',n:25,u:'rocks',v:()=>LT('rocks')},
+ {id:'shield',tier:0,name:'Shield Saver',goal:'Block 5 hits with shields in total',n:5,u:'blocks',v:()=>LT('blocks')},
+ {id:'comets',tier:0,name:'Comet Dodger',goal:'Dodge 10 comets in total',n:10,u:'comets',v:()=>LT('comets')},
+ {id:'shopper',tier:0,name:'Shopper',goal:'Buy your first item in the Rocket Shop',n:1,u:'item',v:()=>TR.bought},
+ {id:'boss',tier:1,name:'Boss Buster',goal:'Beat your first boss',n:1,u:'boss',v:()=>LT('bosses')},
+ {id:'ufos',tier:1,name:'UFO Hunter',goal:'Blast 10 UFOs in total',n:10,u:'UFOs',v:()=>LT('ufos')},
+ {id:'junk',tier:1,name:'Junk Collector',goal:'Break 25 pieces of space junk in total',n:25,u:'pieces',v:()=>LT('junk')},
+ {id:'high',tier:1,name:'High Flyer',goal:'Score 5,000 in one run',n:5000,u:'score',v:()=>Math.max(TR.best,live?Math.floor(score):0)},
+ {id:'surv',tier:1,name:'Survivor',goal:'Survive 3 minutes in one run',n:180,u:'time',v:()=>Math.max(TR.longest,live?Math.floor(t):0)},
+ {id:'master',tier:1,name:'Mission Master',goal:'Complete 15 missions',n:15,u:'missions',v:()=>MS.done},
+ {id:'titan',tier:2,name:'Titan Slayer',goal:'Beat the Rock Titan 5 times',n:5,u:'Titans',v:()=>LT('bosses')-LT('ships')},
+ {id:'mother',tier:2,name:'Mothership Down',goal:'Beat the Alien Mothership 5 times',n:5,u:'Motherships',v:()=>LT('ships')},
+ {id:'hoard',tier:2,name:'Star Hoarder',goal:'Collect 1,000 stars in total',n:1000,u:'stars',v:()=>LT('stars')},
+ {id:'legend',tier:2,name:'Legend',goal:'Score 15,000 in one run',n:15000,u:'score',v:()=>Math.max(TR.best,live?Math.floor(score):0)},
+ {id:'marathon',tier:2,name:'Marathon',goal:'Survive 6 minutes in one run',n:360,u:'time',v:()=>Math.max(TR.longest,live?Math.floor(t):0)},
+ {id:'complete',tier:2,name:'Completionist',goal:'Own every rocket and trail in the shop',get n(){return shopItems().length},u:'items',v:()=>shopItems().filter(([x,own])=>own.includes(x.id)).length}];
+let TR={got:{},runs:0,best:0,longest:0,bought:0},trNew=true;
+try{const v=JSON.parse(localStorage.getItem('cometTrophies')||'null');if(v&&typeof v.got==='object'){TR=Object.assign(TR,v);trNew=false}}catch(e){}
+const saveTR=()=>{try{localStorage.setItem('cometTrophies',JSON.stringify(TR))}catch(e){}};
+const hasT=id=>!!TR.got[id],tname=id=>(TROPHIES.find(d=>d.id===id)||{}).name;
+const owns=(it,own)=>it.tro?hasT(it.tro):own.includes(it.id);
+const rewardOf=id=>{const r=SKINS.find(x=>x.tro===id)||TRAILS.find(x=>x.tro===id);return r?r.name+(TRAILS.includes(r)?' trail':''):''};
+function checkTrophies(silent){let n=0;
+  for(const d of TROPHIES){if(TR.got[d.id]||d.v()<d.n)continue;TR.got[d.id]=Date.now();n++;runT.push(d);if(!silent)queueToast('Trophy earned:',d.name+'!',d.tier)}
+  if(n){saveTR();if(!$('shopOv').hidden)renderShop();if(!$('troOv').hidden)renderTrophies()}return n}
+function endRunTrophies(){TR.runs++;TR.best=Math.max(TR.best,Math.floor(score));TR.longest=Math.max(TR.longest,Math.floor(t));live=false;saveTR();checkTrophies();
+  $('troDone').innerHTML=runT.map(d=>`<div>🏆 Trophy earned: ${esc(d.name)}${rewardOf(d.id)?` (unlocks ${esc(rewardOf(d.id))})`:''}</div>`).join('')}
+// Award trophies from saves made before trophies existed.
+function retroTrophies(){let ev=MS.done>0||Object.values(MS.tot).some(v=>v>0);
+  for(const m of ['easy','normal']){const a=localTop(m);if(a.length){ev=true;TR.best=Math.max(TR.best,a[0].s|0)}}
+  for(let i=0;i<MS.next;i++){const d=mdef(i);if(!d.run||(d.s!=='score'&&d.s!=='time'))continue;const a=MS.active.find(x=>x.i===i),v=a?a.best|0:d.n;
+    if(d.s==='score')TR.best=Math.max(TR.best,v);else TR.longest=Math.max(TR.longest,v)}
+  if(ev&&!TR.runs)TR.runs=1;
+  if(SH.rockets.length>1||SH.trails.length>1||Object.values(SH.up).some(v=>v>0))TR.bought=1}
+let tq=[],tBusy=false;
+function queueToast(a,b,tier){tq.push([a,b,tier]);if(!tBusy)nextToast()}
+function nextToast(){const el=$('ttoast'),x=tq.shift();el.hidden=true;if(!x){tBusy=false;return}tBusy=true;
+  $('tlab').textContent=x[0];$('tname').textContent=x[1];const c=$('tcup').getContext('2d');c.setTransform(60/64,0,0,60/64,0,0);c.clearRect(0,0,64,64);paintCup(c,x[2],true);
+  el.style.top=(state==='play'&&boss&&!boss.leaving?98:60)+'px';void el.offsetWidth;el.hidden=false;SFX.trophy();setTimeout(nextToast,2800)}
+const fmtDate=ts=>new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function fmtProg(d,v){if(d.u==='time')return `Best: ${mmss(v)} / ${mmss(d.n)}`;if(d.u==='score')return `Best: ${v.toLocaleString()} / ${d.n.toLocaleString()}`;return `${v.toLocaleString()} / ${d.n.toLocaleString()} ${d.u}`}
+function renderTrophies(){const got=TROPHIES.filter(d=>TR.got[d.id]).length;$('troCount').textContent=`${got} / ${TROPHIES.length} trophies`;let h='';
+  ['Bronze','Silver','Gold'].forEach((tn,ti)=>{h+=`<h3 class="tier t${ti}">${tn}</h3><div class="tgrid">`;
+    for(const d of TROPHIES.filter(x=>x.tier===ti)){const g=TR.got[d.id],v=Math.max(0,Math.min(d.v(),d.n)),rw=rewardOf(d.id);
+      h+=`<div class="tro${g?' got':''}"><canvas width="128" height="128" data-t="${ti}" data-on="${g?1:0}"></canvas><div class="tn">${d.name}</div><div class="tg">${d.goal}</div>`+
+        (g?`<div class="td">Earned ${fmtDate(g)}</div>`:`<div class="mb"><i style="width:${v/d.n*100}%"></i></div><div class="tp">${fmtProg(d,v)}</div>`)+
+        (rw?`<div class="rw">${g?'Unlocked':'Unlocks'}: ${rw}</div>`:'')+`</div>`}
+    h+='</div>'});
+  $('troList').innerHTML=h;
+  for(const cv2 of $('troList').querySelectorAll('canvas')){const c=cv2.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,64,64);paintCup(c,+cv2.dataset.t,cv2.dataset.on==='1')}}
+retroTrophies();saveTR();{const n=checkTrophies(true);runT=[];if(n&&trNew)setTimeout(()=>queueToast('Welcome back!',`${n} trophies earned`,2),600)}
 function hurtShip(hx,hy,col){if(ship.inv>0)return false;const vib=n=>{if(navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
   if(ship.shield>0){RS.blocks++;SFX.shieldHit();burst(hx,hy,col,18,220);ship.shield=0;ship.inv=1;shake=8;return true}
   if(lives>1){lives--;showLives();SFX.shieldHit();burst(ship.x,ship.y,'#ff6b4a',24,220);burst(hx,hy,col,14,200);ship.inv=2.2;shake=10;vib(60);return true}
@@ -402,13 +509,13 @@ let drag=null;
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;drag={px:e.clientX,py:e.clientY,sx:ship.x,sy:ship.y};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const k=1.25;ship.x=Math.min(Math.max(drag.sx+(e.clientX-drag.px)*k,18),W-18);ship.y=Math.min(Math.max(drag.sy+(e.clientY-drag.py)*k,24),H-24)});
 const end=()=>drag=null;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(!$('topOv').hidden||!$('shopOv').hidden||!$('misOv').hidden)return;keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='p')togglePause();if(e.key==='Enter'&&state!=='play'&&state!=='pause'){savePending();start()}if(e.key.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(!$('topOv').hidden||!$('shopOv').hidden||!$('misOv').hidden||!$('troOv').hidden)return;keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='p')togglePause();if(e.key==='Enter'&&state!=='play'&&state!=='pause'){savePending();start()}if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 function show(id,on){$(id).hidden=!on}
-function start(){ensureAudio();reset();state='play';startMusic();show('startOv',0);show('overOv',0);show('pauseOv',0);show('pauseBtn',1);last=performance.now()}
+function start(){ensureAudio();reset();live=true;runT=[];state='play';startMusic();show('startOv',0);show('overOv',0);show('pauseOv',0);show('pauseBtn',1);last=performance.now()}
 function togglePause(){if(state==='play'){state='pause';show('pauseOv',1)}else if(state==='pause'){state='play';show('pauseOv',0);last=performance.now()}}
-function gameOver(){endRunMissions();$('misDone').innerHTML=doneRun.map(x=>`<div>${esc(x)}</div>`).join('');state='over';show('pauseBtn',0);const s=Math.floor(score);$('final').textContent=s;
+function gameOver(){endRunMissions();endRunTrophies();$('misDone').innerHTML=doneRun.map(x=>`<div>${esc(x)}</div>`).join('');state='over';show('pauseBtn',0);const s=Math.floor(score);$('final').textContent=s;
   let msg=s<100?'Warming up. Try again!':s<400?'Nice flying, pilot.':s<1000?'Ace reflexes!':'Legendary run!';
   if(coinsRun){SH.coins+=coinsRun;saveShop()}updCoins();$('coinMsg').textContent=coinsRun?`+${coinsRun} coins for the Rocket Shop (you have ★ ${SH.coins})`:`You have ★ ${SH.coins} coins`;
   const top=getTop(mode),qual=s>0&&(top.length<5||s>top[top.length-1].s);
@@ -426,14 +533,16 @@ function savePending(){if(!pending)return -1;let n=($('ini').value||'').toUpperC
 $('entry').addEventListener('submit',e=>{e.preventDefault();const m=mode,i=savePending();renderBoard($('board'),m,i);SFX.star()});
 $('ini').addEventListener('input',()=>{const v=$('ini').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);if(v!==$('ini').value)$('ini').value=v});
 $('misBtn').onclick=()=>{misFrom='startOv';show('startOv',0);show('misOv',1);renderMissions()};$('misBtn2').onclick=()=>{savePending();misFrom='overOv';show('overOv',0);show('misOv',1);renderMissions()};$('misBack').onclick=()=>{show('misOv',0);show(misFrom,1)};let misFrom='startOv';
+let troFrom='startOv';function openTro(from){troFrom=from;show(from,0);show('troOv',1);renderTrophies();$('troOv').scrollTop=0}
+$('troBtn').onclick=()=>openTro('startOv');$('troBtn2').onclick=()=>{savePending();openTro('overOv')};$('troBack').onclick=()=>{show('troOv',0);show(troFrom,1)};
 $('shopBtn').onclick=()=>openShop('startOv');$('shopBtn2').onclick=()=>{savePending();openShop('overOv')};$('shopBack').onclick=()=>{show('shopOv',0);show(shopFrom,1)};
 document.querySelectorAll('#shopOv .tab').forEach(b=>b.onclick=()=>{shopTab=b.dataset.t;renderShop()});
 $('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ensureAudio();
   if(b.dataset.buy){const id=b.dataset.buy,isR=shopTab==='rockets',list=isR?SKINS:TRAILS,own=isR?SH.rockets:SH.trails,it=list.find(x=>x.id===id);
-    if(!own.includes(id)){if(SH.coins<it.price)return;SH.coins-=it.price;own.push(id);SFX.power()}else SFX.star();
+    if(it.tro){if(!hasT(it.tro))return;SFX.star()}else if(!own.includes(id)){if(SH.coins<it.price)return;SH.coins-=it.price;own.push(id);TR.bought=1;saveTR();SFX.power()}else SFX.star();
     if(isR)SH.rocket=id;else SH.trail=id}
-  if(b.dataset.up){const u=UPS.find(x=>x.id===b.dataset.up),lv=SH.up[u.id];if(lv>=u.cost.length||SH.coins<u.cost[lv])return;SH.coins-=u.cost[lv];SH.up[u.id]++;SFX.power()}
-  saveShop();renderShop()});
+  if(b.dataset.up){const u=UPS.find(x=>x.id===b.dataset.up),lv=SH.up[u.id];if(lv>=u.cost.length||SH.coins<u.cost[lv])return;SH.coins-=u.cost[lv];SH.up[u.id]++;TR.bought=1;saveTR();SFX.power()}
+  saveShop();renderShop();checkTrophies()});
 updCoins();
 let tabM='normal';
 setTimeout(()=>{afterShared();flushQ().then(refreshShared)},0);function showTop(m){tabM=m;renderBoard($('topList'),m);$('tabE').classList.toggle('on',m==='easy');$('tabN').classList.toggle('on',m==='normal')}
@@ -464,7 +573,7 @@ function update(dt){
     gunT-=dt;if(gunT<=0){guns.push({x:30+Math.random()*(W-60),y:-20,vy:115,a:0});gunT=E()?9+Math.random()*5:14+Math.random()*7}
     if(ship.gun>0){ship.gun-=dt;if(ship.gun<=0)SFX.powerDown();fireT-=dt;if(fireT<=0){fireT=.13;lasers.push({x:ship.x-9,y:ship.y-8},{x:ship.x+9,y:ship.y-8});SFX.laser()}}
     if(ship.shield>0)ship.shield-=dt;if(ship.inv>0)ship.inv-=dt;
-    ship.trail.push({x:ship.x,y:ship.y+16});if(ship.trail.length>14)ship.trail.shift();
+    ship.trail.push({x:ship.x,y:ship.y+16});while(ship.trail.length>(SH.trail==='shooting'?26:14))ship.trail.shift();
   }
   for(const r of rocks){r.y+=r.vy*dt;r.x+=r.vx*dt;r.a+=r.va*dt}
   const mr=state==='play'?magR():0;for(const s of stars){s.y+=s.vy*dt;s.a+=dt*3;if(mr){const dx=ship.x-s.x,dy=ship.y-s.y,d=Math.hypot(dx,dy);if(d<mr&&d>1){s.x+=dx/d*320*dt;s.y+=dy/d*320*dt}}}
@@ -494,7 +603,7 @@ function update(dt){
   for(const j of junk){j.y+=j.vy*dt;j.x=j.x0+Math.sin(j.ph+t*1.3)*j.amp;j.rot+=j.vr*dt}
   for(const b of bolts){b.y+=b.vy*dt;b.x+=(b.vx||0)*dt}
   updateBoss(dt);if(banner&&(banner.t-=dt)<=0)banner=null;if(mtoast&&(mtoast.t-=dt)<=0)mtoast=null;
-  if(state==='play'&&(mchk-=dt)<=0){mchk=.25;checkMissions()}
+  if(state==='play'&&(mchk-=dt)<=0){mchk=.25;checkMissions();checkTrophies()}
   for(const u of ufos){if(u.life>0)u.life-=dt;else{u.leaving=true;u.ty=-90}u.y+=(u.ty-u.y)*Math.min(1,dt*2);u.x+=u.vx*dt;if(u.x<40||u.x>W-40){u.vx*=-1;u.x=Math.max(40,Math.min(W-40,u.x))}if(u.hit>0)u.hit-=dt;
     if(!u.leaving&&state==='play'&&u.y>u.ty-20){u.fire-=dt;if(u.fire<=0){bolts.push({x:u.x,y:u.y+14,vy:E()?150:230});u.fire=E()?2:1.5;SFX.zap()}}}
   if(boss&&!boss.leaving)for(let k=lasers.length-1;k>=0;k--){const l=lasers[k],dx=l.x-boss.x,dy=l.y-boss.y;

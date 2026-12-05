@@ -56,6 +56,21 @@ Anything you've bought can be switched back and forth for free. Every rocket has
 
 Three missions are active at a time, like "Collect 10 stars in one run," "Blast a UFO" or "Beat the Alien Mothership." Finish one to earn bonus coins (10 to 80) and a new one takes its place. They start easy and get harder. A pop-up shows when a mission is completed mid-run, and the crash screen lists what you finished. Tap **Missions** on the start or crash screen to see your progress.
 
+**Trophies**
+
+18 trophies to earn forever, in three tiers. Tap **Trophies** on the start or crash screen to see the Trophy Shelf: earned ones shine with the date you got them, and the rest show a progress bar. Both modes count.
+
+| Bronze | Silver | Gold |
+|---|---|---|
+| First Flight: finish a run | Boss Buster: beat a boss | Titan Slayer: beat the Rock Titan 5 times |
+| Star Collector: 100 stars in total | UFO Hunter: 10 UFOs | Mothership Down: beat the Mothership 5 times |
+| Rock Breaker: blast 25 rocks | Junk Collector: 25 pieces of junk | Star Hoarder: 1,000 stars in total |
+| Shield Saver: block 5 hits with shields | High Flyer: 5,000 in one run | Legend: 15,000 in one run |
+| Comet Dodger: dodge 10 comets | Survivor: 3 minutes in one run | Marathon: 6 minutes in one run |
+| Shopper: buy something in the shop | Mission Master: 15 missions | Completionist: own every rocket and trail you can buy |
+
+A gold pop-up and a chime appear when you earn one mid-run, and the crash screen lists the trophies from that run. Four trophies unlock shop items that coins can't buy: **Boss Buster** gives the Trophy Rocket, **Mothership Down** the Captured Saucer, **Legend** the rainbow Legend Rocket, and **Star Hoarder** the glittering Shooting Star trail.
+
 **Controls**
 - Phone or tablet: drag anywhere on the screen to steer.
 - Computer: arrow keys or WASD to steer, P to pause, Enter to play again.
