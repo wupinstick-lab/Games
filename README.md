@@ -89,13 +89,13 @@ Clear a level to unlock the next one on the map. Your best star count for each l
 
 **Play:** https://wupinstick-lab.github.io/Games/Tanners-Big-Rescue-2/
 
-The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So far, Tanner, Caroline, the goblins, the bats, the stars and the hearts have new sprites, and Sunny Meadow, Whispering Woods, Crystal Caves, Frosty Peaks and Goblin Castle have new scenery. More worlds are on the way.
+The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So far, Tanner, Caroline, the goblins, the bats, the stars and the hearts have new sprites, and all six worlds have new scenery. More worlds are on the way.
 
 - Tanner has his **sword from the start**, so the sword button shows right away.
 - Controls are the same as the original.
 - 2.0 keeps **its own saved progress**, so playing it never changes your stars or levels in the original game.
 
-Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods, Frosty Peaks and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. Thank you!
+Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods, Frosty Peaks and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The Volcano Valley scenery is the free [2D Platformer Volcano Pack](https://opengameart.org/content/2d-platformer-volcano-pack-11) by Tio Aimar. Thank you!
 
 ## Tips
 
