@@ -3,3 +3,6 @@ _assets/
 
 # Local preview settings for Claude Code
 .claude/
+
+# Local-only test page for 2.0 (all levels open, skip to the boss)
+Tanners-Big-Rescue-2/test-local.html
