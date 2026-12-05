@@ -1,8 +1,18 @@
 # Original asset packs (Sunny Land ZIPs etc.): kept on this PC, never uploaded to GitHub
 _assets/
 
-# Local preview settings for Claude Code
+# Claude Code's local settings and preview config on this PC
 .claude/
 
 # Local-only test page for 2.0 (all levels open, skip to the boss)
 Tanners-Big-Rescue-2/test-local.html
+
+# Test copies and screenshots made while testing
+*-test.html
+test.html
+screenshots/
+
+# Windows and Mac clutter
+Thumbs.db
+desktop.ini
+.DS_Store
