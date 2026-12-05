@@ -620,8 +620,9 @@ function heartShape(x,y,s){ctx.beginPath();ctx.moveTo(x,y+s*.35);ctx.bezierCurve
 const KEY={img:new Image(),ok:false};KEY.img.onload=()=>{KEY.ok=true};KEY.img.src='sprites/key.png';
 // Lying on its side like the drawn key (bow left, teeth down): used on the HUD and the Goblin King's belt
 function keyShape(x,y){if(KEY.ok){ctx.save();ctx.translate(x,y);ctx.transform(0,1,1,0,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(KEY.img,-16,-16,32,32);ctx.imageSmoothingEnabled=true;ctx.restore();return}keyShapeVec(x,y)}
-// Upright: used for the key pickup
-function keyUpright(x,y){if(!KEY.ok)return keyShapeVec(x,y);ctx.imageSmoothingEnabled=false;ctx.drawImage(KEY.img,Math.round(x-16),Math.round(y-15),32,32);ctx.imageSmoothingEnabled=true}
+// Upright: used for the key pickup. It slowly spins around its upright axis (one turn every 2.5 s)
+function keyUpright(x,y){const sx=Math.cos(t*Math.PI*2/2.5);ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(Math.abs(sx)<.08?.08*Math.sign(sx||1):sx,1);
+  if(KEY.ok){ctx.imageSmoothingEnabled=false;ctx.drawImage(KEY.img,-16,-15,32,32);ctx.imageSmoothingEnabled=true}else keyShapeVec(0,0);ctx.restore()}
 function keyShapeVec(x,y){ctx.fillStyle='#ffc93c';ctx.strokeStyle='#b8860b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x-7,y,7,0,7);ctx.fill();ctx.stroke();ctx.fillRect(x-1,y-2.5,16,5);ctx.fillRect(x+10,y,3,7);ctx.fillRect(x+5,y,3,5);ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(x-7,y,2.5,0,7);ctx.fill()}
 
 function drawTannerVec(p=P){
