@@ -51,7 +51,7 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 |---|---|---|---|
 | Sunny Meadow | ✅ Done | **Sunny Land** by ansimuz (CC0) | `sprites/sunnyland/`: tileset, back, middle, spikes |
 | Whispering Woods | ✅ Done | **Forest of Illusion** (ansimuz, CC0) | `sprites/forest/`: tiles, back, middle (Sunny Land spikes). The pack has no ledge or pit-edge pieces, so ledges use the grass strip, pit sides get a dark edge, and pits are shaded dark. The background is dimmed slightly and set low so its red mushrooms don't look like pickups |
-| Crystal Caves | ⬜ To do | PixelLab tileset generator | Dark rock, glowing crystals. No ansimuz pack fits |
+| Crystal Caves | ✅ Done | **Super Pixel Cave**, style A (unTied Games, free with credit) | `sprites/cave/tiles.png` is the pack's style A spritesheet: orange and pink rock ground and ledges (moving platforms too), and three purple background layers with glowing hollows, scaled to fill the screen. Sunny Land spikes. Pits are shaded dark |
 | Frosty Peaks | ✅ Done | **Sunnyland Winter Forest** (ansimuz, CC0) | `sprites/winter/`: tileset (snowy ice ground and ledges), sky (sunset), mountains, mid-layer-b (pines), mid-layer-a (cabin), plus Sunny Land spikes and falling snow. Pits are shaded dark. Purple and pink dusk colors |
 | Volcano Valley | ⬜ To do | PixelLab tileset generator | Dark basalt with glowing cracks, plus lava. No ansimuz pack fits |
 | Goblin Castle | ✅ Done | **Fort of Illusion** (ansimuz, CC0) | `sprites/fort/`: tileset (stone ground block and stone slab ledges), back (night sky), mountains, tower (`front.png` in the pack), plus Sunny Land spikes. Pits are shaded dark, and the tower is faded so it doesn't look like something to stand on. Not used yet: banner, doors, window, flag props |
@@ -165,3 +165,4 @@ Each world needs a **ground** tile with a top edge and plain fill below, plus a 
 ## Licenses
 - **PixelLab art:** generated with my PixelLab account. Don't use it to train other AI models.
 - **ansimuz packs:** every pack in `_assets` is CC0 according to its `public-license.pdf`. Magical Road has only an older text license with the same terms: use, change and share freely, credit not required. No credit is required, but the README thanks ansimuz anyway. (Checked Dec 4, 2026, from the license files in the ZIPs, not the itch.io pages.)
+- **Super Pixel Cave** (unTied Games, https://untiedgames.itch.io/super-pixel-cave-tileset): free for any game, but the files may only be shared as part of a game, and the credits must name Will Tice. The README credit line covers this. License text: http://untiedgames.com/files/license.txt. The ZIP is in `_assets` as `super_pixel_cave.zip`. (Checked Dec 4, 2026, from `license.txt` in the ZIP.)
