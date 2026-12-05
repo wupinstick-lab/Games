@@ -104,13 +104,20 @@ Clear a level to unlock the next one on the map. Your best star count for each l
 
 **Play:** https://wupinstick-lab.github.io/Games/Tanners-Big-Rescue-2/
 
-The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So far, Tanner, Caroline, the goblins, the bats, the stars and the hearts have new sprites, and all six worlds have new scenery. More worlds are on the way.
+The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So far:
+
+- **Characters:** Tanner, Caroline, the goblins, the Goblin King and the bats all have new sprites.
+- **Pickups and flags:** the stars, hearts, golden key, checkpoint flags and goal flags are new too.
+- **Scenery:** all six main worlds have new scenery. Rainbow Sky is still to come.
+- **World map:** redrawn as a pixel-art island with a dirt road between the levels. Each level has its own animated landmark: a cottage with chimney smoke, swaying pine trees, a glowing crystal cave, a snowy mountain, a smoking volcano, the Goblin King's castle with a waving flag, and a rainbow cloud for the bonus level.
+
+The spring, the fireballs, the cage and the Rainbow Sky scenery are still on the way.
 
 - Tanner has his **sword from the start**, so the sword button shows right away.
 - Controls are the same as the original.
 - 2.0 keeps **its own saved progress**, so playing it never changes your stars or levels in the original game.
 
-Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The Frosty Peaks and Volcano Valley scenery comes from the free [Snow](https://opengameart.org/content/2d-platformer-snow-pack) and [Volcano](https://opengameart.org/content/2d-platformer-volcano-pack-11) platformer packs by Tio Aimar. Thank you!
+Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The Frosty Peaks and Volcano Valley scenery comes from the free [Snow](https://opengameart.org/content/2d-platformer-snow-pack) and [Volcano](https://opengameart.org/content/2d-platformer-volcano-pack-11) platformer packs by Tio Aimar. The world map is built from the free [16x16 Puny World Tileset](https://opengameart.org/content/16x16-puny-world-tileset) by Shade. Thank you!
 
 ## Tips
 
@@ -128,7 +135,7 @@ Games/
 │   └── index.html
 ├── Tanners-Big-Rescue-2/
 │   ├── index.html
-│   └── sprites/      pixel-art images for 2.0
+│   └── sprites/      pixel-art images for 2.0 (map landmarks in sprites/landmarks/)
 └── README.md
 ```
 
