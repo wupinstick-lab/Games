@@ -77,7 +77,7 @@ All 13 ansimuz packs are on my PC in `_assets/` (never committed). Copy only the
 | Fort of Illusion | CC0 | Castle tiles, mountains, banner, flag, window, open and closed doors |
 | SunnyLand Music | CC0 | 17 OGG music tracks. Optional, since the game makes its own music in code |
 
-**Effects to try first:** swap the bat's spin-and-fade bop for an `enemy-death` puff, and add the `item-feedback` sparkle when a star is collected.
+**Effects in use (✅):** Sunny Land's `enemy-death` puff is `sprites/sunnyland/bop-puff.png`. Bats puff away as soon as they're bopped, and goblins puff as their dizzy animation ends. Sunny Land's `item-feedback` sparkle is `sprites/sunnyland/star-sparkle.png`, shown when a star is collected. The config is `FX`; if an image fails to load, the old particle bursts still show.
 
 ## Prompts
 

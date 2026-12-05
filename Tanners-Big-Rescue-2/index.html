@@ -192,7 +192,7 @@ function startMusic(key){ensureAudio();stopMusic();if(!AC)return;const sg=SONGS[
 function stopMusic(){if(mTimer){clearInterval(mTimer);mTimer=null}}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
 
-let boss=null,movers=[],springs=[],camY=0,L,grid,coins,enemies,pickups,parts,P,camX=0,lvl=0,state='title',stars=0,totalStars=0,hearts=3,hasKey=false,toast=null,winT=0,t=0,checkpointOn=false,carol=null;
+let fx=[],boss=null,movers=[],springs=[],camY=0,L,grid,coins,enemies,pickups,parts,P,camX=0,lvl=0,state='title',stars=0,totalStars=0,hearts=3,hasKey=false,toast=null,winT=0,t=0,checkpointOn=false,carol=null;
 const inp={left:false,right:false,jump:false,atk:false},press={left:false,right:false,jump:false,atk:false};
 
 function build(i){
@@ -211,7 +211,7 @@ function build(i){
   if(L.sword&&!SAVE.sword)pickups.push({type:'sword',x:(L.sword[0]+.5)*T,y:(L.sword[1]+.5)*T,got:false});
   if(L.key)pickups.push({type:'key',x:(L.key[0]+.5)*T,y:(L.key[1]+.5)*T,got:false});
   boss=L.boss?{x:L.boss*T,y:12*T-60,w:50,h:60,vx:0,vy:0,hp:3,st:'wait',t:0,face:-1,inv:0,ground:true,gate:0}:null;
-  parts=[];hasKey=false;checkpointOn=false;stars=0;carol=null;
+  parts=[];fx=[];hasKey=false;checkpointOn=false;stars=0;carol=null;
   P={x:2*T,y:10*T,w:22,h:38,vx:0,vy:0,ground:false,face:1,anim:0,coy:0,buf:0,inv:0,sx:2*T,sy:10*T};
   camX=0;camY=ROWS*T;
 }
@@ -239,6 +239,7 @@ function update(dt){
   t+=dt;
   if(toast&&(toast.t-=dt)<=0)toast=null;
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;p.life-=dt}parts=parts.filter(p=>p.life>0);
+  for(const f of fx)f.t+=dt;fx=fx.filter(f=>f.t<FX[f.k].dur);
   if(state==='map'){mapUpdate(dt);return}
   if(state==='win'){winT+=dt;carolUpdate(dt);if(Math.random()<.25)burst(carol.x,carol.y-30,Math.random()<.5?'#ff7aa8':'#ffc93c',1,60,120);return}
   if(state!=='play')return;
@@ -264,7 +265,7 @@ function update(dt){
   const cl=Math.floor(P.x/T),cr=Math.floor((P.x+P.w)/T);
   for(let c=cl;c<=cr;c++)if(grid[11][c]==='^'&&hit(P,{x:c*T+5,y:11*T+14,w:T-10,h:T-14}))hurt();
   // coins & pickups
-  for(const c of coins)if(!c.got&&Math.abs(c.x-(P.x+11))<20&&Math.abs(c.y-(P.y+19))<28){c.got=true;stars++;totalStars++;SFX.star();burst(c.x,c.y,'#ffc93c',8,120)}
+  for(const c of coins)if(!c.got&&Math.abs(c.x-(P.x+11))<20&&Math.abs(c.y-(P.y+19))<28){c.got=true;stars++;totalStars++;SFX.star();addFx('spark',c.x,c.y);burst(c.x,c.y,'#ffc93c',8,120)}
   for(const k of pickups)if(!k.got&&Math.abs(k.x-(P.x+11))<22&&Math.abs(k.y-(P.y+19))<30){k.got=true;burst(k.x,k.y,k.type==='key'?'#ffc93c':'#e5483b',16,160);
     if(k.type==='sword'){SAVE.sword=true;saveGame();updAtk();SFX.key();setTimeout(SFX.clang,250);say(document.body.classList.contains('touch')?'You found a sword! Tap the sword button to swing it.':'You found a sword! Press X to swing it.',3.2)}
     else if(k.type==='key'){hasKey=true;SFX.key();say('You found the golden key!')}else{hearts=Math.min(5,hearts+1);SFX.heart();say('Extra heart!')}}
@@ -277,7 +278,7 @@ function update(dt){
       else if(hit(hb,e)){e.alive=false;e.squish=0;burst(e.x+13,e.y+10,'#fff',8,200);burst(e.x+13,e.y+10,e.type==='g'?'#6dbb3c':'#8a7fb0',12,180);SFX.stomp()}}}
   // enemies
   for(const e of enemies){
-    if(!e.alive){e.squish+=dt;continue}
+    if(!e.alive){if(!e.puffed&&e.type!=='f'&&e.squish>=(e.type==='b'?0:.42)){e.puffed=true;addFx('puff',e.x+e.w/2,e.type==='b'?e.y+e.h/2:e.y+e.h-14)}e.squish+=dt;continue}
     if(e.type==='g'){e.vy+=G*dt;if(moveX(e,e.vx*dt))e.vx*=-1;moveY(e,e.vy*dt);
       if(e.ground){const ac=Math.floor((e.vx>0?e.x+e.w+2:e.x-2)/T),br=Math.floor((e.y+e.h+2)/T);if(!solid(ac,br))e.vx*=-1}
       if(e.y>ROWS*T+40)e.alive=false}
@@ -527,6 +528,15 @@ function drawTannerVec(p=P){
 // ---------- 2.0 sprites (PixelLab, 96px cells, character 64px, feet at y=78) ----------
 const HEART={img:new Image(),ok:false};HEART.img.onload=()=>{HEART.ok=true};HEART.img.src='sprites/heart.png';
 const STAR={img:new Image(),ok:false};STAR.img.onload=()=>{STAR.ok=true};STAR.img.src='sprites/star.png';
+// Effects: Sunny Land FX by ansimuz (CC0). puff = bop cloud with little stars (6 frames of 40x41), spark = star pickup sparkle (4 frames of 32x32).
+// If an image fails to load, addFx does nothing and the particle bursts still show.
+const FX={puff:{src:'sprites/sunnyland/bop-puff.png',w:40,h:41,n:6,dur:.42,scale:1.2},spark:{src:'sprites/sunnyland/star-sparkle.png',w:32,h:32,n:4,dur:.3,scale:1.1}};
+
+for(const k in FX){const d=FX[k];d.img=new Image();d.ok=false;d.img.onload=()=>{d.ok=true};d.img.src=d.src}
+function addFx(k,x,y){if(FX[k].ok)fx.push({k,x,y,t:0})}
+function drawFx(){ctx.imageSmoothingEnabled=false;
+  for(const f of fx){const d=FX[f.k],i=Math.min(d.n-1,Math.floor(f.t/d.dur*d.n)),w=d.w*d.scale,h=d.h*d.scale;ctx.drawImage(d.img,i*d.w,0,d.w,d.h,f.x-w/2,f.y-h/2,w,h)}
+  ctx.imageSmoothingEnabled=true}
 const TSPR={img:new Image(),ok:false,cell:96,foot:78,cx:48,scale:.78,
   rows:{idle:[1,4],slash:[2,9],run:[3,8],hurt:[4,6],jump:[5,8]}};
 TSPR.img.onload=()=>{TSPR.ok=true};TSPR.img.onerror=()=>{TSPR.ok=false};TSPR.img.src='sprites/tanner.png';
@@ -598,7 +608,7 @@ function drawBat(e){
   if(!e.alive&&e.squish>.5)return;
   const f=[0,1,2,1][Math.floor(t*10+(e.ph||0)*3)%4],sc=BAT.scale,face=Math.cos((e.ph||0)*.9)>=0?1:-1;
   ctx.save();ctx.translate(e.x+e.w/2,e.y+e.h/2);ctx.scale(face,1);
-  if(!e.alive){ctx.globalAlpha=Math.max(0,1-e.squish*2);ctx.rotate(e.squish*12);ctx.scale(1-e.squish,1-e.squish)}
+  if(!e.alive){if(FX.puff.ok){if(e.squish>.12){ctx.restore();return}const k=1-e.squish*7;ctx.scale(k,k)}else{ctx.globalAlpha=Math.max(0,1-e.squish*2);ctx.rotate(e.squish*12);ctx.scale(1-e.squish,1-e.squish)}}
   ctx.imageSmoothingEnabled=false;ctx.drawImage(BAT.img,f*BAT.w,0,BAT.w,BAT.h,-BAT.cx*sc,-BAT.cy*sc,BAT.w*sc,BAT.h*sc);ctx.imageSmoothingEnabled=true;ctx.restore()}
 function drawBatVec(e){
   if(!e.alive){if(e.squish>.5)return;ctx.globalAlpha=1-e.squish*2}
@@ -652,6 +662,7 @@ function draw(){
   if(state==='win'&&carol)drawCaroline(carol.x,carol.y,false);
   if(state!=='dead')drawTanner();
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;ctx.fillRect(p.x-2,p.y-2,4,4)}ctx.globalAlpha=1;
+  drawFx();
   ctx.restore();
   // HUD
   if(state!=='title'){
