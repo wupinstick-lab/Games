@@ -38,7 +38,7 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 |---|---|---|---|
 | Star | ✅ Done | `sprites/star.png` | Still frame plus 9-frame spin (32 px cells) |
 | Heart | ✅ Done | `sprites/heart.png` | Still frame for the HUD life hearts, plus a 9-frame beat for pickups (32 px cells) |
-| Golden key | ⬜ To do | `sprites/key.png` | Castle cage key |
+| Golden key | ✅ Done | `sprites/key.png` | PixelLab Pro Flash, one upright 32×32 frame, Endesga 32. The star was the style image, because Tanner's sprite doesn't fit a 32×32 canvas. Shown upright as the pickup, and turned on its side on the HUD and the Goblin King's belt |
 | Checkpoint flag | ⬜ To do | `sprites/flag-check.png` | Gray (not reached) and green (reached) |
 | Goal flag | ⬜ To do | `sprites/flag-goal.png` | Red flag at the end of each level. The **Fort of Illusion** `flag.png` could work in the castle |
 | Spring | ⬜ To do | `sprites/spring.png` | Normal and squished. Option: the mushroom spring from **Sunny Land Add-On** (big and small versions) |

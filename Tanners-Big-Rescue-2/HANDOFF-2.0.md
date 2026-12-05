@@ -76,6 +76,12 @@ The config is `CARO`, with `drawCarolineVec` as the fallback.
 
 The dizzy stars and the golden key on his belt are still drawn in code. The config is `KING` and `kingFrame(b)` picks the frame; `drawKingVec` is the fallback. **His hitbox is unchanged** (50×60). The PixelLab character (all 8 rotations and spare takes) is saved in `_assets/goblin-king/`.
 
+## Golden key
+`sprites/key.png` comes from PixelLab Pro Flash: one upright 32×32 frame (bow on top, teeth on the right). The config is `KEY`.
+- `keyUpright(x,y)` draws the key pickup (the one the Goblin King drops), over the existing gold glow.
+- `keyShape(x,y)` draws it turned on its side (bow left, teeth down), like the old drawn key, for the HUD icon and the key on the Goblin King's belt.
+- `keyShapeVec` is the fallback, the old drawn key.
+
 ## Bat
 `sprites/bat.png` is the bat from **SunnyLand Enemies 1** by ansimuz (CC0): 3 flight frames of 53×57 side by side, facing right, played 0-1-2-1 and drawn at scale 0.78. It's mirrored by flight direction. When bopped, the code spins, shrinks and fades it, since the pack has no bopped frames. The config is `BAT`, with `drawBatVec` as the fallback.
 
@@ -102,7 +108,7 @@ In 2.0, Tanner has his sword from the start. `SAVE.sword` is forced to true, the
 ## Next steps (in order)
 1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.
 2. ~~The **Goblin King** (boss).~~ Done. Tanner, Caroline, the goblin, the bat and the Goblin King are all done.
-3. The remaining items (key, flags, spring, fireball, cage). See ART.md.
+3. The remaining items (flags, spring, fireball, cage). The key is done. See ART.md.
 4. **Tilesets and backgrounds** for the other five worlds. Sunny Meadow uses Sunny Land; SunnyLand Forest and Fort of Illusion are planned for Woods and Castle, and PixelLab's tileset generator for the rest. Keep one consistent pixel style.
 5. Each new sprite follows the same pattern as Tanner: a `sprites/<name>.png`, a config like `TSPR`, and the code-drawn version as the fallback.
 
