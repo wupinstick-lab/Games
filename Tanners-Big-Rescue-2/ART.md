@@ -64,7 +64,7 @@ All 7 come from PixelLab: **Pro Flash** object, 64×64, one direction, high top-
 
 | Landmark | Level | Status | File | Animation |
 |---|---|---|---|---|
-| Cottage | Sunny Meadow | ✅ Done | `sprites/landmarks/cottage.png` | 7 frames: smoke puffs rise from the chimney |
+| Cottage | Sunny Meadow | ✅ Done | `sprites/landmarks/cottage.png` | 7 frames: smoke puffs rise from the chimney. PixelLab drew the smoke beside the house, so it was moved onto the chimney by hand and the cells were made 64×84 (20 empty rows on top) to give it room. The original is `cottage-v1-sheet.png` in `_assets` |
 | Pine trees | Whispering Woods | ✅ Done | `sprites/landmarks/pine-trees.png` | 5 frames: the trees sway (played forward then back) |
 | Cave | Crystal Caves | ✅ Done | `sprites/landmarks/cave.png` | 7 frames: the crystals glow and twinkle |
 | Mountain | Frosty Peaks | ✅ Done | `sprites/landmarks/mountain.png` | 7 frames: snowflakes drift down around the peak (second take; the first is `mountain-v1-sheet.png` in `_assets`) |

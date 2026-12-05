@@ -934,12 +934,13 @@ function mapUpdate(dt){
   press.left=press.right=press.jump=false;
 }
 // ---------- map landmarks: PixelLab sprites (64 px cells; row 0 still, row 1 the looping animation) ----------
-// foot = bottom of the art in the cell; pp = play forward then back (the pine sway would jump back otherwise)
-const LM={files:['cottage','pine-trees','cave','mountain','volcano','castle','rainbow-cloud'],n:[7,5,7,7,7,7,7],foot:[60,61,60,60,60,59,54],pp:[0,1,0,0,0,0,0],fps:6,img:[],ok:[]};
+// h = cell height (the cottage is 84 tall so its chimney smoke has room to rise); foot = bottom of the art in the cell;
+// pp = play forward then back (the pine sway would jump back otherwise)
+const LM={files:['cottage','pine-trees','cave','mountain','volcano','castle','rainbow-cloud'],n:[7,5,7,7,7,7,7],h:[84,64,64,64,64,64,64],foot:[80,61,60,60,60,59,54],pp:[0,1,0,0,0,0,0],fps:6,img:[],ok:[]};
 LM.files.forEach((f,i)=>{const im=new Image();im.onload=()=>{LM.ok[i]=true};im.onerror=()=>{LM.ok[i]=false};im.src=`sprites/landmarks/${f}.png`;LM.img[i]=im});
 function drawLandmark(i,x,y,sc,faded){if(!LM.ok[i])return false;const n=LM.n[i],seq=LM.pp[i]?2*n-2:n;let f=Math.floor(t*LM.fps+i*1.7)%seq;if(f>=n)f=seq-f;
   ctx.save();if(faded)ctx.globalAlpha=.6;ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(LM.img[i],f*64,64,64,64,Math.round(x-32*sc),Math.round(y-LM.foot[i]*sc),64*sc,64*sc);ctx.restore();return true}
+  const h=LM.h[i];ctx.drawImage(LM.img[i],f*64,h,64,h,Math.round(x-32*sc),Math.round(y-LM.foot[i]*sc),64*sc,h*sc);ctx.restore();return true}
 function mapIcon(i,x,y,k){ctx.save();ctx.translate(x,y);ctx.scale(k,k);
   if(i===0){ctx.fillStyle='#fff3d6';ctx.fillRect(-12,-18,24,18);ctx.fillStyle='#e5483b';ctx.beginPath();ctx.moveTo(-16,-17);ctx.lineTo(0,-32);ctx.lineTo(16,-17);ctx.fill();ctx.fillStyle='#8a5a2b';ctx.fillRect(-3,-10,7,10);ctx.fillStyle='#6ec6ff';ctx.fillRect(5,-14,5,5)}
   if(i===1){for(const [dx,h] of [[-9,34],[8,28]]){ctx.fillStyle='#6b4a2a';ctx.fillRect(dx-2,-6,4,6);ctx.fillStyle='#2f6b3a';ctx.beginPath();ctx.moveTo(dx,-h);ctx.lineTo(dx+11,-6);ctx.lineTo(dx-11,-6);ctx.fill()}}

@@ -140,8 +140,8 @@ Each level spot on the world map has an animated PixelLab landmark standing just
 | Goblin Castle | `castle.png` | waving flag, 7 frames |
 | Rainbow Sky | `rainbow-cloud.png` | rainbow shimmer and sparkles, 7 frames |
 
-- **Sheets:** 64 px cells. Row 0 is the still frame and row 1 the loop. Everything is Endesga 32. They were made with PixelLab Pro Flash (64×64 object, high top-down, the cottage as the style image) and animated with v3. The originals and spare takes are in `_assets/landmarks/`.
-- **Drawing:** `drawLandmark(i,x,y,sc,faded)`, called from `drawMap`, with the config in `LM` (`n` frames, `foot` = the bottom of the art in the cell, `pp` = play forward then back). The loop runs at 6 fps, and each landmark starts at a different point in its loop so they don't move in step.
+- **Sheets:** 64 px cells (the cottage's are 64×84, with 20 empty rows on top so the chimney smoke has room to rise; PixelLab drew the smoke beside the house and it was moved onto the chimney by hand). Row 0 is the still frame and row 1 the loop. Everything is Endesga 32. They were made with PixelLab Pro Flash (64×64 object, high top-down, the cottage as the style image) and animated with v3. The originals and spare takes are in `_assets/landmarks/`.
+- **Drawing:** `drawLandmark(i,x,y,sc,faded)`, called from `drawMap`, with the config in `LM` (`n` frames, `h` = cell height, `foot` = the bottom of the art in the cell, `pp` = play forward then back). The loop runs at 6 fps, and each landmark starts at a different point in its loop so they don't move in step.
 - **Size:** 1× on 32 px map tiles (phones) and 1.5× on 48 px tiles (tablets), so a landmark fits the two-tile gap the map keeps free above each spot. The art's bottom sits at `y - R*.45`, just behind the level circle, so the number, star count and road stay visible. Image smoothing is off.
 - **Locked levels:** drawn at 60% opacity, at full size so the pixels stay crisp. (The old drawn icons were shrunk to 90% instead.)
 - **Fallback:** if a landmark's image fails to load, the old drawn `mapIcon` is used for that spot only.
