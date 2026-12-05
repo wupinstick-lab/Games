@@ -39,8 +39,8 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | Star | ✅ Done | `sprites/star.png` | Still frame plus 9-frame spin (32 px cells) |
 | Heart | ✅ Done | `sprites/heart.png` | Still frame for the HUD life hearts, plus a 9-frame beat for pickups (32 px cells) |
 | Golden key | ✅ Done | `sprites/key.png` | PixelLab Pro Flash, one upright 32×32 frame, Endesga 32. The star was the style image, because Tanner's sprite doesn't fit a 32×32 canvas. Shown upright as the pickup, and turned on its side on the HUD and the Goblin King's belt |
-| Checkpoint flag | ⬜ To do | `sprites/flag-check.png` | Gray (not reached) and green (reached) |
-| Goal flag | ⬜ To do | `sprites/flag-goal.png` | Red flag at the end of each level. The **Fort of Illusion** `flag.png` could work in the castle |
+| Checkpoint flag | ✅ Done | `sprites/flag-check-gray.png`, `sprites/flag-check-green.png` | PixelLab, 64 px cells: row 0 still, row 1 a 9-frame wave. Gray before Tanner reaches it, green after. Drawn at 3× (about 108 px tall) in every level |
+| Goal flag | ✅ Done | `sprites/flag-goal.png` | PixelLab, 96 px cells: row 0 still, row 1 a 9-frame wave. White pole, gold ball, red flag with a gold star on a stone base. Drawn at 3× (about 165 px tall) at the end of levels 1–5 (Goblin Castle ends at the cage, Rainbow Sky at the giant star) |
 | Spring | ⬜ To do | `sprites/spring.png` | Normal and squished. Option: the mushroom spring from **Sunny Land Add-On** (big and small versions) |
 | Fireball | ⬜ To do | `sprites/fireball.png` | Volcano Valley; going up and coming down. Option: `fireball` (5 frames) and `fireball-hit` from **Sunnyland Winter Forest** |
 | Cage | ⬜ To do | `sprites/cage.png` | Closed and open. The **Fort of Illusion** `closed-door.png` and `door.png` could stand in |

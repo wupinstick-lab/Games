@@ -91,6 +91,14 @@ The dizzy stars and the golden key on his belt are still drawn in code. The conf
 ## Stars
 `sprites/star.png` is a PixelLab star (32×32 cells). Row 0 is a still frame, used for the HUD icon. Row 1 is a 9-frame spin with a sparkle, used for every star in every level. The config is `STAR`, with a fallback to the drawn star.
 
+## Flags
+The checkpoint and goal flags come from PixelLab (exported as spritesheets; the ZIPs are in `_assets`). Each sheet has a still frame in row 0 and a 9-frame wave in row 1, played at 8 fps.
+- `sprites/flag-check-gray.png` and `sprites/flag-check-green.png`: 64 px cells, pole center x=26.5, bottom of the stone base y=49. Gray until Tanner passes the checkpoint, then green.
+- `sprites/flag-goal.png`: 96 px cells, pole center x=41.5, base bottom y=72. Used at the end of every level that doesn't end at the cage or the giant star.
+- All three are drawn at 3× with smoothing off, the pole lined up where the old drawn pole was and the base sunk 2 px into the ground.
+
+The config is `FLAGS`, and `drawFlag(x,on,big)` picks the sheet. `drawFlagVec` is the fallback, the old drawn flags, used for any flag image that fails to load. Flags have no hitbox, so nothing about the checkpoint or finish line changed.
+
 ## Scenery (started)
 **Sunny Meadow** now uses the **Sunny Land** pack by ansimuz (CC0, no credit needed; files are in `sprites/sunnyland/`):
 - **Ground:** `tileset.png`, 16 px tiles drawn at 2×. The 9-slice is at x 16/48/80, y 16 (grass top) and 48 (dirt).
@@ -98,7 +106,7 @@ The dizzy stars and the golden key on his belt are still drawn in code. The conf
 - **Spikes:** `spikes.png`.
 - **Background:** `back.png` (sky and sea) and `middle.png` (jungle hills, parallax).
 
-The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'` and all 4 images have loaded; otherwise the game falls back to the drawn scenery. Stars, goblins and flags are still drawn in code.
+The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'` and all 4 images have loaded; otherwise the game falls back to the drawn scenery. (Stars, goblins and flags now have their own sprites too.)
 
 **SunnyLand Forest** (also by ansimuz) is planned for Whispering Woods, and **Fort of Illusion** for Goblin Castle.
 
@@ -108,7 +116,7 @@ In 2.0, Tanner has his sword from the start. `SAVE.sword` is forced to true, the
 ## Next steps (in order)
 1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.
 2. ~~The **Goblin King** (boss).~~ Done. Tanner, Caroline, the goblin, the bat and the Goblin King are all done.
-3. The remaining items (flags, spring, fireball, cage). The key is done. See ART.md.
+3. The remaining items (spring, fireball, cage). The key and the flags are done. See ART.md.
 4. **Tilesets and backgrounds** for the other five worlds. Sunny Meadow uses Sunny Land; SunnyLand Forest and Fort of Illusion are planned for Woods and Castle, and PixelLab's tileset generator for the rest. Keep one consistent pixel style.
 5. Each new sprite follows the same pattern as Tanner: a `sprites/<name>.png`, a config like `TSPR`, and the code-drawn version as the fallback.
 
