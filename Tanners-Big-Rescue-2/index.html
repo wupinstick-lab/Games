@@ -479,36 +479,6 @@ function drawBgFO(vh){const vw=W/S+2,base=12.4*T-camY;ctx.imageSmoothingEnabled=
   ctx.fillStyle='rgba(10,10,30,.3)';ctx.fillRect(0,0,vw,vh); // push the scenery back
   ctx.fillStyle='rgb(32,32,32)';ctx.fillRect(0,my+h-1,vw,Math.max(0,vh-my-h+1));
   ctx.imageSmoothingEnabled=true}
-// ---------- 2.0 scenery: Sunnyland Winter Forest by ansimuz (CC0), for Frosty Peaks ----------
-// tileset.png: snowy ice block with a smooth top at x 96-159 (snow surface from y 22); plain ice fill tile at (272,96).
-// Background (all at 2x): sky.png (sunset), mountains.png, mid-layer-b.png (pines), mid-layer-a.png (cabin and pines).
-const WI={};let wiOK=0;
-for(const [k,f] of [['ts','tileset.png'],['sky','sky.png'],['mtn','mountains.png'],['pines','mid-layer-b.png'],['cabin','mid-layer-a.png']]){const im=new Image();im.onload=()=>{wiOK++};im.src='sprites/winter/'+f;WI[k]=im}
-const useWI=()=>L&&L.theme==='ice'&&wiOK===5&&slOK===4;
-function drawTilesWI(){ctx.imageSmoothingEnabled=false;
-  const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T)),g=(r,c)=>c<0||c>=L.w?'#':grid[r][c];
-  for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++)if(grid[r][c]==='#')ctx.drawImage(WI.ts,272,96,16,16,c*T,r*T,T,T); // ice fill first
-  for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T,sx=96+(c%4)*16;
-    if(k==='#'){const top=r===0||g(r-1,c)!=='#';
-      if(top)ctx.drawImage(WI.ts,sx,22,16,42,x,y,T,84); // snow top plus ice below it
-      ctx.fillStyle='rgba(40,20,60,.55)';if(g(r,c-1)!=='#')ctx.fillRect(x,y+4,3,T-4);if(g(r,c+1)!=='#')ctx.fillRect(x+T-3,y+4,3,T-4)}
-    else if(k==='='){const le=g(r,c-1)!=='=',re=g(r,c+1)!=='=';ctx.drawImage(WI.ts,sx,22,16,16,x,y,T,T);
-      ctx.fillStyle='rgba(40,20,60,.6)';ctx.fillRect(x,y+T-3,T,3);if(le)ctx.fillRect(x,y+4,3,T-4);if(re)ctx.fillRect(x+T-3,y+4,3,T-4)}
-    else if(k==='^'){ctx.drawImage(SL.spk,0,0,15,10,x+1,y+T-20,30,20)}}
-  for(let c=c0;c<=c1;c++)if(grid[12][c]!=='#'){const gr=ctx.createLinearGradient(0,12*T-10,0,12*T+40);gr.addColorStop(0,'rgba(30,14,40,0)');gr.addColorStop(1,'rgba(30,14,40,.92)');ctx.fillStyle=gr;ctx.fillRect(c*T,12*T-10,T,(ROWS-12)*T+10)}
-  ctx.imageSmoothingEnabled=true}
-function drawBgWI(vh){const vw=W/S+2,base=12.4*T-camY;ctx.imageSmoothingEnabled=false;
-  const tile=(im,par,w,h,y)=>{let ox=-((camX*par)%w);for(let x=ox-w;x<vw;x+=w)ctx.drawImage(im,x,y,w,h)};
-  ctx.fillStyle='rgb(82,43,71)';ctx.fillRect(0,0,vw,vh);
-  tile(WI.sky,.03,832,512,base-572);
-  ctx.fillStyle='rgb(81,46,85)';ctx.fillRect(0,base-90,vw,vh);
-  tile(WI.mtn,.1,416,302,base-382);
-  tile(WI.pines,.2,832,330,base-300);
-  tile(WI.cabin,.35,832,332,base-250);
-  ctx.fillStyle='rgb(154,96,167)';ctx.fillRect(0,base+80,vw,Math.max(0,vh-base-80));
-  ctx.fillStyle='rgba(40,20,50,.18)';ctx.fillRect(0,0,vw,vh); // push the scenery back a little
-  ctx.fillStyle='#fff';for(let i=0;i<60;i++){const x=((i*73.7+t*18*(1+i%3)-camX*.2)%vw+vw)%vw,y=((i*41.3+t*(35+i%5*8))%vh);ctx.fillRect(x,y,2+i%2,2+i%2)} // falling snow
-  ctx.imageSmoothingEnabled=true}
 // ---------- 2.0 scenery: Super Pixel Cave (style A) by Will Tice / unTied Games, for Crystal Caves ----------
 // Free with credit (see README). tiles.png is the pack's style A spritesheet: 16x16 terrain pieces in the right-hand
 // columns, and three 320x184 background layers stacked on the left (bg1 front, bg2 middle, bg3 back), drawn at 2x.
@@ -562,7 +532,6 @@ function drawBgVO(vh){const vw=W/S+2,base=12.4*T-camY,s=.6,w=Math.round(1280*s),
 // Same artist and layout as the Volcano Pack. Ground: tile_53/54/55 (snowy top: left end, middle, right end), tile_73 (both ends
 // rounded), tile_75 (brown earth fill). Floating ledges: tile_61 (left end), tile_60 (middle), tile_80 (right end), tile_81 (single).
 // Pits show icy water: tile_93 (wavy top) and tile_95 (fill). Background: bg_f (sky) at the back, then bg_d, bg_c, bg_b, bg_a at the front.
-// This replaced the Winter Forest scenery (WI below), which stays in the file as a fallback.
 const SN={};let snOK=0;const SNF=['53','54','55','73','75','60','61','80','81','93','95'].map(n=>['t'+n,'tile_'+n+'.png']).concat(['a','b','c','d','f'].map(n=>['b'+n,'bg_'+n+'.png']));
 for(const [k,f] of SNF){const im=new Image();im.onload=()=>{snOK++};im.src='sprites/snow/'+f;SN[k]=im}
 const useSN=()=>L&&L.theme==='ice'&&snOK===SNF.length&&slOK===4;
@@ -582,7 +551,7 @@ function drawBgSN(vh){const vw=W/S+2,base=12.4*T-camY,s=.6,w=Math.round(1280*s),
   ctx.fillStyle='rgb(58,60,66)';ctx.fillRect(0,bot-1,vw,Math.max(0,vh-bot+1));
   ctx.fillStyle='#fff';for(let i=0;i<60;i++){const x=((i*73.7+t*18*(1+i%3)-camX*.2)%vw+vw)%vw,y=((i*41.3+t*(35+i%5*8))%vh);ctx.beginPath();ctx.arc(x,y,1.5+i%2,0,7);ctx.fill()} // falling snow
 }
-function drawBg(th,vh){if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useWI())return drawBgWI(vh);if(useCV())return drawBgCV(vh);
+function drawBg(th,vh){if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
   const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W/S+2,vh);
   const vw=W/S+2,base=12.4*T-camY;
   if(L.theme==='meadow'){ctx.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-camX*.15)%(8*260)+8*260)%(8*260)-120,y=60+(i%3)*45;cloud(x,y)}}
@@ -610,7 +579,7 @@ function drawBg(th,vh){if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO
 function cloud(x,y){ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.arc(x+26,y-10,28,0,7);ctx.arc(x+56,y,22,0,7);ctx.rect(x,y,56,22);ctx.fill()}
 
 function drawTiles(th){
-  if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useWI())return drawTilesWI();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
+  if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
   const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T));
   for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
     if(k==='#'){const top=r===0||grid[r-1][c]!=='#';ctx.fillStyle=th.dirt;ctx.fillRect(x,y,T,T);
