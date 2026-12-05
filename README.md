@@ -95,7 +95,7 @@ The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So 
 - Controls are the same as the original.
 - 2.0 keeps **its own saved progress**, so playing it never changes your stars or levels in the original game.
 
-Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods, Frosty Peaks and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The Volcano Valley scenery is the free [2D Platformer Volcano Pack](https://opengameart.org/content/2d-platformer-volcano-pack-11) by Tio Aimar. Thank you!
+Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The Frosty Peaks and Volcano Valley scenery comes from the free [Snow](https://opengameart.org/content/2d-platformer-snow-pack) and [Volcano](https://opengameart.org/content/2d-platformer-volcano-pack-11) platformer packs by Tio Aimar. Thank you!
 
 ## Tips
 

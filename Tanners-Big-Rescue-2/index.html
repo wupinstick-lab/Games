@@ -558,7 +558,31 @@ function drawBgVO(vh){const vw=W/S+2,base=12.4*T-camY,s=.6,w=Math.round(1280*s),
   ctx.fillStyle='rgb(38,26,56)';ctx.fillRect(0,bot-1,vw,Math.max(0,vh-bot+1));
   for(let i=0;i<26;i++){const x=((i*91.7-camX*.3+Math.sin(t+i)*10)%vw+vw)%vw,y=vh-((i*57.3+t*(40+i%4*15))%vh);ctx.fillStyle=i%2?'#ffb03a':'#ff6a2a';ctx.fillRect(x,y,3,3)} // rising embers
 }
-function drawBg(th,vh){if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useWI())return drawBgWI(vh);if(useCV())return drawBgCV(vh);
+// ---------- 2.0 scenery: 2D Platformer Snow Pack by Tio Aimar (CC0), for Frosty Peaks ----------
+// Same artist and layout as the Volcano Pack. Ground: tile_53/54/55 (snowy top: left end, middle, right end), tile_73 (both ends
+// rounded), tile_75 (brown earth fill). Floating ledges: tile_61 (left end), tile_60 (middle), tile_80 (right end), tile_81 (single).
+// Pits show icy water: tile_93 (wavy top) and tile_95 (fill). Background: bg_f (sky) at the back, then bg_d, bg_c, bg_b, bg_a at the front.
+// This replaced the Winter Forest scenery (WI below), which stays in the file as a fallback.
+const SN={};let snOK=0;const SNF=['53','54','55','73','75','60','61','80','81','93','95'].map(n=>['t'+n,'tile_'+n+'.png']).concat(['a','b','c','d','f'].map(n=>['b'+n,'bg_'+n+'.png']));
+for(const [k,f] of SNF){const im=new Image();im.onload=()=>{snOK++};im.src='sprites/snow/'+f;SN[k]=im}
+const useSN=()=>L&&L.theme==='ice'&&snOK===SNF.length&&slOK===4;
+function snLedge(x,y,n){for(let i=0;i<n;i++)ctx.drawImage(SN['t'+(n===1?'81':i===0?'61':i===n-1?'80':'60')],x+i*T,y,T+.5,T)}
+function drawTilesSN(){
+  const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T)),g=(r,c)=>c<0||c>=L.w?'#':grid[r][c];
+  for(let c=c0;c<=c1;c++)if(grid[12][c]!=='#'){const x=c*T,wy=12*T+14+Math.sin(t*2+c)*2;ctx.drawImage(SN.t93,x,wy,T+.5,T);ctx.drawImage(SN.t95,x,wy+T-1,T+.5,T*2)} // icy water in pits
+  for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
+    if(k==='#'){const top=r===0||g(r-1,c)!=='#',le=g(r,c-1)!=='#',re=g(r,c+1)!=='#';
+      ctx.drawImage(SN['t'+(!top?'75':le&&re?'73':le?'53':re?'55':'54')],x,y,T+.5,T+.5)}
+    else if(k==='='){const le=g(r,c-1)!=='=',re=g(r,c+1)!=='=';ctx.drawImage(SN['t'+(le&&re?'81':le?'61':re?'80':'60')],x,y,T+.5,T)}
+    else if(k==='^'){ctx.imageSmoothingEnabled=false;ctx.drawImage(SL.spk,0,0,15,10,x+1,y+T-20,30,20);ctx.imageSmoothingEnabled=true}}}
+function drawBgSN(vh){const vw=W/S+2,base=12.4*T-camY,s=.6,w=Math.round(1280*s),bot=base+40;
+  const lay=(im,par,h)=>{const ox=-((camX*par)%w);for(let x=ox-w;x<vw;x+=w)ctx.drawImage(im,x,bot-h*s,w+1,h*s)};
+  ctx.fillStyle='rgb(183,198,232)';ctx.fillRect(0,0,vw,vh);
+  lay(SN.bf,0,720);lay(SN.bd,.08,330);lay(SN.bc,.14,333);lay(SN.bb,.22,194);lay(SN.ba,.32,181);
+  ctx.fillStyle='rgb(58,60,66)';ctx.fillRect(0,bot-1,vw,Math.max(0,vh-bot+1));
+  ctx.fillStyle='#fff';for(let i=0;i<60;i++){const x=((i*73.7+t*18*(1+i%3)-camX*.2)%vw+vw)%vw,y=((i*41.3+t*(35+i%5*8))%vh);ctx.beginPath();ctx.arc(x,y,1.5+i%2,0,7);ctx.fill()} // falling snow
+}
+function drawBg(th,vh){if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useWI())return drawBgWI(vh);if(useCV())return drawBgCV(vh);
   const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W/S+2,vh);
   const vw=W/S+2,base=12.4*T-camY;
   if(L.theme==='meadow'){ctx.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-camX*.15)%(8*260)+8*260)%(8*260)-120,y=60+(i%3)*45;cloud(x,y)}}
@@ -586,7 +610,7 @@ function drawBg(th,vh){if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL
 function cloud(x,y){ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.arc(x+26,y-10,28,0,7);ctx.arc(x+56,y,22,0,7);ctx.rect(x,y,56,22);ctx.fill()}
 
 function drawTiles(th){
-  if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useWI())return drawTilesWI();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
+  if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useWI())return drawTilesWI();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
   const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T));
   for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
     if(k==='#'){const top=r===0||grid[r-1][c]!=='#';ctx.fillStyle=th.dirt;ctx.fillRect(x,y,T,T);
@@ -779,6 +803,7 @@ function draw(){
   drawTiles(th);
   if(useCV()){ctx.imageSmoothingEnabled=false;for(const m of movers)cvLedge(m.x,m.y-2,Math.max(1,Math.round(m.w/T)));ctx.imageSmoothingEnabled=true}
   else if(useVO())for(const m of movers)voLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
+  else if(useSN())for(const m of movers)snLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else for(const m of movers){ctx.fillStyle=th.plat;ctx.fillRect(m.x,m.y,m.w,14);ctx.fillStyle=th.platTop;ctx.fillRect(m.x,m.y,m.w,5);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(m.x,m.y+11,m.w,3);ctx.fillStyle='#ffc93c';ctx.beginPath();ctx.arc(m.x+8,m.y+8,2.5,0,7);ctx.arc(m.x+m.w-8,m.y+8,2.5,0,7);ctx.fill()}
   drawFlag(L.check*T+12,checkpointOn,false);
   if(L.bonus){const sx=(L.end+.5)*T,sy=10*T+Math.sin(t*2)*6;ctx.fillStyle='rgba(255,201,60,.35)';ctx.beginPath();ctx.arc(sx,sy,46,0,7);ctx.fill();ctx.fillStyle='#ffc93c';starShape(sx,sy,34,Math.cos(t*1.5));ctx.fill();ctx.strokeStyle='#d99a12';ctx.lineWidth=3;ctx.stroke();drawCaroline((L.end+3)*T,12*T-Math.abs(Math.sin(t*5))*8,false)}
