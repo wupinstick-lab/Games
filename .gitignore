@@ -16,3 +16,6 @@ screenshots/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Old copy of the 2.0 art guide (the real one is Tanners-Big-Rescue-2/ART.md)
+/ART.md
