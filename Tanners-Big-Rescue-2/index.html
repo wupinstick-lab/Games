@@ -425,7 +425,35 @@ function drawBgSL(vh){const vw=W/S+2,base=12.4*T-camY;ctx.imageSmoothingEnabled=
   ctx.fillStyle='rgb(47,189,255)';ctx.fillRect(0,by+bh,vw,Math.max(0,vh-by-bh));
   const mw=352,mh=736,my=base-235;ox=-((camX*.35)%mw);for(let x=ox-mw;x<vw;x+=mw)ctx.drawImage(SL.mid,x,my,mw,mh);
   ctx.imageSmoothingEnabled=true}
-function drawBg(th,vh){if(useSL())return drawBgSL(vh);
+// ---------- 2.0 scenery: Forest of Illusion by ansimuz (CC0), for Whispering Woods ----------
+// tiles.png has two 64x64 ground blocks (rocks at x 16, roots at x 96; grass top at y 16, dark fill from y 64) with grass tufts above.
+// It has no ledge or pit-edge pieces, so ledges use the grass strip and pit sides get a dark edge line.
+const FI={};let fiOK=0;
+for(const [k,f] of [['ts','tiles.png'],['back','back.png'],['mid','middle.png']]){const im=new Image();im.onload=()=>{fiOK++};im.src='sprites/forest/'+f;FI[k]=im}
+const useFI=()=>L&&L.theme==='woods'&&fiOK===3&&slOK===4;
+function drawTilesFI(){ctx.imageSmoothingEnabled=false;
+  const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T)),g=(r,c)=>c<0||c>=L.w?'#':grid[r][c];
+  for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T,sx=(Math.floor(c/4)%3===2?96:16)+(c%4)*16;
+    if(k==='#'){let d=0;while(d<3&&r-d-1>=0&&g(r-d-1,c)==='#')d++;
+      if(d===0)ctx.drawImage(FI.ts,sx,8,16,24,x,y-16,T,48);else ctx.drawImage(FI.ts,sx,16+d*16,16,16,x,y,T,T);
+      ctx.fillStyle='rgba(20,24,10,.55)';if(g(r,c-1)!=='#')ctx.fillRect(x,y+(d?0:6),3,d?T:T-6);if(g(r,c+1)!=='#')ctx.fillRect(x+T-3,y+(d?0:6),3,d?T:T-6)}
+    else if(k==='='){const le=g(r,c-1)!=='=',re=g(r,c+1)!=='=';ctx.drawImage(FI.ts,16+(c%4)*16,10,16,22,x,y-12,T,44);
+      ctx.fillStyle='rgba(20,24,10,.6)';ctx.fillRect(x,y+T-3,T,3);if(le)ctx.fillRect(x,y+5,3,T-5);if(re)ctx.fillRect(x+T-3,y+5,3,T-5)}
+    else if(k==='^'){ctx.drawImage(SL.spk,0,0,15,10,x+1,y+T-20,30,20)}}
+  // pits: shade them dark so the background bushes don't look like ground to stand on
+  for(let c=c0;c<=c1;c++)if(grid[12][c]!=='#'){const gr=ctx.createLinearGradient(0,12*T-10,0,12*T+40);gr.addColorStop(0,'rgba(12,16,8,0)');gr.addColorStop(1,'rgba(12,16,8,.92)');ctx.fillStyle=gr;ctx.fillRect(c*T,12*T-10,T,(ROWS-12)*T+10)}
+  ctx.imageSmoothingEnabled=true}
+function drawBgFI(vh){const vw=W/S+2,base=12.4*T-camY;ctx.imageSmoothingEnabled=false;
+  // Both layers are drawn at 2x (544 px tall). The tree layer sits low enough that its red mushrooms hide behind the ground.
+  const mh=544,my=base-360;
+  ctx.fillStyle='rgb(34,68,34)';ctx.fillRect(0,my,vw,mh);
+  let ox=-((camX*.08)%320);for(let x=ox-320;x<vw;x+=320)ctx.drawImage(FI.back,x,my,320,mh);
+  ctx.fillStyle='rgb(34,34,0)';ctx.fillRect(0,0,vw,my+20); // dark canopy above the tree layer
+  ox=-((camX*.3)%768);for(let x=ox-768;x<vw;x+=768)ctx.drawImage(FI.mid,x,my,768,mh);
+  ctx.fillStyle='rgba(16,28,12,.28)';ctx.fillRect(0,0,vw,vh); // push the scenery back so it doesn't look like things to grab
+  ctx.fillStyle='rgb(34,34,34)';ctx.fillRect(0,my+mh-1,vw,Math.max(0,vh-my-mh+1));
+  ctx.imageSmoothingEnabled=true}
+function drawBg(th,vh){if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);
   const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W/S+2,vh);
   const vw=W/S+2,base=12.4*T-camY;
   if(L.theme==='meadow'){ctx.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-camX*.15)%(8*260)+8*260)%(8*260)-120,y=60+(i%3)*45;cloud(x,y)}}
@@ -453,7 +481,7 @@ function drawBg(th,vh){if(useSL())return drawBgSL(vh);
 function cloud(x,y){ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.arc(x+26,y-10,28,0,7);ctx.arc(x+56,y,22,0,7);ctx.rect(x,y,56,22);ctx.fill()}
 
 function drawTiles(th){
-  if(useSL())return drawTilesSL();
+  if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();
   const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T));
   for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
     if(k==='#'){const top=r===0||grid[r-1][c]!=='#';ctx.fillStyle=th.dirt;ctx.fillRect(x,y,T,T);

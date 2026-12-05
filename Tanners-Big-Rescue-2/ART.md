@@ -50,7 +50,7 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | World | Status | Source | Notes |
 |---|---|---|---|
 | Sunny Meadow | ✅ Done | **Sunny Land** by ansimuz (CC0) | `sprites/sunnyland/`: tileset, back, middle, spikes |
-| Whispering Woods | ⬜ To do | **Forest of Illusion** (bright green, red mushrooms) or **SunnyLand Forest** (olive, lots of props) (ansimuz, CC0) | Both are in `_assets`. Backups: Tall Forest, Sunny Land Woods (giant tree-trunk tiles) |
+| Whispering Woods | ✅ Done | **Forest of Illusion** (ansimuz, CC0) | `sprites/forest/`: tiles, back, middle (Sunny Land spikes). The pack has no ledge or pit-edge pieces, so ledges use the grass strip, pit sides get a dark edge, and pits are shaded dark. The background is dimmed slightly and set low so its red mushrooms don't look like pickups |
 | Crystal Caves | ⬜ To do | PixelLab tileset generator | Dark rock, glowing crystals. No ansimuz pack fits |
 | Frosty Peaks | ⬜ To do | **Sunnyland Winter Forest** (ansimuz, CC0), or the PixelLab tileset generator | Snow tiles, mountains, sky, snowy pines and fences. Its colors are purple and pink dusk, not icy blue |
 | Volcano Valley | ⬜ To do | PixelLab tileset generator | Dark basalt with glowing cracks, plus lava. No ansimuz pack fits |
