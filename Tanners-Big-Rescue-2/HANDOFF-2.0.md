@@ -123,9 +123,29 @@ The map is built from tiles of the **16x16 Puny World Tileset** (Shade, CC0) in 
 - **Worlds:** each spot sits on a patch of its world's ground (dirt, dirt, rock, snow, dark ash, stone, and pink candy once Rainbow Sky is open), and the grass around it gets that world's props: fruit trees in the meadow, pine forests in the woods, rocks near the caves, snowy pines near Frosty Peaks, dark rocks and stumps near the volcano, gray rocks near the castle, palms near Rainbow Sky and on the beach.
 - **Same every time:** props and bays come from a hash of the tile position, not `Math.random`, so the map looks the same on every load at a given screen size. Nothing is placed on the road, on a level spot, next to it, or in the two tiles above it, where the landmark goes.
 - **Speed:** the finished map is drawn once into 4 off-screen canvases (one per water frame) and rebuilt only when the screen size changes or Rainbow Sky opens.
-- **Landmarks:** still the drawn `mapIcon` icons for now; PixelLab landmarks are next.
+- **Landmarks:** PixelLab sprites, see **Map landmarks** below.
 - **Fallback:** if `overworld.png` doesn't load, the old drawn map (gradient sea, rounded island, curved road) is used.
 - **Code:** `OW`, `owGrid`, `owBuild`, `owRender`, `owRoute`, `owAlong`, and `drawMap`.
+
+## Map landmarks
+Each level spot on the world map has an animated PixelLab landmark standing just above it, in `sprites/landmarks/`:
+
+| Level | File | Loop |
+|---|---|---|
+| Sunny Meadow | `cottage.png` | chimney smoke, 7 frames |
+| Whispering Woods | `pine-trees.png` | trees sway, 5 frames, played forward then back |
+| Crystal Caves | `cave.png` | crystals glow, 7 frames |
+| Frosty Peaks | `mountain.png` | falling snowflakes, 7 frames |
+| Volcano Valley | `volcano.png` | smoke and bubbling lava, 7 frames |
+| Goblin Castle | `castle.png` | waving flag, 7 frames |
+| Rainbow Sky | `rainbow-cloud.png` | rainbow shimmer and sparkles, 7 frames |
+
+- **Sheets:** 64 px cells. Row 0 is the still frame and row 1 the loop. Everything is Endesga 32. They were made with PixelLab Pro Flash (64×64 object, high top-down, the cottage as the style image) and animated with v3. The originals and spare takes are in `_assets/landmarks/`.
+- **Drawing:** `drawLandmark(i,x,y,sc,faded)`, called from `drawMap`, with the config in `LM` (`n` frames, `foot` = the bottom of the art in the cell, `pp` = play forward then back). The loop runs at 6 fps, and each landmark starts at a different point in its loop so they don't move in step.
+- **Size:** 1× on 32 px map tiles (phones) and 1.5× on 48 px tiles (tablets), so a landmark fits the two-tile gap the map keeps free above each spot. The art's bottom sits at `y - R*.45`, just behind the level circle, so the number, star count and road stay visible. Image smoothing is off.
+- **Locked levels:** drawn at 60% opacity, at full size so the pixels stay crisp. (The old drawn icons were shrunk to 90% instead.)
+- **Fallback:** if a landmark's image fails to load, the old drawn `mapIcon` is used for that spot only.
+- **Unchanged:** the map layout, level order, locks and controls.
 
 ## Next steps (in order)
 1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.

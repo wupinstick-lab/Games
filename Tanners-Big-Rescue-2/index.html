@@ -933,6 +933,13 @@ function mapUpdate(dt){
   if(press.right)mapGo(1);if(press.left)mapGo(-1);if(press.jump)mapEnter();
   press.left=press.right=press.jump=false;
 }
+// ---------- map landmarks: PixelLab sprites (64 px cells; row 0 still, row 1 the looping animation) ----------
+// foot = bottom of the art in the cell; pp = play forward then back (the pine sway would jump back otherwise)
+const LM={files:['cottage','pine-trees','cave','mountain','volcano','castle','rainbow-cloud'],n:[7,5,7,7,7,7,7],foot:[60,61,60,60,60,59,54],pp:[0,1,0,0,0,0,0],fps:6,img:[],ok:[]};
+LM.files.forEach((f,i)=>{const im=new Image();im.onload=()=>{LM.ok[i]=true};im.onerror=()=>{LM.ok[i]=false};im.src=`sprites/landmarks/${f}.png`;LM.img[i]=im});
+function drawLandmark(i,x,y,sc,faded){if(!LM.ok[i])return false;const n=LM.n[i],seq=LM.pp[i]?2*n-2:n;let f=Math.floor(t*LM.fps+i*1.7)%seq;if(f>=n)f=seq-f;
+  ctx.save();if(faded)ctx.globalAlpha=.6;ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(LM.img[i],f*64,64,64,64,Math.round(x-32*sc),Math.round(y-LM.foot[i]*sc),64*sc,64*sc);ctx.restore();return true}
 function mapIcon(i,x,y,k){ctx.save();ctx.translate(x,y);ctx.scale(k,k);
   if(i===0){ctx.fillStyle='#fff3d6';ctx.fillRect(-12,-18,24,18);ctx.fillStyle='#e5483b';ctx.beginPath();ctx.moveTo(-16,-17);ctx.lineTo(0,-32);ctx.lineTo(16,-17);ctx.fill();ctx.fillStyle='#8a5a2b';ctx.fillRect(-3,-10,7,10);ctx.fillStyle='#6ec6ff';ctx.fillRect(5,-14,5,5)}
   if(i===1){for(const [dx,h] of [[-9,34],[8,28]]){ctx.fillStyle='#6b4a2a';ctx.fillRect(dx-2,-6,4,6);ctx.fillStyle='#2f6b3a';ctx.beginPath();ctx.moveTo(dx,-h);ctx.lineTo(dx+11,-6);ctx.lineTo(dx-11,-6);ctx.fill()}}
@@ -965,7 +972,8 @@ function drawMap(){
   }
   ctx.lineCap='round';ctx.setLineDash([6,10]);ctx.strokeStyle=bonusUnlocked()?'#fff':'rgba(255,255,255,.45)';ctx.lineWidth=5;path(MAIN-1,BONUS);ctx.stroke();ctx.setLineDash([]);
   pts.forEach((p,i)=>{const ok=unlocked(i),done=!!SAVE.done[i],[x,y]=p;
-    mapIcon(i,x,y-R*1.05,k*(ok?1:.9));
+    // landmark sprite at 1x on 32 px map tiles (1.5x on 48 px tiles), standing just behind the spot; drawn icon if it didn't load
+    if(!drawLandmark(i,x,y-R*.45,M.g?M.g.S/32:k,!ok))mapIcon(i,x,y-R*1.05,k*(ok?1:.9));
     ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+R*.75,R*.95,R*.35,0,0,7);ctx.fill();
     ctx.fillStyle=done?'#ffc93c':ok?'#e5483b':'#9aa1ab';ctx.beginPath();ctx.arc(x,y,R*.72,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
     ctx.fillStyle=done?'#7a4a00':'#fff';ctx.textAlign='center';ctx.font=`${Math.round(R*.8)}px Lilita One,sans-serif`;

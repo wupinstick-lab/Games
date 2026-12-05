@@ -56,7 +56,21 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | Volcano Valley | ✅ Done | **2D Platformer Volcano Pack 1.1** (Tio Aimar, OpenGameArt, CC0) | `sprites/volcano/`: wavy dark rock with an orange lava crust (128 px tiles drawn at 32), wavy-bottom floating ledges (also moving platforms), and 6 purple background layers. Smooth cartoon art, not pixel art. The game's own lava, fireballs and embers stay. Sunny Land spikes |
 | Goblin Castle | ✅ Done | **Fort of Illusion** (ansimuz, CC0) | `sprites/fort/`: tileset (stone ground block and stone slab ledges), back (night sky), mountains, tower (`front.png` in the pack), plus Sunny Land spikes. Pits are shaded dark, and the tower is faded so it doesn't look like something to stand on. Not used yet: banner, doors, window, flag props |
 | Rainbow Sky (bonus) | ⬜ To do | PixelLab, or the sky from Sunny Land, Sunny Land Woods (`bg-clouds.png`) or Magical Road | Fluffy cloud platforms |
-| World map | ✅ Done | **16x16 Puny World Tileset** (Shade, OpenGameArt, CC0) | `sprites/overworld/overworld.png`, a small sheet packed from the pack by `tools/build-overworld.py`: grass, sand beach, animated sea (4 frames), dirt road, trees, pines, palms and rocks, plus ground recolored from the dirt for each world (snow, rock, dark ash, stone, pink candy) and snowy pines. The pack has no flowers, snow or volcano ground of its own. The landmark icons over each spot are still drawn in code; PixelLab landmarks are next |
+| World map | ✅ Done | **16x16 Puny World Tileset** (Shade, OpenGameArt, CC0) | `sprites/overworld/overworld.png`, a small sheet packed from the pack by `tools/build-overworld.py`: grass, sand beach, animated sea (4 frames), dirt road, trees, pines, palms and rocks, plus ground recolored from the dirt for each world (snow, rock, dark ash, stone, pink candy) and snowy pines. The pack has no flowers, snow or volcano ground of its own. The landmarks over each spot are PixelLab sprites (see **Map landmarks** below) |
+
+### Map landmarks
+
+All 7 come from PixelLab: **Pro Flash** object, 64×64, one direction, high top-down view, transparent, **Endesga 32**, with the cottage as the style image (copying its colors, outline, detail and shading). Each animation is a v3 `animate_object` loop, snapped to Endesga 32 afterwards. Each sheet has 64 px cells: row 0 is the still frame, row 1 the loop. The originals (base PNGs, raw frames, spare takes) are in `_assets/landmarks/<name>/`.
+
+| Landmark | Level | Status | File | Animation |
+|---|---|---|---|---|
+| Cottage | Sunny Meadow | ✅ Done | `sprites/landmarks/cottage.png` | 7 frames: smoke puffs rise from the chimney |
+| Pine trees | Whispering Woods | ✅ Done | `sprites/landmarks/pine-trees.png` | 5 frames: the trees sway (played forward then back) |
+| Cave | Crystal Caves | ✅ Done | `sprites/landmarks/cave.png` | 7 frames: the crystals glow and twinkle |
+| Mountain | Frosty Peaks | ✅ Done | `sprites/landmarks/mountain.png` | 7 frames: snowflakes drift down around the peak (second take; the first is `mountain-v1-sheet.png` in `_assets`) |
+| Volcano | Volcano Valley | ✅ Done | `sprites/landmarks/volcano.png` | 7 frames: smoke puffs rise and the lava bubbles |
+| Castle | Goblin Castle | ✅ Done | `sprites/landmarks/castle.png` | 7 frames: the green flag waves |
+| Rainbow cloud | Rainbow Sky | ✅ Done | `sprites/landmarks/rainbow-cloud.png` | 7 frames: the rainbow shimmers and the sparkles twinkle; the cloud's face changes expression (kept on purpose). Second take; the first is `rainbow-cloud-v1-sheet.png` in `_assets` |
 
 ## Asset packs in `_assets`
 
