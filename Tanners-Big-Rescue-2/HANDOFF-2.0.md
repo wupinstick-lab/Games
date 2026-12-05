@@ -113,6 +113,20 @@ The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'`
 ## Sword
 In 2.0, Tanner has his sword from the start. `SAVE.sword` is forced to true, there's no sword-in-the-stone pickup in Level 1, and the sword button shows from the beginning. The Level 1 intro text says so.
 
+## World map
+The map is built from tiles of the **16x16 Puny World Tileset** (Shade, CC0) in `sprites/overworld/overworld.png`. That sheet is packed from the original pack by `tools/build-overworld.py` (the layout is written at the top of the script and next to `OW` in the code).
+- **Grid:** 16 px tiles drawn at 2× (3× when the screen's short side is 640 px or more), image smoothing off. `owGrid()` sizes the grid to the screen, so it fits portrait and landscape.
+- **Level spots:** the same `NODES_L`/`NODES_P` positions as before, snapped to the middle of a tile and kept off the beach. Taps, arrow keys, locks, star counts and the PLAY panel are unchanged.
+- **Island:** sea around the edge (rounded corners and a few small bays), a ring of sand beach, grass inside. The sea is animated with 4 frames at 0.4 s each.
+- **Road:** a dirt road steps from each level to the next, following the straight line between them. Tanner walks along it (`owAlong`). The dotted line to Rainbow Sky is still drawn on top.
+- **Edges:** the road, beach, sea and ground patches are "autotiled" a quarter tile at a time from a 3×3 blob plus an inner-corner tile, so corners and edges join up properly.
+- **Worlds:** each spot sits on a patch of its world's ground (dirt, dirt, rock, snow, dark ash, stone, and pink candy once Rainbow Sky is open), and the grass around it gets that world's props: fruit trees in the meadow, pine forests in the woods, rocks near the caves, snowy pines near Frosty Peaks, dark rocks and stumps near the volcano, gray rocks near the castle, palms near Rainbow Sky and on the beach.
+- **Same every time:** props and bays come from a hash of the tile position, not `Math.random`, so the map looks the same on every load at a given screen size. Nothing is placed on the road, on a level spot, next to it, or in the two tiles above it, where the landmark goes.
+- **Speed:** the finished map is drawn once into 4 off-screen canvases (one per water frame) and rebuilt only when the screen size changes or Rainbow Sky opens.
+- **Landmarks:** still the drawn `mapIcon` icons for now; PixelLab landmarks are next.
+- **Fallback:** if `overworld.png` doesn't load, the old drawn map (gradient sea, rounded island, curved road) is used.
+- **Code:** `OW`, `owGrid`, `owBuild`, `owRender`, `owRoute`, `owAlong`, and `drawMap`.
+
 ## Next steps (in order)
 1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.
 2. ~~The **Goblin King** (boss).~~ Done. Tanner, Caroline, the goblin, the bat and the Goblin King are all done.

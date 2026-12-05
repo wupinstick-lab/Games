@@ -861,7 +861,67 @@ const NODE_TINT=['#93dc75','#3f8a45','#7c8890','#f2fbff','#8a4d3a','#7d8699','#f
 let mapT={pos:0,target:0,face:1,anim:0},mPrev={l:false,r:false,j:false};const DECO=[];
 {let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<60;i++)DECO.push({x:rn(),y:rn(),k:rn()})}
 function mapLayout(){const land=W>H*1.15,panelH=land?62:86,top=land?52:70,bot=H-panelH-(land?44:58);
-  return{land,panelH,R:Math.max(14,Math.min(23,Math.min(W,H)/20)),pts:(land?NODES_L:NODES_P).map(([x,y])=>[36+x*(W-72),top+y*(bot-top)])}}
+  let pts=(land?NODES_L:NODES_P).map(([x,y])=>[36+x*(W-72),top+y*(bot-top)]),g=null,tiles=null;
+  if(OW.ok){g=owGrid();const{S,ox,oy,cols,rows}=g,fit=(v,o,n,len)=>{let c=Math.floor((v-o)/S);while(o+c*S+S/2<S*2.55&&c<n-1)c++;while(o+c*S+S/2>len-S*2.55&&c>0)c--;return c};
+    tiles=pts.map(([x,y])=>[fit(x,ox,cols,W),fit(y,oy,rows,H)]);pts=tiles.map(([c,r])=>[ox+c*S+S/2,oy+r*S+S/2])}
+  return{land,panelH,R:Math.max(14,Math.min(23,Math.min(W,H)/20)),pts,g,tiles}}
+// ---------- tile world map: "16x16 Puny World Tileset" by Shade (CC0), packed by tools/build-overworld.py ----------
+// Atlas rows (16 px cells): 0-6 ground sets (3x3 blob + inner corner), 7-10 water frames, 11 grass, 12-13 single props, 14-16 forest blobs.
+const OW={img:new Image(),ok:false,cache:null};OW.img.onload=()=>{OW.ok=true;OW.cache=null};OW.img.onerror=()=>{OW.ok=false;OW.cache=null};OW.img.src='sprites/overworld/overworld.png';
+const OW_WATER=99,OW_GRASS=-1;
+// ground under each level spot: dirt, dirt, rock, snow, ash, stone, candy (atlas rows)
+const OW_GROUND=[0,0,3,2,4,5,6],OW_RAD=[1.2,1.2,1.7,2,1.7,1.7,1.4];
+// props by world [col,row] in the atlas, and how thick they grow
+const OW_PROPS=[[[2,12],[3,12],[6,12],[7,12],[4,12]],[[8,12],[9,12],[7,13],[8,13]],[[0,12],[1,12],[6,13],[9,12]],[[3,13],[4,13],[9,13]],[[5,13],[5,12],[0,12]],[[6,13],[1,12],[9,12],[8,12]],[[0,13],[1,13],[3,12]]];
+const OW_DENS=[.3,.55,.32,.4,.32,.3,.25];
+function owGrid(){const sc=Math.min(W,H)>=640?3:2,S=16*sc,cols=Math.ceil(W/S)+1,rows=Math.ceil(H/S)+1;return{sc,S,cols,rows,ox:Math.floor((W-cols*S)/2),oy:Math.floor((H-rows*S)/2)}}
+function owHash(c,r,s){let h=(c*374761393+r*668265263+s*982451653)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+// a stair-step road from one spot to the next, steps spread evenly so it follows the straight line between them
+function owRoute(a,b){const[ac,ar]=a,[bc,br]=b,dc=bc-ac,dr=br-ar,AC=Math.abs(dc)||1,AR=Math.abs(dr)||1,p=[[ac,ar]];let c=ac,r=ar;
+  while(c!==bc||r!==br){const uc=(Math.abs(c-ac)+.5)/AC,ur=(Math.abs(r-ar)+.5)/AR;
+    if(r===br||(c!==bc&&(uc<ur||(uc===ur&&AC>=AR))))c+=Math.sign(dc);else r+=Math.sign(dr);p.push([c,r])}
+  return p}
+function owBuild(M){const{g,tiles}=M,{S,cols,rows,ox,oy}=g,ter=new Int16Array(cols*rows).fill(OW_GRASS),id=(c,r)=>r*cols+c,inb=(c,r)=>c>=0&&r>=0&&c<cols&&r<rows;
+  const bonusOn=bonusUnlocked(),near=(c,r,d)=>tiles.some(([a,b])=>Math.hypot(a-c,b-r)<d);
+  // sea around the edge, rounded corners and a few little bays
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const cx=ox+c*S+S/2,cy=oy+r*S+S/2,dx=Math.min(cx,W-cx),dy=Math.min(cy,H-cy),m=Math.min(dx,dy);
+    if(m<S*1.5||(dx<S*2.5&&dy<S*2.5)||(m<S*2.5&&owHash(c,r,1)<.22&&!near(c,r,3.2)))ter[id(c,r)]=OW_WATER}
+  // sand beach on land next to the sea
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(ter[id(c,r)]!==OW_GRASS)continue;let w=false;
+    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!inb(c+i,r+j)||ter[id(c+i,r+j)]===OW_WATER)w=true}if(w)ter[id(c,r)]=1}
+  // a patch of each world's ground under its level spot
+  tiles.forEach(([nc,nr],n)=>{const set=n===BONUS&&!bonusOn?0:OW_GROUND[n],rad=OW_RAD[n];
+    for(let r=nr-3;r<=nr+3;r++)for(let c=nc-3;c<=nc+3;c++)if(inb(c,r)&&ter[id(c,r)]===OW_GRASS&&Math.hypot(c-nc,r-nr)<rad+(owHash(c,r,n+5)-.5)*1.3)ter[id(c,r)]=set});
+  // the dirt road between the six main levels
+  const routes=[],road=new Uint8Array(cols*rows);
+  for(let n=0;n<MAIN-1;n++){const p=owRoute(tiles[n],tiles[n+1]);routes.push(p.map(([c,r])=>[ox+c*S+S/2,oy+r*S+S/2]));
+    for(let k=1;k<p.length;k++){let[c,r]=p[k-1];const[c1,r1]=p[k];for(;;){road[id(c,r)]=1;if(ter[id(c,r)]===OW_GRASS)ter[id(c,r)]=0;if(c===c1&&r===r1)break;c+=Math.sign(c1-c);r+=Math.sign(r1-r)}}}
+  // props: seeded per tile, never on the road or ground patches, never next to a level spot or its landmark
+  const used=new Uint8Array(cols*rows),props=[],free=(c,r)=>inb(c,r)&&!used[id(c,r)]&&!road[id(c,r)]&&!tiles.some(([a,b])=>Math.abs(a-c)<=1&&r-b>=-2&&r-b<=1);
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=ter[id(c,r)];if(v===0||v===OW_WATER||!free(c,r))continue;
+    let bi=0,bd=1e9;tiles.forEach(([a,b],n)=>{const d=Math.hypot(a-c,b-r);if(d<bd){bd=d;bi=n}});if(bi===BONUS&&!bonusOn)bi=0;
+    const h=owHash(c,r,2),h2=owHash(c,r,3);
+    if(v===1){if(h<.13&&ter[id(c,r)]===1)props.push({c,r,a:[(h2*3|0),13]});continue}
+    if((bi===1||bi===3)&&h<.14){let ok=true;for(let j=0;j<3;j++)for(let i=0;i<3;i++)if(!free(c+i,r+j)||ter[id(c+i,r+j)]===0||ter[id(c+i,r+j)]===1||ter[id(c+i,r+j)]===OW_WATER)ok=false;
+      if(ok){for(let j=0;j<3;j++)for(let i=0;i<3;i++)used[id(c+i,r+j)]=1;props.push({c,r,a:[bi===3?6:(h2<.5?0:3),14],big:1});continue}}
+    if(h<OW_DENS[bi]*(bd>5?.7:1)){const L=OW_PROPS[bi];used[id(c,r)]=1;props.push({c,r,a:L[h2*L.length|0]})}}
+  props.sort((p,q)=>p.r-q.r);
+  return{key:'',ter,props,routes,frames:[]}}
+function owRender(M,d,f){const{g}=M,{S,cols,rows,ox,oy}=g,h=S/2,img=OW.img,ter=d.ter,cv2=document.createElement('canvas');
+  cv2.width=Math.round(W*DPR);cv2.height=Math.round(H*DPR);const x=cv2.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.imageSmoothingEnabled=false;
+  const at=(c,r)=>c<0||r<0||c>=cols||r>=rows?OW_WATER:ter[r*cols+c];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=at(c,r),px=ox+c*S,py=oy+r*S;
+    if(v===OW_GRASS){const k=owHash(c,r,4);x.drawImage(img,(k<.7?0:1+((k-.7)/.3*8|0))*16,11*16,16,16,px,py,S,S);continue}
+    const row=v===OW_WATER?7+f:v,conn=v===OW_WATER?(a=>a===OW_WATER):(a=>a!==OW_GRASS);
+    for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const hc=c+(qx?1:-1),vr=r+(qy?1:-1),hn=conn(at(hc,r)),vn=conn(at(c,vr)),dn=conn(at(hc,vr));
+      const t=hn&&vn?(dn?4:9):(vn?1:qy?2:0)*3+(hn?1:qx?2:0);
+      x.drawImage(img,t*16+qx*8,row*16+qy*8,8,8,px+qx*h,py+qy*h,h,h)}}
+  for(const p of d.props){const n=p.big?3:1;x.drawImage(img,p.a[0]*16,p.a[1]*16,16*n,16*n,ox+p.c*S,oy+p.r*S,S*n,S*n)}
+  return cv2}
+function owData(M){const key=[W,H,DPR,M.land,bonusUnlocked()].join();if(OW.cache&&OW.cache.key===key)return OW.cache;const d=owBuild(M);d.key=key;OW.cache=d;return d}
+function owAlong(p,f){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);let s=f*L;
+  for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(s<=l&&l>0){const u=s/l;return[p[i-1][0]+(p[i][0]-p[i-1][0])*u,p[i-1][1]+(p[i][1]-p[i-1][1])*u]}s-=l}
+  return p[p.length-1].slice()}
 function goMap(){ov.hidden=true;state='map';mapT.pos=mapT.target=Math.min(SAVE.at||0,MAIN-1);if(lvl===BONUS&&bonusUnlocked())mapT.pos=mapT.target=BONUS;press.left=press.right=press.jump=false;startMusic('map')}
 function mapLockMsg(n){SFX.locked();say(n===BONUS?`Collect all ${TOTAL} stars to open this!`:`Finish ${LEVELS[n-1].name} first!`)}
 function mapGo(d){const n=Math.round(mapT.target)+d;if(n<0||n>BONUS)return;if(!unlocked(n)){mapLockMsg(n);return}mapT.target=n;SFX.step()}
@@ -883,7 +943,11 @@ function mapIcon(i,x,y,k){ctx.save();ctx.translate(x,y);ctx.scale(k,k);
   if(i===6){['#ff5a4c','#ffc93c','#5fc35a','#4aa8ff'].forEach((c,j)=>{ctx.strokeStyle=c;ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-4,26-j*4,Math.PI,0);ctx.stroke()});ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-18,-4,7,0,7);ctx.arc(-10,-8,8,0,7);ctx.arc(14,-4,7,0,7);ctx.arc(20,-8,6,0,7);ctx.fill()}
   ctx.restore()}
 function drawMap(){
-  const M=mapLayout(),{R,pts}=M,k=R/20;
+  const M=mapLayout(),{R,pts}=M,k=R/20,owd=M.g?owData(M):null;
+  const path=(a,b)=>{ctx.beginPath();ctx.moveTo(pts[a][0],pts[a][1]);for(let i=a+1;i<=b;i++){const p0=pts[i-1],p1=pts[i],mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2;ctx.quadraticCurveTo(mx+(p1[1]-p0[1])*.18,my-(p1[0]-p0[0])*.18,p1[0],p1[1])}};
+  if(owd){const f=Math.floor(t*2.5)%4;if(!owd.frames[f])owd.frames[f]=owRender(M,owd,f);ctx.imageSmoothingEnabled=false;ctx.drawImage(owd.frames[f],0,0,W,H);ctx.imageSmoothingEnabled=true;
+    ctx.lineCap='round';ctx.setLineDash([6,10]);ctx.strokeStyle='rgba(40,60,90,.35)';ctx.lineWidth=8;path(MAIN-1,BONUS);ctx.stroke()}
+  else{
   let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#62c4f0');g.addColorStop(1,'#3b9ed6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;for(let i=0;i<24;i++){const x=(i*97+t*6)%W,y=(i*53)%H;ctx.beginPath();ctx.arc(x,y,6,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}
   ctx.fillStyle='#ecd99b';rr(8,8,W-16,H-16,34);ctx.fill();ctx.fillStyle='#79c45f';rr(16,16,W-32,H-32,28);ctx.fill();
@@ -894,12 +958,12 @@ function drawMap(){
     else if(d.k<.85){ctx.fillStyle=d.k<.7?'#ff8ad8':'#fff3a0';ctx.beginPath();ctx.arc(x,y,2.5*k,0,7);ctx.arc(x+6*k,y+3*k,2.5*k,0,7);ctx.fill()}
     else{ctx.fillStyle='#a9b0a0';ctx.beginPath();ctx.ellipse(x,y,7*k,5*k,0,0,7);ctx.fill()}}
   ctx.restore();
-  const path=(a,b)=>{ctx.beginPath();ctx.moveTo(pts[a][0],pts[a][1]);for(let i=a+1;i<=b;i++){const p0=pts[i-1],p1=pts[i],mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2;ctx.quadraticCurveTo(mx+(p1[1]-p0[1])*.18,my-(p1[0]-p0[0])*.18,p1[0],p1[1])}};
   ctx.lineCap='round';ctx.lineJoin='round';
   ctx.strokeStyle='rgba(90,60,20,.25)';ctx.lineWidth=R*.95+4;path(0,MAIN-1);ctx.stroke();
   ctx.strokeStyle='#efd592';ctx.lineWidth=R*.95;path(0,MAIN-1);ctx.stroke();
   ctx.setLineDash([2,R*.7]);ctx.strokeStyle='rgba(160,110,50,.7)';ctx.lineWidth=4;path(0,MAIN-1);ctx.stroke();
-  ctx.setLineDash([6,10]);ctx.strokeStyle=bonusUnlocked()?'#fff':'rgba(255,255,255,.45)';ctx.lineWidth=5;path(MAIN-1,BONUS);ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.lineCap='round';ctx.setLineDash([6,10]);ctx.strokeStyle=bonusUnlocked()?'#fff':'rgba(255,255,255,.45)';ctx.lineWidth=5;path(MAIN-1,BONUS);ctx.stroke();ctx.setLineDash([]);
   pts.forEach((p,i)=>{const ok=unlocked(i),done=!!SAVE.done[i],[x,y]=p;
     mapIcon(i,x,y-R*1.05,k*(ok?1:.9));
     ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+R*.75,R*.95,R*.35,0,0,7);ctx.fill();
@@ -913,7 +977,8 @@ function drawMap(){
   });
   // Tanner
   const i0=Math.min(BONUS-1,Math.floor(mapT.pos)),f=mapT.pos-i0,a=pts[i0],b=pts[Math.min(BONUS,i0+1)],mv=Math.abs(mapT.target-mapT.pos)>.001;
-  const tx=a[0]+(b[0]-a[0])*f,ty=a[1]+(b[1]-a[1])*f-(mv?Math.abs(Math.sin(mapT.anim))*4:0);
+  const on=owd&&i0<MAIN-1?owAlong(owd.routes[i0],f):[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+  const tx=on[0],ty=on[1]-(mv?Math.abs(Math.sin(mapT.anim))*4:0);
   ctx.save();ctx.translate(tx,ty+R*.55);ctx.scale(k*1.1,k*1.1);drawTanner({x:-11,y:-38,w:22,h:38,vx:mv?SPEED:0,ground:true,face:mapT.face,anim:mapT.anim,inv:0});ctx.restore();
   // stars total
   const tot=`${mainStars()+(SAVE.best[BONUS]||0)}`;ctx.font='800 16px Nunito,sans-serif';const tw=ctx.measureText(tot).width;
