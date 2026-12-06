@@ -114,18 +114,21 @@ The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'`
 In 2.0, Tanner has his sword from the start. `SAVE.sword` is forced to true, there's no sword-in-the-stone pickup in Level 1, and the sword button shows from the beginning. The Level 1 intro text says so.
 
 ## World map
-The map is built from tiles of the **16x16 Puny World Tileset** (Shade, CC0) in `sprites/overworld/overworld.png`. That sheet is packed from the original pack by `tools/build-overworld.py` (the layout is written at the top of the script and next to `OW` in the code).
-- **Grid:** 16 px tiles drawn at 2× (3× when the screen's short side is 640 px or more), image smoothing off. `owGrid()` sizes the grid to the screen, so it fits portrait and landscape.
-- **Level spots:** the same `NODES_L`/`NODES_P` positions as before, snapped to the middle of a tile and kept off the beach. Taps, arrow keys, locks, star counts and the PLAY panel are unchanged.
-- **Island:** sea around the edge (rounded corners and a few small bays), a ring of sand beach, grass inside. The sea is animated with 4 frames at 0.4 s each.
-- **Road:** a dirt road steps from each level to the next, following the straight line between them. Tanner walks along it (`owAlong`). The dotted line to Rainbow Sky is still drawn on top.
-- **Edges:** the road, beach, sea and ground patches are "autotiled" a quarter tile at a time from a 3×3 blob plus an inner-corner tile, so corners and edges join up properly.
-- **Worlds:** each spot sits on a patch of its world's ground (dirt, dirt, rock, snow, dark ash, stone, and pink candy once Rainbow Sky is open), and the grass around it gets that world's props: fruit trees in the meadow, pine forests in the woods, rocks near the caves, snowy pines near Frosty Peaks, dark rocks and stumps near the volcano, gray rocks near the castle, palms near Rainbow Sky and on the beach.
-- **Same every time:** props and bays come from a hash of the tile position, not `Math.random`, so the map looks the same on every load at a given screen size. Nothing is placed on the road, on a level spot, next to it, or in the two tiles above it, where the landmark goes.
-- **Speed:** the finished map is drawn once into 4 off-screen canvases (one per water frame) and rebuilt only when the screen size changes or Rainbow Sky opens.
-- **Landmarks:** PixelLab sprites, see **Map landmarks** below.
-- **Fallback:** if `overworld.png` doesn't load, the old drawn map (gradient sea, rounded island, curved road) is used.
+The map is built from PixelLab tiles in `sprites/overworld/map-tiles.png`, packed by `tools/build-map-tiles.py` from the tilesets and decorations saved in `_assets/overworld/` (the sheet layout is written at the top of the script and next to `OW` in the code).
+- **Tiles:** five 32 px Wang tilesets (water, dirt road, snow, red volcanic rock, gray stone), each against the same grass, plus mirrored copies of each plain tile so big patches don't show a repeating grid. Decorations are 64×64: tree, bush, rocks, flowers.
+- **Grid:** 32 px cells drawn at 1× (2× when the screen's short side is 720 px or more), image smoothing off, so the tile pixels are the same size as the landmark pixels. `owGrid()` sizes the grid to the screen, so it fits portrait and landscape.
+- **Level spots:** the same `NODES_L`/`NODES_P` positions as before, snapped to the middle of a cell and kept off the shore. Taps, arrow keys, locks, star counts and the PLAY panel are unchanged.
+- **Island:** sea around the edge, rounded corners and a few bays (picked in 2×2 blocks). Two smoothing passes turn lone cells back to grass and fill notches, so the sea and the ground patches look rounded.
+- **Road:** each section has one bend: it runs sideways along the lower spot's row, then straight up into the higher spot from below, so it never crosses a landmark. Tanner walks along it (`owAlong`). The road is its own layer with its grass cut away, so it can cross snow and rock. The dotted line to Rainbow Sky is still drawn on top.
+- **Edges:** "dual grid" autotiling: each tile sits between four cell centres and is picked from their four grounds (column = NW·8 + NE·4 + SW·2 + SE).
+- **Worlds:** dirt clearings under Sunny Meadow, Whispering Woods and Goblin Castle, gray stone under Crystal Caves, snow under Frosty Peaks and volcanic rock under Volcano Valley. Two different grounds never touch (the weaker turns to grass), because each tileset only joins grass to one other ground.
+- **Decorations:** on 2×2 cells of plain grass, never on the road, on a level spot, next to it, or under its landmark. Each world has its own mix (`OW_DECO`, `OW_DENS`). A phone map only has room for a few.
+- **Same every time:** bays, patch edges, decorations and tile mirroring come from a hash of the cell position, not `Math.random`, so the map looks the same on every load at a given screen size.
+- **Speed:** the finished map is drawn once into an off-screen canvas and rebuilt only when the screen size changes or Rainbow Sky opens. The water doesn't animate.
+- **Landmarks:** PixelLab sprites, see **Map landmarks** below. They're drawn at the map's scale (1× or 2×).
+- **Fallback:** if `map-tiles.png` doesn't load, the old drawn map (gradient sea, rounded island, curved road) is used.
 - **Code:** `OW`, `owGrid`, `owBuild`, `owRender`, `owRoute`, `owAlong`, and `drawMap`.
+- **Old tiles:** `sprites/overworld/overworld.png` (Puny World) and `tools/build-overworld.py` are no longer used.
 
 ## Map landmarks
 Each level spot on the world map has an animated PixelLab landmark standing just above it, in `sprites/landmarks/`:

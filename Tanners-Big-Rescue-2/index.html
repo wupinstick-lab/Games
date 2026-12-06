@@ -865,58 +865,69 @@ function mapLayout(){const land=W>H*1.15,panelH=land?62:86,top=land?52:70,bot=H-
   if(OW.ok){g=owGrid();const{S,ox,oy,cols,rows}=g,fit=(v,o,n,len)=>{let c=Math.floor((v-o)/S);while(o+c*S+S/2<S*2.55&&c<n-1)c++;while(o+c*S+S/2>len-S*2.55&&c>0)c--;return c};
     tiles=pts.map(([x,y])=>[fit(x,ox,cols,W),fit(y,oy,rows,H)]);pts=tiles.map(([c,r])=>[ox+c*S+S/2,oy+r*S+S/2])}
   return{land,panelH,R:Math.max(14,Math.min(23,Math.min(W,H)/20)),pts,g,tiles}}
-// ---------- tile world map: "16x16 Puny World Tileset" by Shade (CC0), packed by tools/build-overworld.py ----------
-// Atlas rows (16 px cells): 0-6 ground sets (3x3 blob + inner corner), 7-10 water frames, 11 grass, 12-13 single props, 14-16 forest blobs.
-const OW={img:new Image(),ok:false,cache:null};OW.img.onload=()=>{OW.ok=true;OW.cache=null};OW.img.onerror=()=>{OW.ok=false;OW.cache=null};OW.img.src='sprites/overworld/overworld.png';
-const OW_WATER=99,OW_GRASS=-1;
-// ground under each level spot: dirt, dirt, rock, snow, ash, stone, candy (atlas rows)
-const OW_GROUND=[0,0,3,2,4,5,6],OW_RAD=[1.2,1.2,1.7,2,1.7,1.7,1.4];
-// props by world [col,row] in the atlas, and how thick they grow
-const OW_PROPS=[[[2,12],[3,12],[6,12],[7,12],[4,12]],[[8,12],[9,12],[7,13],[8,13]],[[0,12],[1,12],[6,13],[9,12]],[[3,13],[4,13],[9,13]],[[5,13],[5,12],[0,12]],[[6,13],[1,12],[9,12],[8,12]],[[0,13],[1,13],[3,12]]];
-const OW_DENS=[.3,.55,.32,.4,.32,.3,.25];
-function owGrid(){const sc=Math.min(W,H)>=640?3:2,S=16*sc,cols=Math.ceil(W/S)+1,rows=Math.ceil(H/S)+1;return{sc,S,cols,rows,ox:Math.floor((W-cols*S)/2),oy:Math.floor((H-rows*S)/2)}}
+// ---------- tile world map: PixelLab tiles (Endesga 32), packed by tools/build-map-tiles.py ----------
+// Sheet rows 0-4 (32 px tiles): Wang sets for water, dirt road, snow, red rock and gray rock, each against the same grass.
+// Column = NW*8 + NE*4 + SW*2 + SE, a bit set where that corner is the row's terrain (column 0 = plain grass);
+// columns 16-18 are the plain tile (15) mirrored, mixed in so big patches don't show a repeating grid.
+// The road row has its grass cut away: the road is a second layer drawn over the ground, so it can cross snow and rock.
+// Row 5 (y 160, 64 px): decorations tree, bush, rock, flowers.
+const OW={img:new Image(),ok:false,cache:null};OW.img.onload=()=>{OW.ok=true;OW.cache=null};OW.img.onerror=()=>{OW.ok=false;OW.cache=null};OW.img.src='sprites/overworld/map-tiles.png';
+// ground per map cell (= sheet row + 1): 0 grass, 1 water, 3 snow, 4 red rock, 5 gray rock. The road (2) is kept separately.
+const OW_G=0,OW_W=1,OW_D=2;
+// patch under each level spot (-1 = none): a dirt clearing (road layer), dirt, gray rock (caves), snow, red rock (volcano), dirt, none
+const OW_GROUND=[2,2,5,3,4,2,-1],OW_RAD=[1.2,1.2,2.1,2.4,2.1,1.4,0];
+// which decorations grow near each world (0 tree, 1 bush, 2 rock, 3 flowers), and how thickly
+const OW_DECO=[[0,3,1,3],[0,0,1],[2,1,2],[2,0,2],[2,1,2],[2,1],[3,1,3]],OW_DENS=[.9,.9,.8,.8,.8,.8,.7];
+function owGrid(){const sc=Math.min(W,H)>=720?2:1,S=32*sc,cols=Math.ceil(W/S)+1,rows=Math.ceil(H/S)+1;return{sc,S,cols,rows,ox:Math.floor((W-cols*S)/2),oy:Math.floor((H-rows*S)/2)}}
 function owHash(c,r,s){let h=(c*374761393+r*668265263+s*982451653)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
-// a stair-step road from one spot to the next, steps spread evenly so it follows the straight line between them
-function owRoute(a,b){const[ac,ar]=a,[bc,br]=b,dc=bc-ac,dr=br-ar,AC=Math.abs(dc)||1,AR=Math.abs(dr)||1,p=[[ac,ar]];let c=ac,r=ar;
-  while(c!==bc||r!==br){const uc=(Math.abs(c-ac)+.5)/AC,ur=(Math.abs(r-ar)+.5)/AR;
-    if(r===br||(c!==bc&&(uc<ur||(uc===ur&&AC>=AR))))c+=Math.sign(dc);else r+=Math.sign(dr);p.push([c,r])}
-  return p}
-function owBuild(M){const{g,tiles}=M,{S,cols,rows,ox,oy}=g,ter=new Int16Array(cols*rows).fill(OW_GRASS),id=(c,r)=>r*cols+c,inb=(c,r)=>c>=0&&r>=0&&c<cols&&r<rows;
+// the road from one spot to the next: one bend, running sideways along the lower spot's row, then straight up into
+// the higher spot from below, so it never runs through a landmark (they stand just above their spot)
+function owRoute(a,b){const lowA=a[1]>=b[1],lo=lowA?a:b,hi=lowA?b:a,p=[lo,[hi[0],lo[1]],hi].filter((q,i,l)=>!i||q[0]!==l[i-1][0]||q[1]!==l[i-1][1]);
+  return lowA?p:p.reverse()}
+function owBuild(M){const{g,tiles}=M,{S,cols,rows,ox,oy}=g,ter=new Uint8Array(cols*rows),road=new Uint8Array(cols*rows),routes=[],id=(c,r)=>r*cols+c,inb=(c,r)=>c>=0&&r>=0&&c<cols&&r<rows;
   const bonusOn=bonusUnlocked(),near=(c,r,d)=>tiles.some(([a,b])=>Math.hypot(a-c,b-r)<d);
-  // sea around the edge, rounded corners and a few little bays
+  // sea around the edge, rounded corners and a few bays (picked in 2x2 blocks so the smoothing below keeps them)
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const cx=ox+c*S+S/2,cy=oy+r*S+S/2,dx=Math.min(cx,W-cx),dy=Math.min(cy,H-cy),m=Math.min(dx,dy);
-    if(m<S*1.5||(dx<S*2.5&&dy<S*2.5)||(m<S*2.5&&owHash(c,r,1)<.22&&!near(c,r,3.2)))ter[id(c,r)]=OW_WATER}
-  // sand beach on land next to the sea
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(ter[id(c,r)]!==OW_GRASS)continue;let w=false;
-    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!inb(c+i,r+j)||ter[id(c+i,r+j)]===OW_WATER)w=true}if(w)ter[id(c,r)]=1}
+    if(m<S*1.5||(dx<S*2.5&&dy<S*2.5)||(m<S*2.5&&owHash(c>>1,r>>1,1)<.35&&!near(c,r,3.2)))ter[id(c,r)]=OW_W}
   // a patch of each world's ground under its level spot
-  tiles.forEach(([nc,nr],n)=>{const set=n===BONUS&&!bonusOn?0:OW_GROUND[n],rad=OW_RAD[n];
-    for(let r=nr-3;r<=nr+3;r++)for(let c=nc-3;c<=nc+3;c++)if(inb(c,r)&&ter[id(c,r)]===OW_GRASS&&Math.hypot(c-nc,r-nr)<rad+(owHash(c,r,n+5)-.5)*1.3)ter[id(c,r)]=set});
+  tiles.forEach(([nc,nr],n)=>{const set=OW_GROUND[n],rad=OW_RAD[n];if(set<0||(n===BONUS&&!bonusOn))return;
+    for(let r=nr-3;r<=nr+3;r++)for(let c=nc-3;c<=nc+3;c++)if(inb(c,r)&&ter[id(c,r)]===OW_G&&Math.hypot(c-nc,r-nr)<rad+(owHash(c,r,n+5)-.5)*.8){if(set===OW_D)road[id(c,r)]=1;else ter[id(c,r)]=set}});
+  // round off the sea and the patches: lone cells go back to grass, notches fill in (the sea counts beyond the edge)
+  for(let pass=0;pass<2;pass++){const t1=ter.slice();
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=t1[id(c,r)],cnt=[0,0,0,0,0,0];
+      for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(i||j)cnt[inb(c+i,r+j)?t1[id(c+i,r+j)]:OW_W]++;
+      if(v&&cnt[v]<=2)ter[id(c,r)]=OW_G;else if(!v){const w=cnt.indexOf(Math.max(...cnt.slice(1)),1);if(cnt[w]>=5&&!road[id(c,r)])ter[id(c,r)]=w}}}
   // the dirt road between the six main levels
-  const routes=[],road=new Uint8Array(cols*rows);
   for(let n=0;n<MAIN-1;n++){const p=owRoute(tiles[n],tiles[n+1]);routes.push(p.map(([c,r])=>[ox+c*S+S/2,oy+r*S+S/2]));
-    for(let k=1;k<p.length;k++){let[c,r]=p[k-1];const[c1,r1]=p[k];for(;;){road[id(c,r)]=1;if(ter[id(c,r)]===OW_GRASS)ter[id(c,r)]=0;if(c===c1&&r===r1)break;c+=Math.sign(c1-c);r+=Math.sign(r1-r)}}}
-  // props: seeded per tile, never on the road or ground patches, never next to a level spot or its landmark
-  const used=new Uint8Array(cols*rows),props=[],free=(c,r)=>inb(c,r)&&!used[id(c,r)]&&!road[id(c,r)]&&!tiles.some(([a,b])=>Math.abs(a-c)<=1&&r-b>=-2&&r-b<=1);
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=ter[id(c,r)];if(v===0||v===OW_WATER||!free(c,r))continue;
-    let bi=0,bd=1e9;tiles.forEach(([a,b],n)=>{const d=Math.hypot(a-c,b-r);if(d<bd){bd=d;bi=n}});if(bi===BONUS&&!bonusOn)bi=0;
-    const h=owHash(c,r,2),h2=owHash(c,r,3);
-    if(v===1){if(h<.13&&ter[id(c,r)]===1)props.push({c,r,a:[(h2*3|0),13]});continue}
-    if((bi===1||bi===3)&&h<.14){let ok=true;for(let j=0;j<3;j++)for(let i=0;i<3;i++)if(!free(c+i,r+j)||ter[id(c+i,r+j)]===0||ter[id(c+i,r+j)]===1||ter[id(c+i,r+j)]===OW_WATER)ok=false;
-      if(ok){for(let j=0;j<3;j++)for(let i=0;i<3;i++)used[id(c+i,r+j)]=1;props.push({c,r,a:[bi===3?6:(h2<.5?0:3),14],big:1});continue}}
-    if(h<OW_DENS[bi]*(bd>5?.7:1)){const L=OW_PROPS[bi];used[id(c,r)]=1;props.push({c,r,a:L[h2*L.length|0]})}}
+    for(let k=1;k<p.length;k++){let[c,r]=p[k-1];const[c1,r1]=p[k];for(;;){road[id(c,r)]=1;if(c===c1&&r===r1)break;c+=Math.sign(c1-c);r+=Math.sign(r1-r)}}}
+  // each ground tile joins grass to ONE other ground, so two different grounds never touch: the weaker turns to grass (snow and rock > sea)
+  const pri=[0,3,0,4,4,4],t0=ter.slice();
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=t0[id(c,r)];if(!v)continue;
+    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!inb(c+i,r+j))continue;const w=t0[id(c+i,r+j)];if(w&&w!==v&&pri[w]>=pri[v])ter[id(c,r)]=OW_G}}
+  // decorations: seeded per tile, on 2x2 tiles of plain grass, never on the road, never next to a level spot or under its landmark
+  const used=new Uint8Array(cols*rows),props=[],
+    clear=(c,r)=>inb(c,r)&&!used[id(c,r)]&&ter[id(c,r)]===OW_G&&!tiles.some(([a,b])=>Math.abs(a-c)<=1&&r-b>=-2&&r-b<=1),
+    calm=(c,r)=>{for(let j=0;j<=1;j++)for(let i=0;i<=1;i++)if(road[id(c+i,r+j)])return false;return true};
+  for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){if(!(clear(c,r)&&clear(c+1,r)&&clear(c,r+1)&&clear(c+1,r+1)&&calm(c,r)))continue;
+    let bi=0,bd=1e9;tiles.forEach(([a,b],n)=>{const d=Math.hypot(a-c-.5,b-r-.5);if(d<bd){bd=d;bi=n}});if(bi===BONUS&&!bonusOn)bi=0;
+    if(owHash(c,r,2)<OW_DENS[bi]*(bd>5?.7:1)){const L=OW_DECO[bi];used[id(c,r)]=used[id(c+1,r)]=used[id(c,r+1)]=used[id(c+1,r+1)]=1;props.push({c,r,k:L[owHash(c,r,3)*L.length|0]})}}
   props.sort((p,q)=>p.r-q.r);
-  return{key:'',ter,props,routes,frames:[]}}
-function owRender(M,d,f){const{g}=M,{S,cols,rows,ox,oy}=g,h=S/2,img=OW.img,ter=d.ter,cv2=document.createElement('canvas');
+  return{key:'',ter,road,props,routes,frames:[]}}
+// "dual grid": each 32 px tile sits between four cell centres and is picked from their four grounds, so the
+// cells' ground reads as blobs with smooth Wang edges. Drawn at a whole-number scale (1x, or 2x on big tablets) with
+// smoothing off, so the tiles' pixels are the same size as the landmarks' pixels.
+function owRender(M,d){const{g}=M,{S,cols,rows,ox,oy}=g,img=OW.img,ter=d.ter,cv2=document.createElement('canvas');
   cv2.width=Math.round(W*DPR);cv2.height=Math.round(H*DPR);const x=cv2.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);x.imageSmoothingEnabled=false;
-  const at=(c,r)=>c<0||r<0||c>=cols||r>=rows?OW_WATER:ter[r*cols+c];
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=at(c,r),px=ox+c*S,py=oy+r*S;
-    if(v===OW_GRASS){const k=owHash(c,r,4);x.drawImage(img,(k<.7?0:1+((k-.7)/.3*8|0))*16,11*16,16,16,px,py,S,S);continue}
-    const row=v===OW_WATER?7+f:v,conn=v===OW_WATER?(a=>a===OW_WATER):(a=>a!==OW_GRASS);
-    for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const hc=c+(qx?1:-1),vr=r+(qy?1:-1),hn=conn(at(hc,r)),vn=conn(at(c,vr)),dn=conn(at(hc,vr));
-      const t=hn&&vn?(dn?4:9):(vn?1:qy?2:0)*3+(hn?1:qx?2:0);
-      x.drawImage(img,t*16+qx*8,row*16+qy*8,8,8,px+qx*h,py+qy*h,h,h)}}
-  for(const p of d.props){const n=p.big?3:1;x.drawImage(img,p.a[0]*16,p.a[1]*16,16*n,16*n,ox+p.c*S,oy+p.r*S,S*n,S*n)}
+  const at=(c,r)=>c<0||r<0||c>=cols||r>=rows?OW_W:ter[r*cols+c];
+  const mix=(col,c,r)=>col===15?[15,16,17,18][owHash(c,r,4)*4|0]:col;
+  for(let r=-1;r<rows;r++)for(let c=-1;c<cols;c++){const k=[at(c,r),at(c+1,r),at(c,r+1),at(c+1,r+1)],t=k.find(v=>v)||0;
+    const col=t?(k[0]===t)*8+(k[1]===t)*4+(k[2]===t)*2+(k[3]===t):0;
+    x.drawImage(img,mix(col,c,r)*32,(t?t-1:0)*32,32,32,ox+c*S+S/2,oy+r*S+S/2,S,S)}
+  // the road on top, picked the same way from its four corners
+  const rd=(c,r)=>c>=0&&r>=0&&c<cols&&r<rows&&d.road[r*cols+c];
+  for(let r=-1;r<rows;r++)for(let c=-1;c<cols;c++){const col=rd(c,r)*8+rd(c+1,r)*4+rd(c,r+1)*2+rd(c+1,r+1);
+    if(col)x.drawImage(img,mix(col,c,r)*32,32,32,32,ox+c*S+S/2,oy+r*S+S/2,S,S)}
+  for(const p of d.props)x.drawImage(img,p.k*64,160,64,64,ox+p.c*S,oy+p.r*S,S*2,S*2);
   return cv2}
 function owData(M){const key=[W,H,DPR,M.land,bonusUnlocked()].join();if(OW.cache&&OW.cache.key===key)return OW.cache;const d=owBuild(M);d.key=key;OW.cache=d;return d}
 function owAlong(p,f){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);let s=f*L;
@@ -953,7 +964,7 @@ function mapIcon(i,x,y,k){ctx.save();ctx.translate(x,y);ctx.scale(k,k);
 function drawMap(){
   const M=mapLayout(),{R,pts}=M,k=R/20,owd=M.g?owData(M):null;
   const path=(a,b)=>{ctx.beginPath();ctx.moveTo(pts[a][0],pts[a][1]);for(let i=a+1;i<=b;i++){const p0=pts[i-1],p1=pts[i],mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2;ctx.quadraticCurveTo(mx+(p1[1]-p0[1])*.18,my-(p1[0]-p0[0])*.18,p1[0],p1[1])}};
-  if(owd){const f=Math.floor(t*2.5)%4;if(!owd.frames[f])owd.frames[f]=owRender(M,owd,f);ctx.imageSmoothingEnabled=false;ctx.drawImage(owd.frames[f],0,0,W,H);ctx.imageSmoothingEnabled=true;
+  if(owd){if(!owd.frames[0])owd.frames[0]=owRender(M,owd);ctx.imageSmoothingEnabled=false;ctx.drawImage(owd.frames[0],0,0,W,H);ctx.imageSmoothingEnabled=true;
     ctx.lineCap='round';ctx.setLineDash([6,10]);ctx.strokeStyle='rgba(40,60,90,.35)';ctx.lineWidth=8;path(MAIN-1,BONUS);ctx.stroke()}
   else{
   let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#62c4f0');g.addColorStop(1,'#3b9ed6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -973,7 +984,7 @@ function drawMap(){
   }
   ctx.lineCap='round';ctx.setLineDash([6,10]);ctx.strokeStyle=bonusUnlocked()?'#fff':'rgba(255,255,255,.45)';ctx.lineWidth=5;path(MAIN-1,BONUS);ctx.stroke();ctx.setLineDash([]);
   pts.forEach((p,i)=>{const ok=unlocked(i),done=!!SAVE.done[i],[x,y]=p;
-    // landmark sprite at 1x on 32 px map tiles (1.5x on 48 px tiles), standing just behind the spot; drawn icon if it didn't load
+    // landmark sprite at the map tiles' scale (1x, or 2x on big tablets), standing just behind the spot; drawn icon if it didn't load
     if(!drawLandmark(i,x,y-R*.45,M.g?M.g.S/32:k,!ok))mapIcon(i,x,y-R*1.05,k*(ok?1:.9));
     ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+R*.75,R*.95,R*.35,0,0,7);ctx.fill();
     ctx.fillStyle=done?'#ffc93c':ok?'#e5483b':'#9aa1ab';ctx.beginPath();ctx.arc(x,y,R*.72,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
