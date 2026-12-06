@@ -128,7 +128,6 @@ The map is built from PixelLab tiles in `sprites/overworld/map-tiles.png`, packe
 - **Landmarks:** PixelLab sprites, see **Map landmarks** below. They're drawn at the map's scale (1× or 2×).
 - **Fallback:** if `map-tiles.png` doesn't load, the old drawn map (gradient sea, rounded island, curved road) is used.
 - **Code:** `OW`, `owGrid`, `owBuild`, `owRender`, `owRoute`, `owAlong`, and `drawMap`.
-- **Old tiles:** `sprites/overworld/overworld.png` (Puny World) and `tools/build-overworld.py` are no longer used.
 
 ## Map landmarks
 Each level spot on the world map has an animated PixelLab landmark standing just above it, in `sprites/landmarks/`:
