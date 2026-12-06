@@ -79,6 +79,14 @@ The dizzy stars and the golden key on his belt are still drawn in code. The conf
 ## Goblin King's throne
 `sprites/throne.png` is a PixelLab throne: one 128×128 frame, the normal (still) state, cut from row 0 of the export in `_assets/throne/throne.png`. That export also has a 9-frame gem-glow animation in row 1, which isn't used. It's shown in Goblin Castle whenever the level has the boss, before and during the fight. `drawThrone()` draws it before the tiles, so it's always behind Tanner and the King, at scale 1.15 with the art's centre (x 62) on the old throne's centre and its bottom (y 117) on the floor. That makes it about as tall as the old drawn throne. The config is `THRONE`, and the old drawn throne is the fallback.
 
+## Cage
+`sprites/cage.png` comes from PixelLab: two 128×128 cells side by side. Column 0 is the closed cage with a gold padlock, shown from the start of Goblin Castle until Tanner opens it with the golden key. Column 1 is the open cage with the door swung out, shown in the rescue ending (`state==='win'`). There's no padlock glint, because the PixelLab cage has no animation.
+- **Size and spot:** the art spans x 32–91 (centre 61.5) and stands on y 116. It's drawn at scale 1.25, centred on the old cage's centre and standing on the ground, so it's about as tall as the old drawn cage with its dome.
+- **Caroline:** drawn first, so the bars pass in front of her. She stands on the cage floor (`floor`, 15 art px above the bottom) and 12 px left of centre (`carX`), in the open space beside the door, whose bars are thick. In the ending she hops out exactly as before.
+- **"Help!" bubble:** above the cage's ring, blinking until the key is found.
+- **Unchanged:** the cage's hit area, the key and unlock logic, the Goblin King fight and the ending.
+- The config is `CAGE`, with the old drawn cage in `drawCage()` as the fallback. The original downloads are in `_assets/cage/`.
+
 ## Golden key
 `sprites/key.png` comes from PixelLab Pro Flash: one upright 32×32 frame (bow on top, teeth on the right). The config is `KEY`.
 - `keyUpright(x,y)` draws the key pickup (the one the Goblin King drops), over the existing gold glow.
@@ -155,7 +163,7 @@ Each level spot on the world map has an animated PixelLab landmark standing just
 ## Next steps (in order)
 1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.
 2. ~~The **Goblin King** (boss).~~ Done. Tanner, Caroline, the goblin, the bat and the Goblin King are all done.
-3. The remaining items (spring, fireball, cage). The key and the flags are done. See ART.md.
+3. The remaining items (spring, fireball). The key, the flags and the cage are done. See ART.md.
 4. **Tilesets and backgrounds** for the other five worlds. Sunny Meadow uses Sunny Land; SunnyLand Forest and Fort of Illusion are planned for Woods and Castle, and PixelLab's tileset generator for the rest. Keep one consistent pixel style.
 5. Each new sprite follows the same pattern as Tanner: a `sprites/<name>.png`, a config like `TSPR`, and the code-drawn version as the fallback.
 

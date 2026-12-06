@@ -44,7 +44,7 @@ Animations use **Templates** where one fits (Walking, Running, Jumping, Idle, Ta
 | Goblin King's throne | ✅ Done | `sprites/throne.png` | PixelLab, one 128×128 frame: the normal (still) state, cropped from row 0 of the export in `_assets/throne/` (row 1 there is an unused 9-frame gem glow). Golden frame with three gold balls, red cushion, green gem, goblin-face armrests, purple carpet step. Drawn at scale 1.15 behind Tanner and the King, in the old drawn throne's spot |
 | Spring | ⬜ To do | `sprites/spring.png` | Normal and squished. Option: the mushroom spring from **Sunny Land Add-On** (big and small versions) |
 | Fireball | ⬜ To do | `sprites/fireball.png` | Volcano Valley; going up and coming down. Option: `fireball` (5 frames) and `fireball-hit` from **Sunnyland Winter Forest** |
-| Cage | ⬜ To do | `sprites/cage.png` | Closed and open. The **Fort of Illusion** `closed-door.png` and `door.png` could stand in |
+| Cage | ✅ Done | `sprites/cage.png` | PixelLab, two 128×128 cells: closed (gold padlock) and open (door swung out). Iron birdcage with a dome and ring on a wooden base, transparent between the bars. No animation, so no padlock glint. Drawn at 1.25×, about the size of the old drawn cage. The original downloads are in `_assets/cage/` |
 
 ### Worlds (tiles and backgrounds)
 
