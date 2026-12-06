@@ -241,7 +241,7 @@ function update(dt){
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt;p.life-=dt}parts=parts.filter(p=>p.life>0);
   for(const f of fx)f.t+=dt;fx=fx.filter(f=>f.t<FX[f.k].dur);
   if(state==='map'){mapUpdate(dt);return}
-  if(state==='win'){winT+=dt;carolUpdate(dt);if(Math.random()<.25)burst(carol.x,carol.y-30,Math.random()<.5?'#ff7aa8':'#ffc93c',1,60,120);return}
+  if(state==='win'){winT+=dt;carolUpdate(dt);return}
   if(state!=='play')return;
   for(const m of movers){m.ph+=dt*m.sp;const nx=m.x0+(1-Math.cos(m.ph))/2*m.range;m.dx=nx-m.x;m.x=nx}
   if(P.onM){moveX(P,P.onM.dx);P.onM=null}
@@ -295,7 +295,7 @@ function update(dt){
   const vh=H/S;camY+=((vh>ROWS*T?ROWS*T-vh:Math.max(0,Math.min(P.y-vh*.5,ROWS*T-vh)))-camY)*Math.min(1,dt*6);
   // finish
   if(L.cage){const cg={x:L.cage*T-8,y:9*T,w:T*2+16,h:3*T};
-    if(hit(P,cg)){if(hasKey){state='win';stopMusic();SFX.win();winT=0;carol={x:L.cage*T+T,y:12*T,vy:0,hop:0};P.vx=0;burst(L.cage*T+T,10*T,'#ffc93c',30,220);setTimeout(()=>showCard('win'),2600)}
+    if(hit(P,cg)){if(hasKey){state='win';stopMusic();SFX.win();winT=0;carol={x:L.cage*T+T,y:12*T,vy:0,hop:0};P.vx=0;setTimeout(()=>showCard('win'),2600)}
       else if(!toast){SFX.locked();say(boss&&boss.st!=='gone'?'Locked! The Goblin King has the key.':'The cage is locked! Find the golden key.');P.x=cg.x-P.w-2;P.vx=0}}}
   else if(P.x>L.end*T){state='clear';stopMusic();L.bonus?SFX.win():SFX.clear();burst(P.x,P.y,'#ffc93c',40,260);setTimeout(()=>showCard(L.bonus?'bonusdone':'clear'),L.bonus?1600:700)}
 }
