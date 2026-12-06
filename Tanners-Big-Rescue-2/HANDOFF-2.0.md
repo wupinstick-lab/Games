@@ -76,6 +76,9 @@ The config is `CARO`, with `drawCarolineVec` as the fallback.
 
 The dizzy stars and the golden key on his belt are still drawn in code. The config is `KING` and `kingFrame(b)` picks the frame; `drawKingVec` is the fallback. **His hitbox is unchanged** (50×60). The PixelLab character (all 8 rotations and spare takes) is saved in `_assets/goblin-king/`.
 
+## Goblin King's throne
+`sprites/throne.png` is a PixelLab throne: one 128×128 frame, the normal (still) state, cut from row 0 of the export in `_assets/throne/throne.png`. That export also has a 9-frame gem-glow animation in row 1, which isn't used. It's shown in Goblin Castle whenever the level has the boss, before and during the fight. `drawThrone()` draws it before the tiles, so it's always behind Tanner and the King, at scale 1.15 with the art's centre (x 62) on the old throne's centre and its bottom (y 117) on the floor. That makes it about as tall as the old drawn throne. The config is `THRONE`, and the old drawn throne is the fallback.
+
 ## Golden key
 `sprites/key.png` comes from PixelLab Pro Flash: one upright 32×32 frame (bow on top, teeth on the right). The config is `KEY`.
 - `keyUpright(x,y)` draws the key pickup (the one the Goblin King drops), over the existing gold glow.

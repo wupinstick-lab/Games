@@ -331,7 +331,11 @@ function bossUpdate(dt){
     if(P.atk>.14){const hb={x:P.face>0?P.x+P.w/2:P.x+P.w/2-46,y:P.y-12,w:46,h:P.h+10};if(hit(hb,bb)){bossHit();return}}
     if(hit(P,bb)){if(P.vy>0&&P.y+P.h-bb.y<22){bossHit();P.vy=inp.jump?-JUMP:-560}else hurt()}}
 }
+// Goblin King's throne: PixelLab sprite (normal state, 128 px cell; the art spans x 20-104, y 9-117), scaled so it is
+// about as tall as the old drawn throne and standing on the same spot. Drawn behind Tanner and the King; the drawn one is the fallback.
+const THRONE={img:new Image(),ok:false,scale:1.15,cx:62,foot:117};THRONE.img.onload=()=>{THRONE.ok=true};THRONE.img.onerror=()=>{THRONE.ok=false};THRONE.img.src='sprites/throne.png';
 function drawThrone(){const tx=L.boss*T+25,gy=12*T;
+  if(THRONE.ok){const sc=THRONE.scale;ctx.imageSmoothingEnabled=false;ctx.drawImage(THRONE.img,0,0,128,128,tx-THRONE.cx*sc,gy-THRONE.foot*sc,128*sc,128*sc);ctx.imageSmoothingEnabled=true;return}
   ctx.fillStyle='#c9a030';rr(tx-36,gy-116,72,116,8);ctx.fill();
   ctx.fillStyle='#a8323a';rr(tx-27,gy-106,54,70,6);ctx.fill();
   ctx.fillStyle='#ffc93c';for(const dx of[-28,0,28]){ctx.beginPath();ctx.arc(tx+dx,gy-118,6,0,7);ctx.fill()}
