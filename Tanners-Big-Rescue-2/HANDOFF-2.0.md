@@ -119,7 +119,7 @@ The config is `FLAGS`, and `drawFlag(x,on,big)` picks the sheet. `drawFlagVec` i
 
 The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'` and all 4 images have loaded; otherwise the game falls back to the drawn scenery. (Stars, goblins and flags now have their own sprites too.)
 
-**SunnyLand Forest** (also by ansimuz) is planned for Whispering Woods, and **Fort of Illusion** for Goblin Castle.
+Whispering Woods uses **Forest of Illusion** and Goblin Castle uses **Fort of Illusion** (both by ansimuz); Crystal Caves uses the **Super Pixel Cave** tileset. See ART.md.
 
 **Volcano Valley** uses PixelLab art in `sprites/volcano-px/` (see ART.md), chosen over the Tio Aimar Volcano Pack after a side-by-side test:
 - **Ground:** `tiles.png`, drawn with the same dual grid and `RSW` lookup as Rainbow Sky. Solid tiles are flipped by a hash of their spot so the cracks don't line up in a grid.
@@ -182,11 +182,11 @@ Each level spot on the world map has an animated PixelLab landmark standing just
 - **Unchanged:** the map layout, level order, locks and controls.
 
 ## Next steps (in order)
-1. Upload the `Tanners-Big-Rescue-2` folder to GitHub, and add 2.0 to `README.md`.
-2. ~~The **Goblin King** (boss).~~ Done. Tanner, Caroline, the goblin, the bat and the Goblin King are all done.
-3. The remaining items (spring, fireball). The key, the flags and the cage are done. See ART.md.
-4. **Tilesets and backgrounds** for the other five worlds. Sunny Meadow uses Sunny Land; SunnyLand Forest and Fort of Illusion are planned for Woods and Castle, and PixelLab's tileset generator for the rest. Keep one consistent pixel style.
-5. Each new sprite follows the same pattern as Tanner: a `sprites/<name>.png`, a config like `TSPR`, and the code-drawn version as the fallback.
+Already done: 2.0 is on GitHub and in `README.md`; all the characters (Tanner, Caroline, goblin, bat, Goblin King); the stars, hearts, key, flags, cage and throne; the world map; and the scenery for all six worlds and Rainbow Sky (Frosty Peaks, Volcano Valley and Rainbow Sky in PixelLab art).
+
+1. **Spring** (`sprites/spring.png`): normal and squished frames, for Frosty Peaks. Still code-drawn.
+2. **Fireball** (`sprites/fireball.png`): going up and coming down, for Volcano Valley. Still code-drawn.
+3. Each new sprite follows the same pattern as Tanner: a `sprites/<name>.png`, a config like `TSPR`, and the code-drawn version as the fallback. Make them in PixelLab (Endesga 32) so they match the rest. Once both are in, remove "The spring and the fireballs are still on the way" from `README.md`.
 
 ## Art guide
 See `ART.md` for the style rules, PixelLab settings, ready-to-paste prompts and the status of every piece of art.
