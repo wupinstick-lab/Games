@@ -121,6 +121,13 @@ The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'`
 
 **SunnyLand Forest** (also by ansimuz) is planned for Whispering Woods, and **Fort of Illusion** for Goblin Castle.
 
+**Rainbow Sky** uses PixelLab art in `sprites/rainbow/` (see ART.md):
+- **Ground and ledges:** `tiles.png`, a 32 px Wang tileset (cloud vs open sky) drawn as a "dual grid": each tile sits between four cell centres and is picked from them (`RSW`, index NW·8 + NE·4 + SW·2 + SE, 1 = cloud, where `#` and `=` both count as cloud). So ledges are one-cell-thick cloud strips from the same tiles, and the cloud lines up with the same cells as before.
+- **Pits** fade to the sky's pink so the far cloud banks don't look like ground.
+- **Background:** `back.png` (sky, rainbow and stars, 2×, parallax 0.05) and `middle.png` (cloud banks, 2×, parallax 0.25, every other copy mirrored so there's no seam, 80% opacity, set low).
+- **Code:** `RS`, `useRS`, `drawTilesRS`, `drawBgRS`. If any of the 3 images fails to load, the old drawn sky, clouds and rainbow come back.
+- **Unchanged:** the layout, stars, springs, unlock rule and hitboxes.
+
 ## Sword
 In 2.0, Tanner has his sword from the start. `SAVE.sword` is forced to true, there's no sword-in-the-stone pickup in Level 1, and the sword button shows from the beginning. The Level 1 intro text says so.
 

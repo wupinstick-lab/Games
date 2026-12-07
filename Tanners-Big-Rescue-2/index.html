@@ -577,7 +577,32 @@ function drawBgSN(vh){const vw=W/S+2,base=12.4*T-camY,s=.6,w=Math.round(1280*s),
   ctx.fillStyle='rgb(58,60,66)';ctx.fillRect(0,bot-1,vw,Math.max(0,vh-bot+1));
   ctx.fillStyle='#fff';for(let i=0;i<60;i++){const x=((i*73.7+t*18*(1+i%3)-camX*.2)%vw+vw)%vw,y=((i*41.3+t*(35+i%5*8))%vh);ctx.beginPath();ctx.arc(x,y,1.5+i%2,0,7);ctx.fill()} // falling snow
 }
-function drawBg(th,vh){if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
+// ---------- 2.0 scenery: PixelLab cloud art, for Rainbow Sky ----------
+// tiles.png is a 32 px PixelLab Wang tileset (4x4 tiles, cloud vs open sky), drawn "dual grid": each tile sits between four
+// cell centres and is picked from those four cells (index NW*8+NE*4+SW*2+SE, 1 = cloud). Ledges use the same tiles, so
+// a ledge is a one-cell-thick strip of cloud. back.png (sky, rainbow, stars) and middle.png (cloud banks) are drawn at 2x.
+const RS={};let rsOK=0;
+for(const [k,f] of [['ts','tiles.png'],['back','back.png'],['mid','middle.png']]){const im=new Image();im.onload=()=>{rsOK++};im.src='sprites/rainbow/'+f;RS[k]=im}
+const useRS=()=>L&&L.theme==='sky'&&rsOK===3;
+const RSW=[[0,96],[32,96],[0,0],[96,0],[0,64],[32,0],[64,96],[32,32],[96,96],[0,32],[96,64],[64,0],[32,64],[64,64],[96,32],[64,32]];
+function drawTilesRS(){ctx.imageSmoothingEnabled=false;
+  const c0=Math.max(-1,Math.floor(camX/T)-1),c1=Math.min(L.w,Math.ceil((camX+W/S)/T)),
+    cl=(r,c)=>{if(c<0||c>=L.w)return r>=12;if(r>=ROWS)return grid[ROWS-1][c]==='#';if(r<0)return false;const k=grid[r][c];return k==='#'||k==='='};
+  // pits: fade to the sky's pink so the far cloud banks don't look like somewhere to land
+  for(let c=Math.max(0,c0);c<=Math.min(L.w-1,c1);c++)if(grid[12][c]!=='#'){const gr=ctx.createLinearGradient(0,12*T-6,0,12*T+30);gr.addColorStop(0,'rgba(253,196,229,0)');gr.addColorStop(1,'rgb(253,196,229)');ctx.fillStyle=gr;ctx.fillRect(c*T,12*T-6,T,(ROWS-12)*T+400)}
+  for(let r=-1;r<ROWS+1;r++)for(let c=c0;c<=c1;c++){const i=cl(r,c)*8+cl(r,c+1)*4+cl(r+1,c)*2+cl(r+1,c+1);
+    if(i)ctx.drawImage(RS.ts,RSW[i][0],RSW[i][1],32,32,c*T+T/2,r*T+T/2,T,T)}
+  ctx.imageSmoothingEnabled=true}
+function drawBgRS(vh){const vw=W/S+2,gy=12*T-camY;ctx.imageSmoothingEnabled=false;
+  const bw=1024,bh=424,by=gy+60-bh;
+  ctx.fillStyle='rgb(186,225,253)';ctx.fillRect(0,0,vw,Math.max(0,by+2)); // the top of the sky, for tall screens
+  let ox=-((camX*.05)%bw);for(let x=ox-bw;x<vw;x+=bw)ctx.drawImage(RS.back,x,by,bw+1,bh);
+  ctx.fillStyle='rgb(253,196,229)';ctx.fillRect(0,by+bh-1,vw,Math.max(0,vh-by-bh+1));
+  // cloud banks: every other copy is mirrored so the copies join without a seam; set low and see-through so they stay in the background
+  const mw=632,mh=424,my=gy+100-mh;ctx.globalAlpha=.8;ox=-((camX*.25)%(mw*2));
+  for(let x=ox-mw*2;x<vw;x+=mw*2){ctx.drawImage(RS.mid,x,my,mw,mh);ctx.save();ctx.translate(x+mw*2,my);ctx.scale(-1,1);ctx.drawImage(RS.mid,0,0,mw,mh);ctx.restore()}
+  ctx.globalAlpha=1;ctx.imageSmoothingEnabled=true}
+function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
   const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W/S+2,vh);
   const vw=W/S+2,base=12.4*T-camY;
   if(L.theme==='meadow'){ctx.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-camX*.15)%(8*260)+8*260)%(8*260)-120,y=60+(i%3)*45;cloud(x,y)}}
@@ -605,7 +630,7 @@ function drawBg(th,vh){if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO
 function cloud(x,y){ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.arc(x+26,y-10,28,0,7);ctx.arc(x+56,y,22,0,7);ctx.rect(x,y,56,22);ctx.fill()}
 
 function drawTiles(th){
-  if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
+  if(useRS())return drawTilesRS();if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
   const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T));
   for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
     if(k==='#'){const top=r===0||grid[r-1][c]!=='#';ctx.fillStyle=th.dirt;ctx.fillRect(x,y,T,T);
