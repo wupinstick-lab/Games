@@ -530,7 +530,7 @@ function drawBgCV(vh){const vw=W/S+2,base=12.4*T-camY;ctx.imageSmoothingEnabled=
   lay(372,.05);lay(186,.15);lay(0,.3);
   ctx.fillStyle='rgb(20,16,24)';ctx.fillRect(0,base+38,vw,Math.max(0,vh-base-38));
   ctx.imageSmoothingEnabled=true}
-// ---------- 2.0 scenery: 2D Platformer Volcano Pack by Tio Aimar (CC0), for Volcano Valley ----------
+// ---------- 2.0 scenery: 2D Platformer Volcano Pack by Tio Aimar (CC0), the backup for Volcano Valley if the PixelLab images (VP) fail to load ----------
 // Smooth cartoon art with 128x128 tiles, drawn at 32x32. Ground: tile_03/05/07 (crust top: left end, middle, right end),
 // tile_33 (crust top, both ends rounded), tile_35 (rock fill). Floating ledges use the wavy-bottom pieces:
 // tile_19 (left end), tile_17 (middle), tile_40 (right end), tile_41 (single). Background: bg_6 (sky) at the back to bg_1 at the front.
@@ -602,7 +602,44 @@ function drawBgRS(vh){const vw=W/S+2,gy=12*T-camY;ctx.imageSmoothingEnabled=fals
   const mw=632,mh=424,my=gy+100-mh;ctx.globalAlpha=.8;ox=-((camX*.25)%(mw*2));
   for(let x=ox-mw*2;x<vw;x+=mw*2){ctx.drawImage(RS.mid,x,my,mw,mh);ctx.save();ctx.translate(x+mw*2,my);ctx.scale(-1,1);ctx.drawImage(RS.mid,0,0,mw,mh);ctx.restore()}
   ctx.globalAlpha=1;ctx.imageSmoothingEnabled=true}
-function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
+// ---------- 2.0 scenery: PixelLab volcano art (Endesga 32), for Volcano Valley ----------
+// tiles.png is a 32 px Wang tileset laid out like Rainbow Sky's, so it uses RSW and the same dual grid. Solid tiles are
+// flipped by a hash of their spot so the cracks don't line up in a grid. ledge4.png and ledge3.png are whole slabs:
+// every ledge here is 4 tiles and every moving platform 3; other lengths are built from their ends and middle.
+// back.png (sunset sky) and middle.png (distant volcanoes) are drawn at 2x, every other copy mirrored so there's no seam.
+// If any of these images fails to load, the Tio Aimar volcano scenery (VO, below) is used, and then the drawn one.
+const VP={};let vpOK=0;
+for(const [k,f] of [['ts','tiles.png'],['l4','ledge4.png'],['l3','ledge3.png'],['back','back.png'],['mid','middle.png']]){const im=new Image();im.onload=()=>{vpOK++};im.src='sprites/volcano-px/'+f;VP[k]=im}
+const useVP=()=>L&&L.theme==='volcano'&&vpOK===5&&slOK===4;
+function vpLedge(x,y,n){const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  if(n===4)ctx.drawImage(VP.l4,x,y);else if(n===3)ctx.drawImage(VP.l3,x,y);
+  else for(let i=0;i<n;i++)ctx.drawImage(VP.l4,n===1?32:i===0?0:i===n-1?96:32+(i%2)*32,0,32,32,x+i*T,y,T,T);
+  ctx.imageSmoothingEnabled=sm}
+function drawTilesVP(){ctx.imageSmoothingEnabled=false;
+  const c0=Math.max(-1,Math.floor(camX/T)-1),c1=Math.min(L.w,Math.ceil((camX+W/S)/T)),
+    cl=(r,c)=>{if(c<0||c>=L.w)return r>=12;if(r>=ROWS)return grid[ROWS-1][c]==='#';if(r<0)return false;return grid[r][c]==='#'};
+  for(let r=-1;r<ROWS+1;r++)for(let c=c0;c<=c1;c++){const i=cl(r,c)*8+cl(r,c+1)*4+cl(r+1,c)*2+cl(r+1,c+1);if(!i)continue;
+    const x=c*T+T/2,y=r*T+T/2;
+    if(i===15&&((c*7919+r*104729)>>>0)%3===1){ctx.save();ctx.translate(x+T,y);ctx.scale(-1,1);ctx.drawImage(VP.ts,RSW[15][0],RSW[15][1],32,32,0,0,T,T);ctx.restore()}
+    else ctx.drawImage(VP.ts,RSW[i][0],RSW[i][1],32,32,x,y,T,T)}
+  for(let r=0;r<ROWS;r++)for(let c=Math.max(0,c0);c<=Math.min(L.w-1,c1);c++){const k=grid[r][c];
+    if(k==='='&&(c===0||grid[r][c-1]!=='=')){let n=0;while(c+n<L.w&&grid[r][c+n]==='=')n++;vpLedge(c*T,r*T,n)}
+    else if(k==='='&&c===Math.max(0,c0)){let s=c;while(s>0&&grid[r][s-1]==='=')s--;let n=0;while(s+n<L.w&&grid[r][s+n]==='=')n++;vpLedge(s*T,r*T,n)} // a ledge that starts off screen
+    else if(k==='^'){ctx.drawImage(SL.spk,0,0,15,10,c*T+1,r*T+T-20,30,20)}}
+  ctx.imageSmoothingEnabled=true}
+function drawBgVP(vh){const vw=W/S+2,gy=12*T-camY;ctx.imageSmoothingEnabled=false;
+  const lay=(im,par,y)=>{const w=im.width*2,h=im.height*2,ox=-((camX*par)%(w*2));
+    for(let x=ox-w*2;x<vw;x+=w*2){ctx.drawImage(im,x,y,w,h);ctx.save();ctx.translate(x+w*2,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,w,h);ctx.restore()}};
+  const by=gy+40-424;
+  ctx.fillStyle='rgb(62,39,49)';ctx.fillRect(0,0,vw,Math.max(0,by+2)); // the top of the sky, for tall screens
+  lay(VP.back,.05,by);
+  lay(VP.mid,.15,gy+60-424);
+  ctx.fillStyle='rgba(70,24,34,.22)';ctx.fillRect(0,0,vw,vh); // warm haze, to push the scenery back behind the ground and ledges
+  ctx.fillStyle='rgb(38,26,56)';ctx.fillRect(0,gy+58,vw,Math.max(0,vh-gy-58));
+  ctx.imageSmoothingEnabled=true;
+  for(let i=0;i<26;i++){const x=((i*91.7-camX*.3+Math.sin(t+i)*10)%vw+vw)%vw,y=vh-((i*57.3+t*(40+i%4*15))%vh);ctx.fillStyle=i%2?'#ffb03a':'#ff6a2a';ctx.fillRect(x,y,3,3)} // rising embers, same as the other volcano scenery
+}
+function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useVP())return drawBgVP(vh);if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
   const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W/S+2,vh);
   const vw=W/S+2,base=12.4*T-camY;
   if(L.theme==='meadow'){ctx.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-camX*.15)%(8*260)+8*260)%(8*260)-120,y=60+(i%3)*45;cloud(x,y)}}
@@ -630,7 +667,7 @@ function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useSN())return drawBgSN
 function cloud(x,y){ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.arc(x+26,y-10,28,0,7);ctx.arc(x+56,y,22,0,7);ctx.rect(x,y,56,22);ctx.fill()}
 
 function drawTiles(th){
-  if(useRS())return drawTilesRS();if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
+  if(useRS())return drawTilesRS();if(useVP())return drawTilesVP();if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
   const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T));
   for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
     if(k==='#'){const top=r===0||grid[r-1][c]!=='#';ctx.fillStyle=th.dirt;ctx.fillRect(x,y,T,T);
@@ -847,6 +884,7 @@ function draw(){
   if(boss)drawThrone();
   drawTiles(th);
   if(useCV()){ctx.imageSmoothingEnabled=false;for(const m of movers)cvLedge(m.x,m.y-2,Math.max(1,Math.round(m.w/T)));ctx.imageSmoothingEnabled=true}
+  else if(useVP())for(const m of movers)vpLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else if(useVO())for(const m of movers)voLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else if(useSN())for(const m of movers)snLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else for(const m of movers){ctx.fillStyle=th.plat;ctx.fillRect(m.x,m.y,m.w,14);ctx.fillStyle=th.platTop;ctx.fillRect(m.x,m.y,m.w,5);ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(m.x,m.y+11,m.w,3);ctx.fillStyle='#ffc93c';ctx.beginPath();ctx.arc(m.x+8,m.y+8,2.5,0,7);ctx.arc(m.x+m.w-8,m.y+8,2.5,0,7);ctx.fill()}

@@ -121,6 +121,13 @@ The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'`
 
 **SunnyLand Forest** (also by ansimuz) is planned for Whispering Woods, and **Fort of Illusion** for Goblin Castle.
 
+**Volcano Valley** uses PixelLab art in `sprites/volcano-px/` (see ART.md), chosen over the Tio Aimar Volcano Pack after a side-by-side test:
+- **Ground:** `tiles.png`, drawn with the same dual grid and `RSW` lookup as Rainbow Sky. Solid tiles are flipped by a hash of their spot so the cracks don't line up in a grid.
+- **Ledges and moving platforms:** whole slabs, `ledge4.png` (every ledge here is 4 tiles) and `ledge3.png` (both moving platforms are 3). Any other length is built from the 4-tile slab's ends and middle (`vpLedge`).
+- **Background:** `back.png` (sunset sky, parallax 0.05) and `middle.png` (distant volcanoes, parallax 0.15), both 2× with every other copy mirrored, under a light warm haze so the ground and ledges stand out. The rising embers are drawn the same as before.
+- **Code:** `VP`, `useVP`, `vpLedge`, `drawTilesVP`, `drawBgVP`. If any of the 5 images fails to load, the Tio Aimar scenery (`VO`, `sprites/volcano/`) is used, then the drawn one.
+- **Unchanged:** the lava strip, fireballs, layout, stars and hitboxes.
+
 **Rainbow Sky** uses PixelLab art in `sprites/rainbow/` (see ART.md):
 - **Ground and ledges:** `tiles.png`, a 32 px Wang tileset (cloud vs open sky) drawn as a "dual grid": each tile sits between four cell centres and is picked from them (`RSW`, index NW·8 + NE·4 + SW·2 + SE, 1 = cloud, where `#` and `=` both count as cloud). So ledges are one-cell-thick cloud strips from the same tiles, and the cloud lines up with the same cells as before.
 - **Pits** fade to the sky's pink so the far cloud banks don't look like ground.
