@@ -108,7 +108,7 @@ The same adventure, levels and Goblin King boss fight, redrawn in pixel art. So 
 
 - **Characters:** Tanner, Caroline, the goblins, the Goblin King and the bats all have new sprites.
 - **Pickups and flags:** the stars, hearts, golden key, checkpoint flags and goal flags are new too.
-- **Scenery:** all six main worlds and the Rainbow Sky bonus level have new scenery. Volcano Valley and Rainbow Sky are drawn in PixelLab pixel art.
+- **Scenery:** all six main worlds and the Rainbow Sky bonus level have new scenery. Frosty Peaks, Volcano Valley and Rainbow Sky are drawn in PixelLab pixel art.
 - **World map:** redrawn as a pixel-art island with a dirt road between the levels, snowy ground around Frosty Peaks, glowing volcanic rock around Volcano Valley, gray stone around Crystal Caves, and trees, bushes, rocks and flowers. Each level has its own animated landmark: a cottage with chimney smoke, swaying pine trees, a glowing crystal cave, a snowy mountain, a smoking volcano, the Goblin King's castle with a waving flag, and a rainbow cloud for the bonus level.
 
 The spring and the fireballs are still on the way.
@@ -117,7 +117,7 @@ The spring and the fireballs are still on the way.
 - Controls are the same as the original.
 - 2.0 keeps **its own saved progress**, so playing it never changes your stars or levels in the original game.
 
-Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The Frosty Peaks scenery comes from the free [Snow](https://opengameart.org/content/2d-platformer-snow-pack) platformer pack by Tio Aimar, and his [Volcano](https://opengameart.org/content/2d-platformer-volcano-pack-11) pack is kept as a backup for Volcano Valley, whose scenery is now made with PixelLab. Thank you!
+Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Castle scenery and the bats come from the free **Sunny Land** packs by [ansimuz](https://ansimuz.itch.io/). The Crystal Caves scenery is the [Super Pixel Cave tileset](https://untiedgames.itch.io/super-pixel-cave-tileset) (style A) by Will Tice ([unTied Games](https://untiedgames.com)), used under [its license](http://untiedgames.com/files/license.txt) and shown unchanged. The icy water in the Frosty Peaks pits comes from the free [Snow](https://opengameart.org/content/2d-platformer-snow-pack) platformer pack by Tio Aimar. That pack and his [Volcano](https://opengameart.org/content/2d-platformer-volcano-pack-11) pack are kept as backups for Frosty Peaks and Volcano Valley, whose scenery is now made with PixelLab. Thank you!
 
 ## Tips
 

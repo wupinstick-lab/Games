@@ -554,7 +554,8 @@ function drawBgVO(vh){const vw=W/S+2,base=12.4*T-camY,s=.6,w=Math.round(1280*s),
   ctx.fillStyle='rgb(38,26,56)';ctx.fillRect(0,bot-1,vw,Math.max(0,vh-bot+1));
   for(let i=0;i<26;i++){const x=((i*91.7-camX*.3+Math.sin(t+i)*10)%vw+vw)%vw,y=vh-((i*57.3+t*(40+i%4*15))%vh);ctx.fillStyle=i%2?'#ffb03a':'#ff6a2a';ctx.fillRect(x,y,3,3)} // rising embers
 }
-// ---------- 2.0 scenery: 2D Platformer Snow Pack by Tio Aimar (CC0), for Frosty Peaks ----------
+// ---------- 2.0 scenery: 2D Platformer Snow Pack by Tio Aimar (CC0), the backup for Frosty Peaks if the PixelLab images (SP) fail to load ----------
+// Its icy water (tile_93, tile_95) is also used in the pits of the PixelLab scenery.
 // Same artist and layout as the Volcano Pack. Ground: tile_53/54/55 (snowy top: left end, middle, right end), tile_73 (both ends
 // rounded), tile_75 (brown earth fill). Floating ledges: tile_61 (left end), tile_60 (middle), tile_80 (right end), tile_81 (single).
 // Pits show icy water: tile_93 (wavy top) and tile_95 (fill). Background: bg_f (sky) at the back, then bg_d, bg_c, bg_b, bg_a at the front.
@@ -639,7 +640,47 @@ function drawBgVP(vh){const vw=W/S+2,gy=12*T-camY;ctx.imageSmoothingEnabled=fals
   ctx.imageSmoothingEnabled=true;
   for(let i=0;i<26;i++){const x=((i*91.7-camX*.3+Math.sin(t+i)*10)%vw+vw)%vw,y=vh-((i*57.3+t*(40+i%4*15))%vh);ctx.fillStyle=i%2?'#ffb03a':'#ff6a2a';ctx.fillRect(x,y,3,3)} // rising embers, same as the other volcano scenery
 }
-function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useVP())return drawBgVP(vh);if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
+// ---------- 2.0 scenery: PixelLab snow and ice art (Endesga 32), for Frosty Peaks ----------
+// tiles.png is a 32 px Wang tileset laid out like Rainbow Sky's (RSW, dual grid), with solid tiles flipped by a hash.
+// ledge4.png and ledge3.png are whole slabs (the ledges here are 4 tiles, one is 3); other lengths use their ends and middle.
+// back.png (sky and clouds) and middle.png (snowy peaks) are drawn at 2x, every other copy mirrored, under a cool tint.
+// The icy water in the pits (from the Snow Pack) and the falling snow are drawn exactly as in the Tio Aimar scenery.
+// If any of these images fails to load, the Tio Aimar snow scenery (SN, above) is used, and then the drawn one.
+const SP={};let spOK=0;
+for(const [k,f] of [['ts','tiles.png'],['l4','ledge4.png'],['l3','ledge3.png'],['back','back.png'],['mid','middle.png']]){const im=new Image();im.onload=()=>{spOK++};im.src='sprites/snow-px/'+f;SP[k]=im}
+const useSP=()=>L&&L.theme==='ice'&&spOK===5&&snOK===SNF.length&&slOK===4;
+function spLedge(x,y,n){const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  if(n===4)ctx.drawImage(SP.l4,x,y);else if(n===3)ctx.drawImage(SP.l3,x,y);
+  else for(let i=0;i<n;i++)ctx.drawImage(SP.l4,n===1?32:i===0?0:i===n-1?96:32+(i%2)*32,0,32,SP.l4.height,x+i*T,y,T,SP.l4.height);
+  ctx.imageSmoothingEnabled=sm}
+function drawTilesSP(){
+  const c0=Math.max(-1,Math.floor(camX/T)-1),c1=Math.min(L.w,Math.ceil((camX+W/S)/T)),
+    cl=(r,c)=>{if(c<0||c>=L.w)return r>=12;if(r>=ROWS)return grid[ROWS-1][c]==='#';if(r<0)return false;return grid[r][c]==='#'};
+  for(let c=Math.max(0,c0);c<=Math.min(L.w-1,c1);c++)if(grid[12][c]!=='#'){const x=c*T,wy=12*T+14+Math.sin(t*2+c)*2;ctx.drawImage(SN.t93,x,wy,T+.5,T);ctx.drawImage(SN.t95,x,wy+T-1,T+.5,T*2)} // icy water in pits
+  ctx.imageSmoothingEnabled=false;
+  for(let r=-1;r<ROWS+1;r++)for(let c=c0;c<=c1;c++){const i=cl(r,c)*8+cl(r,c+1)*4+cl(r+1,c)*2+cl(r+1,c+1);if(!i)continue;
+    const x=c*T+T/2,y=r*T+T/2;
+    if(i===15&&((c*7919+r*104729)>>>0)%3===1){ctx.save();ctx.translate(x+T,y);ctx.scale(-1,1);ctx.drawImage(SP.ts,RSW[15][0],RSW[15][1],32,32,0,0,T,T);ctx.restore()}
+    else ctx.drawImage(SP.ts,RSW[i][0],RSW[i][1],32,32,x,y,T,T)}
+  for(let r=0;r<ROWS;r++)for(let c=Math.max(0,c0);c<=Math.min(L.w-1,c1);c++){const k=grid[r][c];
+    if(k==='='&&(c===Math.max(0,c0)||grid[r][c-1]!=='=')){ // a ledge's first tile, or a ledge that starts off screen
+      let s=c;while(s>0&&grid[r][s-1]==='=')s--;let n=0;while(s+n<L.w&&grid[r][s+n]==='=')n++;spLedge(s*T,r*T,n)}
+    else if(k==='^'){ctx.drawImage(SL.spk,0,0,15,10,c*T+1,r*T+T-20,30,20)}}
+  ctx.imageSmoothingEnabled=true}
+function drawBgSP(vh){const vw=W/S+2,gy=12*T-camY;ctx.imageSmoothingEnabled=false;
+  const lay=(im,par,y)=>{const w=im.width*2,h=im.height*2,ox=-((camX*par)%(w*2));
+    for(let x=ox-w*2;x<vw;x+=w*2){ctx.drawImage(im,x,y,w,h);ctx.save();ctx.translate(x+w*2,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,w,h);ctx.restore()}};
+  const by=gy+40-424,my=gy+90-424;
+  ctx.fillStyle='rgb(0,153,219)';ctx.fillRect(0,0,vw,Math.max(0,by+2)); // the top of the sky, for tall screens
+  lay(SP.back,.05,by);
+  ctx.fillStyle='#fff';ctx.fillRect(0,by+422,vw,Math.max(0,my+424-by-422));
+  lay(SP.mid,.15,my);
+  ctx.fillStyle='rgb(38,43,68)';ctx.fillRect(0,my+423,vw,Math.max(0,vh-my-423));
+  ctx.fillStyle='rgba(20,70,140,.25)';ctx.fillRect(0,0,vw,vh); // cool tint, so the white ledges and ground stand out
+  ctx.imageSmoothingEnabled=true;
+  ctx.fillStyle='#fff';for(let i=0;i<60;i++){const x=((i*73.7+t*18*(1+i%3)-camX*.2)%vw+vw)%vw,y=((i*41.3+t*(35+i%5*8))%vh);ctx.beginPath();ctx.arc(x,y,1.5+i%2,0,7);ctx.fill()} // falling snow, same as the other snow scenery
+}
+function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useVP())return drawBgVP(vh);if(useSP())return drawBgSP(vh);if(useSN())return drawBgSN(vh);if(useVO())return drawBgVO(vh);if(useSL())return drawBgSL(vh);if(useFI())return drawBgFI(vh);if(useFO())return drawBgFO(vh);if(useCV())return drawBgCV(vh);
   const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,th.sky[0]);g.addColorStop(1,th.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W/S+2,vh);
   const vw=W/S+2,base=12.4*T-camY;
   if(L.theme==='meadow'){ctx.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-camX*.15)%(8*260)+8*260)%(8*260)-120,y=60+(i%3)*45;cloud(x,y)}}
@@ -667,7 +708,7 @@ function drawBg(th,vh){if(useRS())return drawBgRS(vh);if(useVP())return drawBgVP
 function cloud(x,y){ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.arc(x+26,y-10,28,0,7);ctx.arc(x+56,y,22,0,7);ctx.rect(x,y,56,22);ctx.fill()}
 
 function drawTiles(th){
-  if(useRS())return drawTilesRS();if(useVP())return drawTilesVP();if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
+  if(useRS())return drawTilesRS();if(useVP())return drawTilesVP();if(useSP())return drawTilesSP();if(useSL())return drawTilesSL();if(useFI())return drawTilesFI();if(useFO())return drawTilesFO();if(useSN())return drawTilesSN();if(useCV())return drawTilesCV();if(useVO())return drawTilesVO();
   const c0=Math.max(0,Math.floor(camX/T)),c1=Math.min(L.w-1,Math.ceil((camX+W/S)/T));
   for(let r=0;r<ROWS;r++)for(let c=c0;c<=c1;c++){const k=grid[r][c],x=c*T,y=r*T;
     if(k==='#'){const top=r===0||grid[r-1][c]!=='#';ctx.fillStyle=th.dirt;ctx.fillRect(x,y,T,T);
@@ -884,6 +925,7 @@ function draw(){
   if(boss)drawThrone();
   drawTiles(th);
   if(useCV()){ctx.imageSmoothingEnabled=false;for(const m of movers)cvLedge(m.x,m.y-2,Math.max(1,Math.round(m.w/T)));ctx.imageSmoothingEnabled=true}
+  else if(useSP())for(const m of movers)spLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else if(useVP())for(const m of movers)vpLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else if(useVO())for(const m of movers)voLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));
   else if(useSN())for(const m of movers)snLedge(m.x,m.y,Math.max(1,Math.round(m.w/T)));

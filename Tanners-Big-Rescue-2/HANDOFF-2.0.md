@@ -128,6 +128,13 @@ The code is in `drawBgSL` and `drawTilesSL`. It's used when `L.theme==='meadow'`
 - **Code:** `VP`, `useVP`, `vpLedge`, `drawTilesVP`, `drawBgVP`. If any of the 5 images fails to load, the Tio Aimar scenery (`VO`, `sprites/volcano/`) is used, then the drawn one.
 - **Unchanged:** the lava strip, fireballs, layout, stars and hitboxes.
 
+**Frosty Peaks** uses PixelLab art in `sprites/snow-px/` (see ART.md), chosen over the Tio Aimar Snow Pack after a side-by-side test:
+- **Ground:** `tiles.png`, ice blocks with a snowy top, drawn with the same dual grid and `RSW` lookup as Rainbow Sky. Solid tiles are flipped by a hash of their spot so the ice shine doesn't repeat in a grid.
+- **Ledges:** whole slabs, `ledge4.png` and `ledge3.png` (one ledge here is 3 tiles). Other lengths, and moving platforms if the level ever gets any, use `spLedge`.
+- **Background:** `back.png` (blue sky and clouds, parallax 0.05) and `middle.png` (snowy peaks, parallax 0.15), both 2× with every other copy mirrored, under a cool-blue tint so the pale ledges stand out.
+- **Code:** `SP`, `useSP`, `spLedge`, `drawTilesSP`, `drawBgSP`. The icy water in the pits still comes from the Snow Pack (`SN.t93`, `SN.t95`). If any image fails to load, the Tio Aimar scenery (`SN`, `sprites/snow/`) is used, then the drawn one.
+- **Unchanged:** the falling snow, the icy water, the spring, the slippery ice, layout, stars and hitboxes. The PixelLab originals and spare takes are in `_assets/snow-px/`.
+
 **Rainbow Sky** uses PixelLab art in `sprites/rainbow/` (see ART.md):
 - **Ground and ledges:** `tiles.png`, a 32 px Wang tileset (cloud vs open sky) drawn as a "dual grid": each tile sits between four cell centres and is picked from them (`RSW`, index NW·8 + NE·4 + SW·2 + SE, 1 = cloud, where `#` and `=` both count as cloud). So ledges are one-cell-thick cloud strips from the same tiles, and the cloud lines up with the same cells as before.
 - **Pits** fade to the sky's pink so the far cloud banks don't look like ground.
