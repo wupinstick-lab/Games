@@ -121,7 +121,7 @@ Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Cast
 
 ## Tips
 
-- **Play like an app:** open a game link on a phone or tablet and choose **Share → Add to Home Screen**.
+- **Play like an app:** open a game link on a phone or tablet and choose **Share → Add to Home Screen**. Comet Dash has its own rocket icon. If you added it before, delete the old shortcut and add it again to get the new icon.
 - **Sound:** use the ♪ (music) and speaker (sound effects) buttons to turn audio on or off. On an iPhone, the ring/silent switch has to be on ring to hear sound.
 - **Saved progress:** Comet Dash high scores are shared. Coins and Rocket Shop items, level progress, the sword, sound settings and the unlocked bonus level are saved separately on each device and in each browser.
 
@@ -130,7 +130,9 @@ Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Cast
 ```
 Games/
 ├── Comet-Dash/
-│   └── index.html
+│   ├── index.html
+│   ├── Code.gs       shared high-score script
+│   └── icon files    app icon (PNGs, SVG) and manifest.webmanifest
 ├── Tanners-Big-Rescue/
 │   └── index.html
 ├── Tanners-Big-Rescue-2/

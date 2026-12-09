@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="25%" r="95%">
+      <stop offset="0" stop-color="#4b36b0"/>
+      <stop offset="0.55" stop-color="#1c1660"/>
+      <stop offset="1" stop-color="#090a2a"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff7a3a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff7a3a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bodyClip"><path d="M0,-150 C40,-110 48,-50 46,60 L-46,60 C-48,-50 -40,-110 0,-150 Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="60" cy="60" r="3"/><circle cx="205" cy="48" r="2.5" opacity=".8"/><circle cx="330" cy="86" r="3.5"/>
+    <circle cx="452" cy="70" r="2.5" opacity=".8"/><circle cx="44" cy="250" r="2.5" opacity=".7"/><circle cx="470" cy="236" r="3"/>
+    <circle cx="86" cy="420" r="3"/><circle cx="215" cy="470" r="2.5" opacity=".8"/><circle cx="300" cy="448" r="2" opacity=".7"/>
+    <circle cx="446" cy="470" r="2.5"/><circle cx="150" cy="200" r="2" opacity=".6"/>
+  </g>
+  <!-- gold star -->
+  <polygon points="110,92 123,124 158,127 131,150 140,184 110,165 80,184 89,150 62,127 97,124" fill="#ffd23a" stroke="#c98a00" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="110,108 118,128 139,130 123,144 128,164 110,153" fill="#fff3a6" opacity=".7"/>
+  <!-- asteroid -->
+  <g>
+    <circle cx="410" cy="405" r="46" fill="#8d8279" stroke="#3d3633" stroke-width="7"/>
+    <circle cx="395" cy="392" r="10" fill="#6d645c"/><circle cx="426" cy="420" r="8" fill="#6d645c"/><circle cx="420" cy="388" r="5" fill="#6d645c"/>
+    <path d="M375,380 Q385,362 405,360" stroke="#b9afa5" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- rocket -->
+  <circle cx="190" cy="340" r="150" fill="url(#glow)"/>
+  <g transform="translate(256,252) rotate(35) translate(0,-32)" stroke-linejoin="round">
+    <!-- flame -->
+    <path d="M-30,72 C-38,135 -10,175 0,232 C10,175 38,135 30,72 Z" fill="#ff7a1a" stroke="#7a2a00" stroke-width="7"/>
+    <path d="M-18,76 C-22,120 -6,150 0,190 C6,150 22,120 18,76 Z" fill="#ffd23a"/>
+    <path d="M-8,80 C-9,106 -2,124 0,140 C2,124 9,106 8,80 Z" fill="#fff6c8"/>
+    <!-- fins -->
+    <path d="M-44,8 L-92,86 L-92,112 L-44,62 Z" fill="#e63946" stroke="#1b1f3b" stroke-width="8"/>
+    <path d="M44,8 L92,86 L92,112 L44,62 Z" fill="#e63946" stroke="#1b1f3b" stroke-width="8"/>
+    <!-- nozzle -->
+    <rect x="-26" y="58" width="52" height="18" rx="4" fill="#5c637e" stroke="#1b1f3b" stroke-width="7"/>
+    <!-- body -->
+    <path d="M0,-150 C40,-110 48,-50 46,60 L-46,60 C-48,-50 -40,-110 0,-150 Z" fill="#f4f6ff"/>
+    <g clip-path="url(#bodyClip)">
+      <rect x="-60" y="-160" width="120" height="86" fill="#e63946"/>
+      <rect x="-60" y="30" width="120" height="14" fill="#e63946"/>
+    </g>
+    <path d="M0,-150 C40,-110 48,-50 46,60 L-46,60 C-48,-50 -40,-110 0,-150 Z" fill="none" stroke="#1b1f3b" stroke-width="9"/>
+    <!-- window -->
+    <circle cx="0" cy="-24" r="25" fill="#4cc9f0" stroke="#1b1f3b" stroke-width="8"/>
+    <circle cx="-8" cy="-32" r="7" fill="#fff" opacity=".85"/>
+  </g>
+</svg>
