@@ -74,6 +74,10 @@ button.shopb{background:var(--gold);color:#2a1a00;box-shadow:0 5px 0 #a8740e;min
 .item button:disabled{opacity:.45;cursor:default}
 .dots{color:var(--gold);letter-spacing:3px}.upic{width:96px;height:96px;border-radius:12px;display:grid;place-items:center;font:700 34px Bungee,sans-serif;background:radial-gradient(circle at 50% 40%,#11414a,#071a1f)}
 .hint{font-size:13px}
+button.small{min-height:36px;font-size:14px;padding:6px 14px}
+.baklab{font-size:13px;opacity:.85}
+textarea.bak{flex-shrink:0;width:100%;max-width:520px;box-sizing:border-box;border-radius:12px;border:2px solid #2d5a62;background:#071a1f;color:var(--ink);font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:8px;word-break:break-all;resize:none}
+textarea.bak:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 .mlist{display:grid;gap:10px;width:min(460px,100%)}
 .mis{background:#0d2a31;border:2px solid #1d4a52;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;text-align:left}
 .mis .mt{font-weight:700}.mis .mr{color:#2a1a00;background:var(--gold);border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
@@ -120,6 +124,7 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
       <div class="modes"><button id="easyBtn" class="easy">Easy</button><button id="startBtn">Normal</button></div>
       <div class="row2"><button id="shopBtn" class="shopb">Shop <span class="cn" id="shopCoins">★ 0</span></button><button id="topBtn" class="ghost">High scores</button><button id="misBtn" class="ghost">Missions</button><button id="troBtn" class="ghost">Trophies</button></div>
       <p style="font-size:13px">Easy: slower rocks, more stars and 3 hearts. Great for little pilots!<br>Keyboard: arrows or WASD · P to pause</p>
+      <button id="bakBtn" class="ghost small">Backup &amp; restore</button>
     </div>
     <div class="ov shop" id="shopOv" hidden>
       <div class="shead"><h2>Rocket Shop</h2><span class="bank" id="bank">★ 0</span></div>
@@ -139,6 +144,18 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
       <p>Trophies are yours to keep forever. Some of them unlock special rockets and trails in the Rocket Shop that coins can't buy!</p>
       <div class="tlist" id="troList"></div>
       <button id="troBack">Back</button>
+    </div>
+    <div class="ov shop" id="bakOv" hidden>
+      <h2>Backup &amp; restore</h2>
+      <p>Your coins, shop items, missions and trophies live on this device. Copy your code and keep it somewhere safe, like a note or a message to yourself. Paste it here later, or on another device, to get everything back.</p>
+      <label class="baklab" for="bakOut">Your backup code</label>
+      <textarea id="bakOut" class="bak" readonly rows="4" spellcheck="false"></textarea>
+      <button id="bakCopy">Copy code</button>
+      <label class="baklab" for="bakIn">Restore from a code</label>
+      <textarea id="bakIn" class="bak" rows="3" spellcheck="false" placeholder="Paste a backup code here"></textarea>
+      <button id="bakRestore" class="ghost">Restore</button>
+      <p id="bakMsg" class="hint" role="status"></p>
+      <button id="bakBack">Back</button>
     </div>
     <div class="ov" id="topOv" hidden>
       <h2>High scores</h2>
@@ -514,7 +531,7 @@ let drag=null;
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;drag={px:e.clientX,py:e.clientY,sx:ship.x,sy:ship.y};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const k=1.25;ship.x=Math.min(Math.max(drag.sx+(e.clientX-drag.px)*k,18),W-18);ship.y=Math.min(Math.max(drag.sy+(e.clientY-drag.py)*k,24),H-24)});
 const end=()=>drag=null;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(!$('topOv').hidden||!$('shopOv').hidden||!$('misOv').hidden||!$('troOv').hidden)return;keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='p')togglePause();if(e.key==='Enter'&&state!=='play'&&state!=='pause'){savePending();start()}if(e.key.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(!$('bakOv').hidden||!$('topOv').hidden||!$('shopOv').hidden||!$('misOv').hidden||!$('troOv').hidden)return;keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='p')togglePause();if(e.key==='Enter'&&state!=='play'&&state!=='pause'){savePending();start()}if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 function show(id,on){$(id).hidden=!on}
@@ -538,6 +555,34 @@ function savePending(){if(!pending)return -1;let n=($('ini').value||'').toUpperC
 $('entry').addEventListener('submit',e=>{e.preventDefault();const m=mode,i=savePending();renderBoard($('board'),m,i);SFX.star()});
 $('ini').addEventListener('input',()=>{const v=$('ini').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);if(v!==$('ini').value)$('ini').value=v});
 $('misBtn').onclick=()=>{misFrom='startOv';show('startOv',0);show('misOv',1);renderMissions()};$('misBtn2').onclick=()=>{savePending();misFrom='overOv';show('overOv',0);show('misOv',1);renderMissions()};$('misBack').onclick=()=>{show('misOv',0);show(misFrom,1)};let misFrom='startOv';
+// ---------- backup code: copy progress out, paste it back in ----------
+const BAK_RE=/^comet(Audio|Initials|Missions|Mode|Shop|Trophies|DashBest|DashBestEasy|Top_(easy|normal))$/;
+function bakOk(k,v){if(typeof v!=='string'||v.length>20000)return false;
+  if(k==='cometMode')return v==='easy'||v==='normal';
+  if(k==='cometInitials')return /^[A-Z0-9]{0,3}$/.test(v);
+  if(k==='cometDashBest'||k==='cometDashBestEasy')return /^\d{1,9}$/.test(v);
+  try{JSON.parse(v);return true}catch(e){return false}}
+function bakMake(){const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BAK_RE.test(k))d[k]=localStorage.getItem(k)}}catch(e){}
+  return 'COMET1:'+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
+function bakRead(t){t=String(t||'').replace(/\s+/g,'');if(t.slice(0,7)!=='COMET1:')return null;
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(7)))));if(!d||typeof d!=='object'||Array.isArray(d))return null;
+    const o={};for(const k of Object.keys(d))if(BAK_RE.test(k)&&bakOk(k,d[k]))o[k]=d[k];return Object.keys(o).length?o:null}catch(e){return null}}
+let bakArmed=false;
+function bakReset(){bakArmed=false;$('bakRestore').textContent='Restore'}
+$('bakBtn').onclick=()=>{show('startOv',0);show('bakOv',1);$('bakOut').value=bakMake();$('bakIn').value='';$('bakMsg').textContent='';bakReset();$('bakOv').scrollTop=0};
+$('bakBack').onclick=()=>{show('bakOv',0);show('startOv',1)};
+$('bakIn').addEventListener('input',()=>{bakReset();$('bakMsg').textContent=''});
+$('bakCopy').onclick=()=>{const ta=$('bakOut'),msg=$('bakMsg');ta.value=bakMake();
+  const done=()=>{msg.textContent='Copied! Keep it somewhere safe.'};
+  const old=()=>{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}msg.textContent=ok?'Copied! Keep it somewhere safe.':'Press and hold the code, then choose Copy.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,old);else old()};
+$('bakRestore').onclick=()=>{const msg=$('bakMsg'),o=bakRead($('bakIn').value);
+  if(!o){bakReset();msg.textContent="That code doesn't look right. Paste the whole thing, starting with COMET1:";return}
+  if(!bakArmed){bakArmed=true;$('bakRestore').textContent='Tap again to replace this device\u2019s progress';msg.textContent='This replaces the coins, shop items, missions and trophies on this device.';return}
+  try{const rm=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BAK_RE.test(k))rm.push(k)}
+    rm.forEach(k=>localStorage.removeItem(k));for(const k of Object.keys(o))localStorage.setItem(k,o[k])}
+  catch(e){msg.textContent="Couldn't restore. This browser won't let the game save.";return}
+  msg.textContent='Restored! Reloading\u2026';setTimeout(()=>location.reload(),700)};
 let troFrom='startOv';function openTro(from){troFrom=from;show(from,0);show('troOv',1);renderTrophies();$('troOv').scrollTop=0}
 $('troBtn').onclick=()=>openTro('startOv');$('troBtn2').onclick=()=>{savePending();openTro('overOv')};$('troBack').onclick=()=>{show('troOv',0);show(troFrom,1)};
 $('shopBtn').onclick=()=>openShop('startOv');$('shopBtn2').onclick=()=>{savePending();openShop('overOv')};$('shopBack').onclick=()=>{show('shopOv',0);show(shopFrom,1)};
