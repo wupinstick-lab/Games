@@ -152,7 +152,7 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
       <textarea id="bakOut" class="bak" readonly rows="4" spellcheck="false"></textarea>
       <button id="bakCopy">Copy code</button>
       <label class="baklab" for="bakIn">Restore from a code</label>
-      <textarea id="bakIn" class="bak" rows="3" spellcheck="false" placeholder="Paste a backup code here"></textarea>
+      <textarea id="bakIn" class="bak" rows="3" spellcheck="false" placeholder="Paste a backup code here" autocapitalize="off" autocorrect="off"></textarea>
       <button id="bakRestore" class="ghost">Restore</button>
       <p id="bakMsg" class="hint" role="status"></p>
       <button id="bakBack">Back</button>
@@ -564,8 +564,8 @@ function bakOk(k,v){if(typeof v!=='string'||v.length>20000)return false;
   try{JSON.parse(v);return true}catch(e){return false}}
 function bakMake(){const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BAK_RE.test(k))d[k]=localStorage.getItem(k)}}catch(e){}
   return 'COMET1:'+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
-function bakRead(t){t=String(t||'').replace(/\s+/g,'');if(t.slice(0,7)!=='COMET1:')return null;
-  try{const d=JSON.parse(decodeURIComponent(escape(atob(t.slice(7)))));if(!d||typeof d!=='object'||Array.isArray(d))return null;
+function bakRead(t){t=String(t||'').replace(/\s+/g,'');const i=t.search(/comet1:/i);if(i<0)return null;t=t.slice(i+7).replace(/[^A-Za-z0-9+\/=]/g,'');
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(t))));if(!d||typeof d!=='object'||Array.isArray(d))return null;
     const o={};for(const k of Object.keys(d))if(BAK_RE.test(k)&&bakOk(k,d[k]))o[k]=d[k];return Object.keys(o).length?o:null}catch(e){return null}}
 let bakArmed=false;
 function bakReset(){bakArmed=false;$('bakRestore').textContent='Restore'}
