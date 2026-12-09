@@ -122,7 +122,7 @@ Pixel art made with PixelLab. The Sunny Meadow, Whispering Woods and Goblin Cast
 
 ## Tips
 
-- **Play like an app:** open a game link on a phone or tablet and choose **Share → Add to Home Screen**. Comet Dash has a rocket icon and Tanner's Big Rescue has a Tanner icon. Shortcuts you add from now on get the icon; an old shortcut keeps its old look. Don't delete an old shortcut just to change its icon, because that can delete the saved progress along with it.
+- **Play like an app:** open a game link on a phone or tablet and choose **Share → Add to Home Screen**. Comet Dash has its own rocket icon. Shortcuts you add from now on get the icon; an old shortcut keeps its old look. Don't delete an old shortcut just to change its icon, because that can delete the saved progress along with it.
 - **Sound:** use the ♪ (music) and speaker (sound effects) buttons to turn audio on or off. On an iPhone, the ring/silent switch has to be on ring to hear sound.
 - **Saved progress:** Comet Dash high scores are shared. Coins and Rocket Shop items, level progress, the sword, sound settings and the unlocked bonus level are saved separately on each device and in each browser. Deleting a Home Screen shortcut can delete its saved progress too. In Comet Dash, tap **Backup & restore** on the start screen to copy a backup code (coins, shop items, missions, trophies and settings), keep it somewhere safe, and paste it back in later or on another device.
 
@@ -135,8 +135,7 @@ Games/
 │   ├── Code.gs       shared high-score script
 │   └── icon files    app icon (PNGs, SVG) and manifest.webmanifest
 ├── Tanners-Big-Rescue/
-│   ├── index.html
-│   └── icon files    app icon (PNGs and SVG)
+│   └── index.html
 ├── Tanners-Big-Rescue-2/
 │   ├── index.html
 │   └── sprites/      pixel-art images for 2.0 (map landmarks in sprites/landmarks/)
