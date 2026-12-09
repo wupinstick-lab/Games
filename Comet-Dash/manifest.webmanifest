@@ -2,7 +2,7 @@
   "name": "Comet Dash",
   "short_name": "Comet Dash",
   "start_url": ".",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#090a2a",
   "theme_color": "#090a2a",
   "icons": [
