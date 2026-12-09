@@ -11,7 +11,7 @@ Steer your rocket through an asteroid field that keeps getting faster.
 - **Gold stars:** +25 points, plus a coin for the Rocket Shop
 - **Blue orbs:** a shield that blocks one hit
 - **Green orbs:** a blaster that fires lasers automatically. Medium rocks take 2 hits, big rocks take 3, and big rocks split in two.
-- **Power-shot orbs** (purple, orange and light blue): each changes the blaster for 10 seconds, and works even if you don't have a green orb. **Spread** fires a five-way fan, **Wide** fires a wall of five shots side by side, and **Piercing** fires a thick beam that goes straight through every rock in its way. On bosses, each shot from a fan or wall does half damage, so boss fights stay a challenge.
+- **Purple spread orbs:** change the blaster to a five-way fan for 10 seconds, and work even if you don't have a green orb. On bosses, each shot from the fan does half damage, so boss fights stay a challenge.
 
 **Watch out for**
 - **Comets:** a flashing **!** at the side of the screen warns that a comet is about to streak straight across. Dodge up or down.

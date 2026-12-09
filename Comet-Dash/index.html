@@ -120,7 +120,7 @@ h1{white-space:nowrap}@media(max-width:430px){h1{font-size:17px}.hud{gap:10px;fo
     <div class="ov" id="startOv">
       <h2>Comet Dash</h2>
       <p>Drag anywhere to steer your rocket. Dodge the asteroids, grab the stars, and survive as the field speeds up. Grab a green orb to blast rocks for 10 seconds!</p>
-      <div class="legend"><span><i style="background:var(--gold)"></i>Star +25</span><span><i style="background:var(--ice)"></i>Shield</span><span><i style="background:#7dff8a"></i>Blaster</span><span><i style="background:#c77dff"></i>Power shots</span><span><i style="background:#c9a38a"></i>Avoid</span></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>Star +25</span><span><i style="background:var(--ice)"></i>Shield</span><span><i style="background:#7dff8a"></i>Blaster</span><span><i style="background:#c77dff"></i>Spread</span><span><i style="background:#c9a38a"></i>Avoid</span></div>
       <div class="modes"><button id="easyBtn" class="easy">Easy</button><button id="startBtn">Normal</button></div>
       <div class="row2"><button id="shopBtn" class="shopb">Shop <span class="cn" id="shopCoins">★ 0</span></button><button id="topBtn" class="ghost">High scores</button><button id="misBtn" class="ghost">Missions</button><button id="troBtn" class="ghost">Trophies</button></div>
       <p style="font-size:13px">Easy: slower rocks, more stars and 3 hearts. Great for little pilots!<br>Keyboard: arrows or WASD · P to pause</p>
@@ -302,12 +302,10 @@ const UPS=[
 let SH={coins:0,rockets:['classic'],trails:['flame'],rocket:'classic',trail:'flame',up:{shield:0,blaster:0,magnet:0}};
 try{const v=JSON.parse(localStorage.getItem('cometShop')||'null');if(v&&typeof v.coins==='number')SH=Object.assign(SH,v,{up:Object.assign({shield:0,blaster:0,magnet:0},v.up||{})})}catch(e){}
 const saveShop=()=>{try{localStorage.setItem('cometShop',JSON.stringify(SH))}catch(e){}};
-// ---------- pattern orbs: temporary blaster patterns (Spread, Wide, Piercing) ----------
-const PAT_T=10,PATS={spread:{c:'#c77dff',rate:.16},wide:{c:'#ffb347',rate:.15},pierce:{c:'#9ff4ff',rate:.17}};
+// ---------- spread orb: a temporary five-way fan for the blaster ----------
+const PAT_T=10,PATS={spread:{c:'#c77dff',rate:.16}};
 function fireBlaster(){const x=ship.x,y=ship.y-8,P=ship.pat;fireT=P?PATS[P].rate:.13;
   if(P==='spread'){for(const a of[-.42,-.21,0,.21,.42])lasers.push({x,y,vx:Math.sin(a)*760,vy:Math.cos(a)*760,bd:.5,c:PATS.spread.c})}
-  else if(P==='wide'){for(const d of[-30,-15,0,15,30])lasers.push({x:x+d,y,bd:.5,c:PATS.wide.c})}
-  else if(P==='pierce'){for(const d of[-6,6])lasers.push({x:x+d,y,p:1,h:new Set(),bd:1,c:PATS.pierce.c})}
   else lasers.push({x:x-9,y,c:'#7dff8a'},{x:x+9,y,c:'#7dff8a'});
   SFX.laser()}
 const shieldMax=()=>8+2*SH.up.shield,gunMax=()=>10+2*SH.up.blaster,magR=()=>[0,70,100,140][SH.up.magnet];
@@ -628,7 +626,7 @@ function update(dt){
     if(!boss)cometT-=dt;if(cometT<=0){const side=Math.random()<.5?1:-1;comets.push({side,x:side>0?-60:W+60,y:70+Math.random()*(H*.62),warn:E()?1.6:1.1,vx:side*(E()?330:520)*(1+Math.min(t,120)/240)});SFX.warn();cometT=E()?14+Math.random()*6:8+Math.random()*5}
     if(!boss)junkT-=dt;if(junkT<=0){junk.push({x0:40+Math.random()*(W-80),x:0,y:-30,vy:E()?70:100,amp:30+Math.random()*60,ph:Math.random()*6,rot:0,vr:(Math.random()-.5)*3,hp:2});junkT=E()?10+Math.random()*5:6+Math.random()*4}
     if(!boss)ufoT-=dt;if(ufoT<=0&&!ufos.length){ufos.push({x:W/2,y:-40,ty:H*.14+24,hp:3,life:E()?7:9,fire:1.2,vx:(Math.random()<.5?-1:1)*80,leaving:false,hit:0});ufoT=E()?30+Math.random()*10:22+Math.random()*8}
-    patT-=dt;if(patT<=0){const ks=['spread','wide','pierce'];pats.push({x:30+Math.random()*(W-60),y:-20,vy:115,a:0,k:ks[Math.floor(Math.random()*3)]});patT=E()?14+Math.random()*8:22+Math.random()*10}
+    patT-=dt;if(patT<=0){pats.push({x:30+Math.random()*(W-60),y:-20,vy:115,a:0,k:'spread'});patT=E()?14+Math.random()*8:22+Math.random()*10}
     gunT-=dt;if(gunT<=0){guns.push({x:30+Math.random()*(W-60),y:-20,vy:115,a:0});gunT=E()?9+Math.random()*5:14+Math.random()*7}
     if(ship.gun>0){ship.gun-=dt;if(ship.pat){ship.patT-=dt;if(ship.patT<=0)ship.pat=''}if(ship.gun<=0){SFX.powerDown();ship.pat=''}fireT-=dt;if(fireT<=0)fireBlaster()}
     if(ship.shield>0)ship.shield-=dt;if(ship.inv>0)ship.inv-=dt;
@@ -641,10 +639,10 @@ function update(dt){
   for(const g of pats){g.y+=g.vy*dt;g.a+=dt*3}
   for(const h of hps){h.y+=h.vy*dt;h.a+=dt*3}hps=hps.filter(h=>h.y<H+30);
   for(const l of lasers){l.y-=(l.vy||760)*dt;l.x+=(l.vx||0)*dt}
-  for(let j=lasers.length-1;j>=0;j--){const l=lasers[j];for(let i=rocks.length-1;i>=0;i--){const r=rocks[i];if(Math.hypot(r.x-l.x,r.y-l.y)<r.r+3){if(l.p){if(l.h.has(r))continue;l.h.add(r)}else lasers.splice(j,1);
+  for(let j=lasers.length-1;j>=0;j--){const l=lasers[j];for(let i=rocks.length-1;i>=0;i--){const r=rocks[i];if(Math.hypot(r.x-l.x,r.y-l.y)<r.r+3){lasers.splice(j,1);
       if(--r.hp<=0){rocks.splice(i,1);if(state==='play')RS.rocks++;burst(r.x,r.y,'#c9a38a',16,200);burst(r.x,r.y,'#7dff8a',6,140);if(state==='play')score+=20;SFX.boom();
         if(r.r>26)for(const d of[-1,1]){const nr=r.r*.55;rocks.push({x:r.x+d*nr,y:r.y,r:nr,vy:r.vy*.9,vx:d*90,a:0,va:d*2,pts:rockShape(nr),hp:1})}}
-      else burst(l.x,l.y,'#7dff8a',4,90);if(!l.p)break}}}
+      else burst(l.x,l.y,'#7dff8a',4,90);break}}}
   lasers=lasers.filter(l=>l.y>-20&&l.x>-30&&l.x<W+30);
   if(state==='play'){
     for(let i=rocks.length-1;i>=0;i--){const r=rocks[i],d=Math.hypot(r.x-ship.x,r.y-ship.y);
@@ -732,11 +730,9 @@ function draw(){
     ctx.fillStyle='#eaffea';ctx.beginPath();ctx.moveTo(g.x+2,g.y-8);ctx.lineTo(g.x-5,g.y+1);ctx.lineTo(g.x-.5,g.y+1);ctx.lineTo(g.x-2,g.y+8);ctx.lineTo(g.x+5,g.y-1);ctx.lineTo(g.x+.5,g.y-1);ctx.closePath();ctx.fill()}
   for(const g of pats){const P=PATS[g.k],p=1+Math.sin(g.a)*.12;ctx.fillStyle=P.c+'33';ctx.beginPath();ctx.arc(g.x,g.y,22*p,0,7);ctx.fill();ctx.fillStyle=P.c;ctx.beginPath();ctx.arc(g.x,g.y,12,0,7);ctx.fill();
     ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();
-    if(g.k==='spread'){ctx.moveTo(g.x,g.y+5);ctx.lineTo(g.x,g.y-7);ctx.moveTo(g.x,g.y+5);ctx.lineTo(g.x-6,g.y-5);ctx.moveTo(g.x,g.y+5);ctx.lineTo(g.x+6,g.y-5)}
-    else if(g.k==='wide'){for(const d of[-6,0,6]){ctx.moveTo(g.x+d,g.y+5);ctx.lineTo(g.x+d,g.y-6)}}
-    else{ctx.moveTo(g.x,g.y+7);ctx.lineTo(g.x,g.y-7);ctx.moveTo(g.x-4,g.y-3);ctx.lineTo(g.x,g.y-7);ctx.lineTo(g.x+4,g.y-3)}
+    ctx.moveTo(g.x,g.y+5);ctx.lineTo(g.x,g.y-7);ctx.moveTo(g.x,g.y+5);ctx.lineTo(g.x-6,g.y-5);ctx.moveTo(g.x,g.y+5);ctx.lineTo(g.x+6,g.y-5)
     ctx.stroke()}
-  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';for(const l of lasers){const dx=-(l.vx||0)/760*18,dy=(l.vy||760)/760*18,c=l.c||'#7dff8a';ctx.strokeStyle=c;ctx.globalAlpha=.7;ctx.lineWidth=l.p?10:7;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(l.x+dx,l.y+dy);ctx.stroke();ctx.globalAlpha=1;ctx.strokeStyle='#fff';ctx.lineWidth=l.p?3:2;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(l.x+dx,l.y+dy);ctx.stroke()}ctx.globalCompositeOperation='source-over';
+  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';for(const l of lasers){const dx=-(l.vx||0)/760*18,dy=(l.vy||760)/760*18,c=l.c||'#7dff8a';ctx.strokeStyle=c;ctx.globalAlpha=.7;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(l.x+dx,l.y+dy);ctx.stroke();ctx.globalAlpha=1;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(l.x+dx,l.y+dy);ctx.stroke()}ctx.globalCompositeOperation='source-over';
   for(const h of hps){const p=1+Math.sin(h.a)*.12;ctx.fillStyle='rgba(255,122,168,.22)';ctx.beginPath();ctx.arc(h.x,h.y,22*p,0,7);ctx.fill();ctx.fillStyle='#ff7aa8';const k=13;ctx.beginPath();ctx.moveTo(h.x,h.y+k*.9);ctx.bezierCurveTo(h.x-k*1.3,h.y-k*.1,h.x-k*.6,h.y-k,h.x,h.y-k*.35);ctx.bezierCurveTo(h.x+k*.6,h.y-k,h.x+k*1.3,h.y-k*.1,h.x,h.y+k*.9);ctx.fill()}
   for(const s of stars){ctx.fillStyle='rgba(255,209,102,.2)';ctx.beginPath();ctx.arc(s.x,s.y,18,0,7);ctx.fill();ctx.fillStyle='#ffd166';drawStar(s.x,s.y,12,s.a*0.3);ctx.fill()}
   for(const r of rocks){ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.a);
